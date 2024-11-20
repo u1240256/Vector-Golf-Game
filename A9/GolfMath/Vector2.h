@@ -1,6 +1,8 @@
 #ifndef VECTOR2_H
 #define VECTOR2_H
 
+#include <QDebug>
+
 class Vector2 {
     float values[2];
 
@@ -11,7 +13,9 @@ public:
 
     float& operator[](int index);
 
-    float& operator*(Vector2& operand);
+    float operator*(Vector2& operand);
+
+    friend QDebug operator<<(QDebug debug, Vector2& vector2);
 
 };
 

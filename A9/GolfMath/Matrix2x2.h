@@ -14,9 +14,12 @@ public:
 
     Vector2& operator[](int index);
 
-    Vector2& operator*(Vector2& operand);
-    Matrix2x2& operator*(Matrix2x2& operand);
+    Vector2 operator*(Vector2& operand);
+    Matrix2x2 operator*(Matrix2x2& operand);
+
+    friend QDebug operator<<(QDebug debug, Matrix2x2& matrix2x2);
 
 private:
+    Matrix2x2 transpose();
 };
 #endif // MAINWINDOW_H
