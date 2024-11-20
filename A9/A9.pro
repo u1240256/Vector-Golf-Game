@@ -55,6 +55,8 @@ SOURCES += \
     Box2D/Dynamics/b2World.cpp \
     Box2D/Dynamics/b2WorldCallbacks.cpp \
     Box2D/Rope/b2Rope.cpp \
+    GolfMath/Matrix2x2.cpp \
+    GolfMath/Vector2.cpp \
     main.cpp \
     mainwindow.cpp
 
@@ -106,6 +108,8 @@ HEADERS += \
     Box2D/Dynamics/b2World.h \
     Box2D/Dynamics/b2WorldCallbacks.h \
     Box2D/Rope/b2Rope.h \
+    GolfMath/Matrix2x2.h \
+    GolfMath/Vector2.h \
     mainwindow.h
 
 FORMS += \
