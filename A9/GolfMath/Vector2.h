@@ -4,18 +4,51 @@
 #include <QDebug>
 
 class Vector2 {
-    float values[2];
+    float values[ 2 ];
 
 public:
+    ///
+    /// \brief Vector2  - The default constructor creates a zero-vector.
+    ///
     Vector2();
-    Vector2(float inputValues[2]);
-    Vector2(float x, float y);
 
-    float& operator[](int index);
+    Vector2( float inputValues[2] );
 
-    float operator*(Vector2& operand);
+    Vector2( float x, float y );
 
-    friend QDebug operator<<(QDebug debug, Vector2& vector2);
+    ///
+    /// \brief x - x-value of vector.
+    /// \return - Float x-value.
+    ///
+    float& x();
+
+    ///
+    /// \brief y - y-value of vector.
+    /// \return  - Float y-value.
+    ///
+    float& y();
+
+    ///
+    /// \brief operator [] - Get the value at the given index. (0 for x, 1 for y).
+    /// \param index - Index to get value from.
+    /// \return - Float value at index.
+    ///
+    float& operator[]( int index );
+
+    ///
+    /// \brief operator * - Multiply a vector with another Vector2.
+    /// \param operand - Vector2 to multiply this vector with.
+    /// \return - Float result of dot operation between two vectors.
+    ///
+    float operator*( Vector2& operand );
+
+    ///
+    /// \brief operator << - Output vector to QDebug.
+    /// \param debug - QDebug to output to.
+    /// \param matrix2x2 - Vector to output.
+    /// \return - QDebug for sending information to some output.
+    ///
+    friend QDebug operator<<( QDebug debug, Vector2& vector2 );
 
 };
 

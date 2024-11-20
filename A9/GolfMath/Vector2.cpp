@@ -3,31 +3,39 @@
 #include <QDebug>
 
 Vector2::Vector2() {
-    values[0] = 0;
-    values[1] = 0;
+    values[ 0 ] = 0;
+    values[ 1 ] = 0;
 }
 
-Vector2::Vector2(float inputValues[2]) {
-    values[0] = inputValues[0];
-    values[1] = inputValues[1];
+Vector2::Vector2( float inputValues[2] ) {
+    values[ 0 ] = inputValues[ 0 ];
+    values[ 1 ] = inputValues[ 1 ];
 }
 
-Vector2::Vector2(float x, float y) {
-    values[0] = x;
-    values[1] = y;
+Vector2::Vector2( float x, float y ) {
+    values[ 0 ] = x;
+    values[ 1 ] = y;
 }
 
-float& Vector2::operator[](int index) {
-    return values[index];
+float& Vector2::x() {
+    return ( *this )[ 0 ];
 }
 
-float Vector2::operator*(Vector2& operand) {
-    return values[0] * operand[0] + values[1] * operand[1];
+float& Vector2::y() {
+    return ( *this )[ 1 ];
 }
 
-QDebug operator<<(QDebug debug, Vector2& vector2) {
-    QDebugStateSaver saver(debug);
-    debug.nospace() << '[' << vector2[0] << ", " << vector2[1] << ']';
+float& Vector2::operator[]( int index ) {
+    return values[ index ];
+}
+
+float Vector2::operator*( Vector2& operand ) {
+    return ( values[ 0 ] * operand[ 0 ] ) + ( values[ 1 ] * operand[ 1 ] );
+}
+
+QDebug operator<<( QDebug debug, Vector2& vector2 ) {
+    QDebugStateSaver saver( debug );
+    debug.nospace() << '[' << vector2[ 0 ] << ", " << vector2[ 1 ] << ']';
 
     return debug;
 }
