@@ -55,10 +55,15 @@ SOURCES += \
     Box2D/Dynamics/b2World.cpp \
     Box2D/Dynamics/b2WorldCallbacks.cpp \
     Box2D/Rope/b2Rope.cpp \
+    FormulaEvaluator.cpp \
     GolfMath/Matrix2x2.cpp \
     GolfMath/Vector2.cpp \
+    invalidexpressionexception.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    matrix2x2input.cpp \
+    tinyexpr/tinyexpr.c \
+    vector2input.cpp
 
 HEADERS += \
     Box2D/Box2D.h \
@@ -108,12 +113,19 @@ HEADERS += \
     Box2D/Dynamics/b2World.h \
     Box2D/Dynamics/b2WorldCallbacks.h \
     Box2D/Rope/b2Rope.h \
+    FormulaEvaluator.h \
     GolfMath/Matrix2x2.h \
     GolfMath/Vector2.h \
-    mainwindow.h
+    invalidexpressionexception.h \
+    mainwindow.h \
+    matrix2x2input.h \
+    tinyexpr/tinyexpr.h \
+    vector2input.h
 
 FORMS += \
-    mainwindow.ui
+    mainwindow.ui \
+    matrix2x2input.ui \
+    vector2input.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
@@ -122,4 +134,5 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 DISTFILES += \
     Box2D/Box2DConfig.cmake \
-    Box2D/CMakeLists.txt
+    Box2D/CMakeLists.txt \
+    tinyexpr/LICENSE.txt
