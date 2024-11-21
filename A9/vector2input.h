@@ -25,6 +25,9 @@ public slots:
     void setEntryFormula( int entryIndex, const QString& formula );
     void setReadOnly( bool isReadOnly );
 
+signals:
+    void entryInputEdited();
+
 private:
     Ui::Vector2Input *ui;
     std::array<QLineEdit*, 2> entryInputs;

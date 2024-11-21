@@ -25,7 +25,10 @@ Matrix2x2Input::Matrix2x2Input( QWidget* parent )
             connect( entryInputs.at( i ).at( j ),
                     &QLineEdit::editingFinished,
                     this,
-                    [ this, i, j ](){ entryChangedSinceCached.at( i ).at( j ) = true; } );
+                    [ this, i, j ](){
+                        entryChangedSinceCached.at( i ).at( j ) = true;
+                        emit entryInputEdited();
+                    } );
         }
     }
 }

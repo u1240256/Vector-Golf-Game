@@ -18,7 +18,10 @@ Vector2Input::Vector2Input( QWidget* parent )
         connect( entryInputs.at( i ),
                  &QLineEdit::editingFinished,
                  this,
-                 [ this, i ](){ entryChangedSinceCached.at( i ) = true; } );
+                 [ this, i ](){
+                    entryChangedSinceCached.at( i ) = true;
+                    emit entryInputEdited();
+                } );
     }
 }
 
