@@ -2,6 +2,8 @@
 
 #include "GolfMath/Vector2.h"
 #include "GolfMath/Matrix2x2.h"
+#include "leveldisplay.h"
+#include "levelsform.h"
 
 #include <QApplication>
 

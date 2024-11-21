@@ -23,9 +23,9 @@
       <height>541</height>
      </rect>
     </property>
-    <layout class="QHBoxLayout" name="horizontalLayout">
+    <layout class="QHBoxLayout" name="windowLayout" stretch="1,2">
      <item>
-      <layout class="QVBoxLayout" name="verticalLayout">
+      <layout class="QVBoxLayout" name="inputLayout">
        <item>
         <widget class="Vector2Input" name="widget_2" native="true"/>
        </item>
@@ -33,6 +33,9 @@
         <widget class="Matrix2x2Input" name="widget" native="true"/>
        </item>
       </layout>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="levelDisplayLayout"/>
      </item>
     </layout>
    </widget>
