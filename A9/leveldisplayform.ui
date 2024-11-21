@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>511</width>
-    <height>506</height>
+    <width>800</width>
+    <height>340</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -22,8 +22,8 @@
   <widget class="QPushButton" name="pushButton">
    <property name="geometry">
     <rect>
-     <x>420</x>
-     <y>470</y>
+     <x>690</x>
+     <y>290</y>
      <width>83</width>
      <height>29</height>
     </rect>
