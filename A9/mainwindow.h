@@ -5,6 +5,9 @@
 #include "leveldisplayform.h"
 #include "levelsmodel.h"
 
+#include "vector2input.h"
+#include "matrix2x2input.h"
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -19,7 +22,12 @@ public:
     MainWindow( LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel, QWidget *parent = nullptr );
     ~MainWindow();
 
+private slots:
+    void onSwingButtonClicked();
+
+
 private:
     Ui::MainWindow *ui;
+    void clearLayout(QLayout* layout);
 };
 #endif // MAINWINDOW_H
