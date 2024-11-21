@@ -23,23 +23,30 @@ Matrix2x2 Matrix2x2Input::getMatrix(){
     return Matrix2x2( row1, row2 );
 }
 
-void Matrix2x2Input::setEntry11Formula( QString formula ){
+void Matrix2x2Input::setEntry11Formula( const QString& formula ){
     ui->entry11Input->setText( formula );
 }
 
-void Matrix2x2Input::setEntry12Formula( QString formula ){
+void Matrix2x2Input::setEntry12Formula( const QString& formula ){
     ui->entry12Input->setText( formula );
 }
 
-void Matrix2x2Input::setEntry21Formula( QString formula ){
+void Matrix2x2Input::setEntry21Formula( const QString& formula ){
     ui->entry21Input->setText( formula );
 }
 
-void Matrix2x2Input::setEntry22Formula( QString formula ){
+void Matrix2x2Input::setEntry22Formula( const QString& formula ){
     ui->entry22Input->setText( formula );
 }
 
-void Matrix2x2Input::setReadOnly(bool isReadOnly){
+void Matrix2x2Input::setEntries( Matrix2x2 matrix2x2 ){
+    ui->entry11Input->setText( QString::number( matrix2x2[ 0 ][ 0 ] ) );
+    ui->entry12Input->setText( QString::number( matrix2x2[ 0 ][ 1 ] ) );
+    ui->entry21Input->setText( QString::number( matrix2x2[ 1 ][ 0 ] ) );
+    ui->entry22Input->setText( QString::number( matrix2x2[ 1 ][ 1 ] ) );
+}
+
+void Matrix2x2Input::setReadOnly( bool isReadOnly ){
     ui->entry11Input->setReadOnly( isReadOnly );
     ui->entry12Input->setReadOnly( isReadOnly );
     ui->entry21Input->setReadOnly( isReadOnly );

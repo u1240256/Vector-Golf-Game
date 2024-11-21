@@ -19,8 +19,9 @@ public:
     Vector2 getVector();
 
 public slots:
-    void setEntry1Formula( QString formula );
-    void setEntry2Formula( QString formula );
+    void setEntries( Vector2 vector2 );
+    void setEntry1Formula( const QString& formula );
+    void setEntry2Formula( const QString& formula );
     void setReadOnly( bool isReadOnly );
 
 private:

@@ -18,10 +18,11 @@ public:
     Matrix2x2 getMatrix();
 
 public slots:
-    void setEntry11Formula( QString formula );
-    void setEntry21Formula( QString formula );
-    void setEntry12Formula( QString formula );
-    void setEntry22Formula( QString formula );
+    void setEntries( Matrix2x2 matrix2x2 );
+    void setEntry11Formula( const QString& formula );
+    void setEntry21Formula( const QString& formula );
+    void setEntry12Formula( const QString& formula );
+    void setEntry22Formula( const QString& formula );
     void setReadOnly( bool isReadOnly );
 
 private:
