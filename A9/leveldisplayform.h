@@ -2,6 +2,7 @@
 #define LEVELDISPLAYFORM_H
 
 #include <QWidget>
+#include <QTimer>
 
 namespace Ui {
 class LevelDisplayForm;
@@ -15,8 +16,12 @@ public:
     explicit LevelDisplayForm(QWidget *parent = nullptr);
     ~LevelDisplayForm();
 
+signals:
+    void updateWorld( int levelIndex );
+
 private:
     Ui::LevelDisplayForm *ui;
+    QTimer timer;
 };
 
 #endif // LEVELDISPLAYFORM_H
