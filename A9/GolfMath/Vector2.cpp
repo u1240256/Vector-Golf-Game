@@ -34,7 +34,7 @@ float Vector2::operator*( Vector2& operand ) {
     return ( values[ 0 ] * operand[ 0 ] ) + ( values[ 1 ] * operand[ 1 ] );
 }
 
-b2Vec2 Vector2::asB2Vec() {
+b2Vec2 Vector2::asb2Vec2() {
     return b2Vec2(this->x(), this->y());
 }
 
