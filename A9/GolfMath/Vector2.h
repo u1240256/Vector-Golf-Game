@@ -43,6 +43,10 @@ public:
     ///
     float operator*( Vector2& operand );
 
+    Vector2 operator*( float& scalar );
+
+    Vector2 operator+( Vector2& operand );
+
     ///
     /// \brief asQVector - Returns this vector represented as a QVector.
     /// \return QVector representation of this vector.

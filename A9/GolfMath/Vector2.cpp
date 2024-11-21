@@ -44,3 +44,11 @@ QDebug operator<<( QDebug debug, Vector2& vector2 ) {
 
     return debug;
 }
+
+Vector2 Vector2::operator*( float& scalar ) {
+    return Vector2( values[0] * scalar, values[1] * scalar);
+}
+
+Vector2 Vector2::operator+( Vector2& operand ) {
+    return Vector2( values[0] + operand[0], values[1] + operand[1]);
+}
