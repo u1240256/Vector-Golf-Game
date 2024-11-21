@@ -10,10 +10,15 @@
 #ifndef LEVEL_H
 #define LEVEL_H
 
+#include "GolfMath/Vector2.h"
 class Level
 {
+    Vector2 gravity;
+    Vector2 wind;
 public:
     Level();
+    void setGravity( Vector2& newGravity );
+    void setWind( Vector2& newWind );
 };
 
 #endif // LEVEL_H

@@ -66,6 +66,7 @@ SOURCES += \
     mainwindow.cpp \
     matrix2x2input.cpp \
     tinyexpr/tinyexpr.c \
+    vec2comboinput.cpp \
     vector2input.cpp \
     vectoriousgolfconnections.cpp
 
@@ -127,6 +128,7 @@ HEADERS += \
     mainwindow.h \
     matrix2x2input.h \
     tinyexpr/tinyexpr.h \
+    vec2comboinput.h \
     vector2input.h \
     vectoriousgolfconnections.h
 
@@ -134,6 +136,7 @@ FORMS += \
     leveldisplayform.ui \
     mainwindow.ui \
     matrix2x2input.ui \
+    vec2comboinput.ui \
     vector2input.ui
 
 # Default rules for deployment.
