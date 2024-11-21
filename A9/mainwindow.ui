@@ -14,31 +14,25 @@
    <string>MainWindow</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QWidget" name="horizontalLayoutWidget">
-    <property name="geometry">
-     <rect>
-      <x>0</x>
-      <y>0</y>
-      <width>791</width>
-      <height>541</height>
-     </rect>
-    </property>
-    <layout class="QHBoxLayout" name="windowLayout" stretch="1,2">
-     <item>
-      <layout class="QVBoxLayout" name="inputLayout">
-       <item>
-        <widget class="Vector2Input" name="widget_2" native="true"/>
-       </item>
-       <item>
-        <widget class="Matrix2x2Input" name="widget" native="true"/>
-       </item>
-      </layout>
-     </item>
-     <item>
-      <layout class="QHBoxLayout" name="levelDisplayLayout"/>
-     </item>
-    </layout>
-   </widget>
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <item>
+     <layout class="QHBoxLayout" name="windowLayout" stretch="1,2">
+      <item>
+       <layout class="QVBoxLayout" name="inputLayout">
+        <item>
+         <widget class="Vector2Input" name="widget_2" native="true"/>
+        </item>
+        <item>
+         <widget class="Matrix2x2Input" name="widget" native="true"/>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="levelDisplayLayout"/>
+      </item>
+     </layout>
+    </item>
+   </layout>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -46,7 +40,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>25</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>
