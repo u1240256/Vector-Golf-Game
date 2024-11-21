@@ -4,6 +4,8 @@
 #include <QDebug>
 #include <QVector2D>
 
+#include "Box2D/Box2D.h"
+
 class Vector2 {
     float values[ 2 ];
 
@@ -51,7 +53,7 @@ public:
     /// \brief asQVector - Returns this vector represented as a QVector.
     /// \return QVector representation of this vector.
     ///
-    QVector2D asQVector();
+    b2Vec2 asb2Vec2();
 
     ///
     /// \brief operator << - Output vector to QDebug.

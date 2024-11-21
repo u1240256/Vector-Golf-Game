@@ -1,7 +1,7 @@
 #include "GolfMath/Vector2.h"
 
 #include <QDebug>
-#include <QVector2D>
+#include "Box2D/Box2D.h"
 
 Vector2::Vector2() {
     values[ 0 ] = 0;
@@ -34,8 +34,8 @@ float Vector2::operator*( Vector2& operand ) {
     return ( values[ 0 ] * operand[ 0 ] ) + ( values[ 1 ] * operand[ 1 ] );
 }
 
-QVector2D Vector2::asQVector() {
-    return QVector2D(this->x(), this->y());
+b2Vec2 Vector2::asB2Vec() {
+    return b2Vec2(this->x(), this->y());
 }
 
 QDebug operator<<( QDebug debug, Vector2& vector2 ) {
