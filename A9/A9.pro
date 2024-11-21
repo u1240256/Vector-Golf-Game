@@ -66,7 +66,8 @@ SOURCES += \
     mainwindow.cpp \
     matrix2x2input.cpp \
     tinyexpr/tinyexpr.c \
-    vector2input.cpp
+    vector2input.cpp \
+    vectoriousgolfconnections.cpp
 
 HEADERS += \
     Box2D/Box2D.h \
@@ -126,7 +127,8 @@ HEADERS += \
     mainwindow.h \
     matrix2x2input.h \
     tinyexpr/tinyexpr.h \
-    vector2input.h
+    vector2input.h \
+    vectoriousgolfconnections.h
 
 FORMS += \
     leveldisplayform.ui \

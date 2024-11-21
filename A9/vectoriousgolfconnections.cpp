@@ -1,0 +1,19 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * vectoriousgolfconnections.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/21/24
+ * End Date: ...
+ */
+#include "vectoriousgolfconnections.h"
+#include "levelsmodel.h"
+#include "leveldisplayform.h"
+
+void connectLevelsDisplayFormAndModel( LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel ) {
+    QObject::connect(levelDisplayForm,
+            &LevelDisplayForm::updateWorld,
+            levelsModel,
+            &LevelsModel::updateWorld);
+}
