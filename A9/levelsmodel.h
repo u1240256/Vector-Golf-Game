@@ -9,7 +9,8 @@ class LevelsModel : public QWidget
 public:
     explicit LevelsModel(QWidget *parent = nullptr);
 
-signals:
+public slots:
+    void updateWorld( int levelIndex );
 };
 
 #endif // LEVELSMODEL_H
