@@ -7,31 +7,63 @@ Vector2Input::Vector2Input( QWidget* parent )
     , ui( new Ui::Vector2Input )
 {
     ui->setupUi( this );
+
+    entryInputs.at( 0 ) = ui->entry1Input;
+    entryInputs.at( 1 ) = ui->entry2Input;
+
+    entryChangedSinceCached.fill( false );
+    cachedEntries.fill( 0.0 );
+
+    for( int i = 0; i < 2; ++i ){
+        connect( entryInputs.at( i ),
+                 &QLineEdit::editingFinished,
+                 this,
+                 [ this, i ](){ entryChangedSinceCached.at( i ) = true; } );
+    }
 }
 
 Vector2 Vector2Input::getVector(){
-    double entry1 = evaluateFormula( ui->entry1Input->text() );
-    double entry2 = evaluateFormula( ui->entry2Input->text() );
+    cacheEntries();
+    double entry1 = cachedEntries.at( 0 );
+    double entry2 = cachedEntries.at( 1 );
 
     return Vector2( entry1, entry2 );
 }
 
-void Vector2Input::setEntry1Formula( const QString& formula ){
-    ui->entry1Input->setText( formula );
+void Vector2Input::cacheEntries(){
+    for( int i = 0; i < 2; ++i ){
+        if( entryChangedSinceCached.at( i ) ){
+            QString entryFormula = entryInputs.at( i )->text();
+            cacheEntry( i, evaluateFormula( entryFormula ) );
+        }
+    }
 }
 
-void Vector2Input::setEntry2Formula( const QString& formula ){
-    ui->entry2Input->setText( formula );
+void Vector2Input::cacheEntry( int entryIndex, double valueToCache ){
+    cachedEntries.at( entryIndex ) = valueToCache;
+    entryChangedSinceCached.at( entryIndex ) = false;
 }
 
-void Vector2Input::setEntries( Vector2 vector2 ){
-    ui->entry1Input->setText( QString::number( vector2[ 0 ] ) );
-    ui->entry2Input->setText( QString::number( vector2[ 1 ] ) );
+void Vector2Input::setEntry( int entryIndex, double entryValue ){
+    entryInputs.at( entryIndex )->setText( QString::number( entryValue ) );
+    cacheEntry( entryIndex, entryValue );
+}
+
+void Vector2Input::setEntries( Vector2 entryValues ){
+    for( int i = 0; i < 2; ++i ){
+        setEntry( i, entryValues[ i ] );
+    }
+}
+
+void Vector2Input::setEntryFormula( int entryIndex, const QString& formula ){
+    entryInputs.at( entryIndex )->setText( formula );
+    entryChangedSinceCached.at( entryIndex ) = true;
 }
 
 void Vector2Input::setReadOnly( bool isReadOnly ){
-    ui->entry1Input->setReadOnly( isReadOnly );
-    ui->entry2Input->setReadOnly( isReadOnly );
+    for( QLineEdit* entryInput : entryInputs ){
+        entryInput->setReadOnly( isReadOnly );
+    }
 }
 
 Vector2Input::~Vector2Input()

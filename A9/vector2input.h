@@ -4,6 +4,7 @@
 #include "GolfMath/Vector2.h"
 #include <QWidget>
 #include <QSpinBox>
+#include <array>
 
 namespace Ui {
 class Vector2Input;
@@ -19,13 +20,18 @@ public:
     Vector2 getVector();
 
 public slots:
-    void setEntries( Vector2 vector2 );
-    void setEntry1Formula( const QString& formula );
-    void setEntry2Formula( const QString& formula );
+    void setEntries( Vector2 entryValues );
+    void setEntry( int entryIndex, double entryValue );
+    void setEntryFormula( int entryIndex, const QString& formula );
     void setReadOnly( bool isReadOnly );
 
 private:
     Ui::Vector2Input *ui;
+    std::array<QLineEdit*, 2> entryInputs;
+    std::array<bool, 2> entryChangedSinceCached;
+    std::array<double, 2> cachedEntries;
+    void cacheEntries();
+    void cacheEntry( int entryIndex, double valueToCache );
 };
 
 #endif // VECTOR2INPUT_H

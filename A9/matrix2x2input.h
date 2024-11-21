@@ -3,6 +3,7 @@
 
 #include "GolfMath/Matrix2x2.h"
 #include <QWidget>
+#include <QLineEdit>
 
 namespace Ui {
 class Matrix2x2Input;
@@ -18,15 +19,19 @@ public:
     Matrix2x2 getMatrix();
 
 public slots:
-    void setEntries( Matrix2x2 matrix2x2 );
-    void setEntry11Formula( const QString& formula );
-    void setEntry21Formula( const QString& formula );
-    void setEntry12Formula( const QString& formula );
-    void setEntry22Formula( const QString& formula );
+    void setEntries( Matrix2x2 entryValues );
+    void setEntry( int row, int col, double entryValue );
+    void setEntryFormula( int row, int col, const QString& formula );
     void setReadOnly( bool isReadOnly );
 
 private:
     Ui::Matrix2x2Input *ui;
+    std::array<std::array<QLineEdit*, 2>, 2> entryInputs;
+    std::array<std::array<bool, 2>, 2> entryChangedSinceCached;
+    std::array<std::array<double, 2>, 2> cachedEntries;
+    void cacheEntries();
+    void cacheEntry( int row, int col );
+    void cacheEntry( int row, int col, double valueToCache );
 };
 
 #endif // MATRIX2X2INPUT_H
