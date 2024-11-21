@@ -2,6 +2,7 @@
 #define VECTOR2_H
 
 #include <QDebug>
+#include <QVector2D>
 
 class Vector2 {
     float values[ 2 ];
@@ -41,6 +42,12 @@ public:
     /// \return - Float result of dot operation between two vectors.
     ///
     float operator*( Vector2& operand );
+
+    ///
+    /// \brief asQVector - Returns this vector represented as a QVector.
+    /// \return QVector representation of this vector.
+    ///
+    QVector2D asQVector();
 
     ///
     /// \brief operator << - Output vector to QDebug.
