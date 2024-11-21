@@ -8,8 +8,11 @@
 using std::string;
 
 double evaluateFormula( const QString& formula ){
-    string formulaString = formula.toStdString();
+    if( formula.count( QChar( ' ' ) ) == formula.size() ){
+        return 0.0;
+    }
 
+    string formulaString = formula.toStdString();
     int errorIndex = -1;
     double result = te_interp( formulaString.c_str(), &errorIndex );
 
