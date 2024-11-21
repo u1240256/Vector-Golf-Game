@@ -11,6 +11,7 @@
 #define LEVELSMODEL_H
 
 #include <QWidget>
+#include "level.h"
 
 class LevelsModel : public QWidget
 {
@@ -20,6 +21,12 @@ public:
 
 public slots:
     void updateWorld( int levelIndex );
+
+signals:
+    void updateLevelDisplay( Vector2 golfBallPosition );
+
+private:
+    QVector<Level> levels;
 };
 
 #endif // LEVELSMODEL_H
