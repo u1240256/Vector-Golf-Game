@@ -16,9 +16,9 @@
   <widget class="QWidget" name="centralwidget">
    <layout class="QHBoxLayout" name="horizontalLayout">
     <item>
-     <layout class="QHBoxLayout" name="windowLayout" stretch="1,2">
+     <layout class="QVBoxLayout" name="verticalLayout" stretch="1,2">
       <item>
-       <layout class="QVBoxLayout" name="inputLayout">
+       <layout class="QHBoxLayout" name="horizontalLayout_2">
         <item>
          <widget class="Vector2Input" name="widget_2" native="true"/>
         </item>
@@ -28,7 +28,11 @@
        </layout>
       </item>
       <item>
-       <layout class="QHBoxLayout" name="levelDisplayLayout"/>
+       <layout class="QHBoxLayout" name="windowLayout" stretch="2">
+        <item>
+         <layout class="QHBoxLayout" name="levelDisplayLayout"/>
+        </item>
+       </layout>
       </item>
      </layout>
     </item>
@@ -40,7 +44,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>26</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>
