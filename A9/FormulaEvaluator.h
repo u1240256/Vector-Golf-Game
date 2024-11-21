@@ -5,4 +5,6 @@
 
 double evaluateFormula( const QString& formula );
 
+bool roundIfErrorInRange( double& number, double errorBound );
+
 #endif // FORMULAEVALUATOR_H
