@@ -25,12 +25,16 @@ public:
     explicit LevelDisplayForm(QWidget *parent = nullptr);
     ~LevelDisplayForm();
 
+    void paintEvent(QPaintEvent* paintEvent);
+
 signals:
     void updateWorld( int levelIndex );
 
 private:
     Ui::LevelDisplayForm *ui;
     QTimer timer;
+
+    void drawGrid( QPainter& painter, int levelHeight, int levelWidth );
 };
 
 #endif // LEVELDISPLAYFORM_H
