@@ -59,6 +59,9 @@ SOURCES += \
     GolfMath/Matrix2x2.cpp \
     GolfMath/Vector2.cpp \
     invalidexpressionexception.cpp \
+    level.cpp \
+    leveldisplayform.cpp \
+    levelsmodel.cpp \
     main.cpp \
     mainwindow.cpp \
     matrix2x2input.cpp \
@@ -117,12 +120,16 @@ HEADERS += \
     GolfMath/Matrix2x2.h \
     GolfMath/Vector2.h \
     invalidexpressionexception.h \
+    level.h \
+    leveldisplayform.h \
+    levelsmodel.h \
     mainwindow.h \
     matrix2x2input.h \
     tinyexpr/tinyexpr.h \
     vector2input.h
 
 FORMS += \
+    leveldisplayform.ui \
     mainwindow.ui \
     matrix2x2input.ui \
     vector2input.ui
