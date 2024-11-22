@@ -37,10 +37,11 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
     // Create a painter
     QPainter painter( this );
 
-    drawGrid( painter, 20, 50 );
+    drawGrid( painter, 20, 52 );
 
     painter.setPen( Qt::blue );
-    painter.drawEllipse( QRect(ballPosition.x() + 20, ballPosition.y(), 10, 10));
+    painter.setBrush( Qt::blue );
+    painter.drawEllipse( QRect(ballPosition.x() * gridSize + 15, (15 + 20 * gridSize) - (ballPosition.y() * gridSize), gridSize / 1.5, gridSize / 1.5));
 
     painter.end();
 }
@@ -49,28 +50,36 @@ void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWi
     int scaledHeight = ( this->height() - 30) / levelHeight;
     int scaledWidth = ( this->width() - 30) / levelWidth;
 
-    int gridSize = (scaledHeight < scaledWidth) ? scaledHeight : scaledWidth;
+    gridSize = (scaledHeight < scaledWidth) ? scaledHeight : scaledWidth;
 
     painter.setPen( Qt::white );
 
+
     // Horizontal lines
     for ( int i = 0; i <= levelHeight ; i++ ) {
-        painter.drawLine( 15, i * gridSize + 15, levelWidth * gridSize + 15, i * gridSize + 15);
-
+        painter.setOpacity(0.1);
         if ( i % 4 == 0 ) {
+            painter.setOpacity(1);
             painter.drawText( QPoint( 0, i * gridSize + 20),  QString::number( levelHeight - i ) );
         }
+        painter.drawLine( 15, i * gridSize + 15, levelWidth * gridSize + 15, i * gridSize + 15);
+
+
     }
 
     // Vertical lines
     for ( int j = 0; j <= levelWidth ; j++ ) {
-        painter.drawLine( j * gridSize + 15, 15, j * gridSize + 15, levelHeight * gridSize + 15);
-
+        painter.setOpacity(0.1);
         if ( j % 4 == 0 ) {
+            painter.setOpacity(1);
             painter.drawText( QPoint( j * gridSize + 10, levelHeight * gridSize + 25),  QString::number( j ) );
         }
+        painter.drawLine( j * gridSize + 15, 15, j * gridSize + 15, levelHeight * gridSize + 15);
+
+
     }
 
+    painter.setOpacity(1);
 }
 
 void LevelDisplayForm::updateBallPosition( Vector2 golfBallPosition ) {

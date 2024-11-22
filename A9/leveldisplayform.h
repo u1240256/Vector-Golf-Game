@@ -37,6 +37,7 @@ signals:
 private:
     Ui::LevelDisplayForm *ui;
     QTimer timer;
+    int gridSize;
 
     Vector2 ballPosition;
 
