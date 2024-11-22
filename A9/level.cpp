@@ -61,14 +61,6 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     world.SetContactListener( new ContactListener(golfBall, goal) );
 }
 
-void Level::setGravity( Vector2& newGravity ) {
-    gravity = newGravity;
-}
-
-void Level::setWind( Vector2& newWind ) {
-    wind = newWind;
-}
-
 void Level::updateWorld() {
     world.Step(1.0/60.0, 6, 2);
 }

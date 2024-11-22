@@ -23,8 +23,6 @@ class Level
 
 public:
     Level();
-    void setGravity( Vector2& newGravity );
-    void setWind( Vector2& newWind );
     void setGoal( Vector2 goalLocation );
     void updateWorld();
     Vector2 getGolfBallPosition();
