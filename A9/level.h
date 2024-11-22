@@ -11,14 +11,21 @@
 #define LEVEL_H
 
 #include "GolfMath/Vector2.h"
+#include "Box2D/Box2D.h"
+
 class Level
 {
     Vector2 gravity;
     Vector2 wind;
+    b2World world;
+    b2Body* golfBall;
+
 public:
     Level();
     void setGravity( Vector2& newGravity );
     void setWind( Vector2& newWind );
+    void updateWorld();
+    Vector2 getGolfBallPosition();
 };
 
 #endif // LEVEL_H

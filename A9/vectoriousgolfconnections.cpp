@@ -16,4 +16,9 @@ void connectLevelsDisplayFormAndModel( LevelDisplayForm* levelDisplayForm, Level
             &LevelDisplayForm::updateWorld,
             levelsModel,
             &LevelsModel::updateWorld);
+
+    QObject::connect(levelsModel,
+                     &LevelsModel::updateLevelDisplay,
+                     levelDisplayForm,
+                     &LevelDisplayForm::updateBallPosition);
 }

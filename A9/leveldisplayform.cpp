@@ -37,21 +37,42 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
     // Create a painter
     QPainter painter( this );
 
-    drawGrid( painter, 100, 100 );
+    drawGrid( painter, 20, 50 );
+
+    painter.setPen( Qt::blue );
+    painter.drawEllipse( QRect(ballPosition.x() + 20, ballPosition.y(), 10, 10));
 
     painter.end();
 }
 
 void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWidth ) {
-    int gridSize = 20;
+    int scaledHeight = ( this->height() - 30) / levelHeight;
+    int scaledWidth = ( this->width() - 30) / levelWidth;
+
+    int gridSize = (scaledHeight < scaledWidth) ? scaledHeight : scaledWidth;
+
     painter.setPen( Qt::white );
 
-    for ( int i = 0; i < levelHeight ; i++ ) {
-        painter.drawLine( 0, i * gridSize, levelWidth * gridSize, i * gridSize );
+    // Horizontal lines
+    for ( int i = 0; i <= levelHeight ; i++ ) {
+        painter.drawLine( 15, i * gridSize + 15, levelWidth * gridSize + 15, i * gridSize + 15);
+
+        if ( i % 4 == 0 ) {
+            painter.drawText( QPoint( 0, i * gridSize + 20),  QString::number( levelHeight - i ) );
+        }
     }
 
-    for ( int j = 0; j < levelWidth ; j++ ) {
-        painter.drawLine( j * gridSize, 0, j * gridSize, levelHeight * gridSize );
+    // Vertical lines
+    for ( int j = 0; j <= levelWidth ; j++ ) {
+        painter.drawLine( j * gridSize + 15, 15, j * gridSize + 15, levelHeight * gridSize + 15);
+
+        if ( j % 4 == 0 ) {
+            painter.drawText( QPoint( j * gridSize + 10, levelHeight * gridSize + 25),  QString::number( j ) );
+        }
     }
 
+}
+
+void LevelDisplayForm::updateBallPosition( Vector2 golfBallPosition ) {
+    ballPosition = golfBallPosition;
 }

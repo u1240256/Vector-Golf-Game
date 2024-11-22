@@ -11,8 +11,10 @@
 
 LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
-{}
+{
+}
 
 void LevelsModel::updateWorld( int levelIndex ) {
-    qDebug() << levelIndex;
+    level0.updateWorld();
+    emit updateLevelDisplay( level0.getGolfBallPosition() );
 }
