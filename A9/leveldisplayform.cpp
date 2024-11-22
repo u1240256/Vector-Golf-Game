@@ -41,7 +41,7 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
 
     painter.setPen( Qt::black );
     painter.setBrush( Qt::white );
-    painter.drawEllipse( QRect(ballPosition.x() * gridSize + 15, (15 + 20 * gridSize) - (ballPosition.y() * gridSize), gridSize, gridSize));
+    painter.drawEllipse( QRect(ballPosition.x() * gridSize + 15, (15 + 19.9 * gridSize) - (ballPosition.y() * gridSize), gridSize, gridSize));
 
     painter.end();
 }
