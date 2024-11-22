@@ -11,6 +11,6 @@ void ContactListener::BeginContact(b2Contact* contact) {
     b2Body* secondCollidingBody = contact->GetFixtureB()->GetBody();
 
     if ((firstCollidingBody == golfBallPosition && secondCollidingBody == goalPosition) || (firstCollidingBody == goalPosition && secondCollidingBody == golfBallPosition)) {
-        emit levelCompleted();
+        qDebug() << "test";
     }
 }

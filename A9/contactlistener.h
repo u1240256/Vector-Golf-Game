@@ -4,14 +4,10 @@
 #include "Box2D/Box2D.h"
 #include <QObject>
 
-class ContactListener : public b2ContactListener, public QObject {
-    Q_OBJECT
+class ContactListener : public b2ContactListener {
 
 public:
     ContactListener( b2Body* golfBallPosition, b2Body* goalPosition );
-
-signals:
-    void levelCompleted();
 
 private:
     b2Body* golfBallPosition;
