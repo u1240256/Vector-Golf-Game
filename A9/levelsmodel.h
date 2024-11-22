@@ -26,8 +26,7 @@ signals:
     void updateLevelDisplay( Vector2 golfBallPosition );
 
 private:
-    QVector<Level> levels;
-    Level level0;
+    QVector<Level*> levels;
 };
 
 #endif // LEVELSMODEL_H
