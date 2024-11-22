@@ -38,6 +38,8 @@ private:
     Ui::LevelDisplayForm *ui;
     QTimer timer;
 
+    Vector2 ballPosition;
+
     void drawGrid( QPainter& painter, int levelHeight, int levelWidth );
 };
 

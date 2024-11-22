@@ -39,6 +39,9 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
 
     drawGrid( painter, 20, 50 );
 
+    painter.setPen( Qt::blue );
+    painter.drawEllipse( QRect(ballPosition.x() + 20, ballPosition.y(), 10, 10));
+
     painter.end();
 }
 
@@ -71,10 +74,5 @@ void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWi
 }
 
 void LevelDisplayForm::updateBallPosition( Vector2 golfBallPosition ) {
-    QPainter painter( this );
-
-    painter.setPen( Qt::blue );
-    painter.drawEllipse( QRect(golfBallPosition.x(), golfBallPosition.y(), 1, 1));
-
-    painter.end();
+    ballPosition = golfBallPosition;
 }

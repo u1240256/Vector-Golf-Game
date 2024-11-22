@@ -9,7 +9,7 @@
  */
 #include "level.h"
 
-Level::Level() : world( b2Vec2( 0.0f, 9.8f ) ) {
+Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     gravity = Vector2( 0 , -9.8);
 
     // Define the ground body.
@@ -33,7 +33,7 @@ Level::Level() : world( b2Vec2( 0.0f, 9.8f ) ) {
     // Define the dynamic body. We set its position and call the body factory.
     b2BodyDef bodyDef;
     bodyDef.type = b2_dynamicBody;
-    bodyDef.position.Set(0.0f, 4.0f);
+    bodyDef.position.Set(0.0f, 100.0f);
 
     golfBall = world.CreateBody(&bodyDef);
 
@@ -50,7 +50,7 @@ Level::Level() : world( b2Vec2( 0.0f, 9.8f ) ) {
 
     // Override the default friction.
     fixtureDef.friction = 0.7f;
-    fixtureDef.restitution = 0.2;
+    fixtureDef.restitution = 0.9f;
 
     // Add the shape to the body.
     golfBall->CreateFixture(&fixtureDef);

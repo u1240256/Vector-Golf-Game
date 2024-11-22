@@ -27,6 +27,7 @@ signals:
 
 private:
     QVector<Level> levels;
+    Level level0;
 };
 
 #endif // LEVELSMODEL_H
