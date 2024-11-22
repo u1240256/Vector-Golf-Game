@@ -66,8 +66,11 @@ SOURCES += \
     mainwindow.cpp \
     matrix2x2input.cpp \
     tinyexpr/tinyexpr.c \
+    transformablerect.cpp \
+    transformablesquare.cpp \
     vec2comboinput.cpp \
     vector2input.cpp \
+    vectorgolfinputwidgets.cpp \
     vectoriousgolfconnections.cpp
 
 HEADERS += \
@@ -128,8 +131,11 @@ HEADERS += \
     mainwindow.h \
     matrix2x2input.h \
     tinyexpr/tinyexpr.h \
+    transformablerect.h \
+    transformablesquare.h \
     vec2comboinput.h \
     vector2input.h \
+    vectorgolfinputwidgets.h \
     vectoriousgolfconnections.h
 
 FORMS += \
@@ -137,7 +143,8 @@ FORMS += \
     mainwindow.ui \
     matrix2x2input.ui \
     vec2comboinput.ui \
-    vector2input.ui
+    vector2input.ui \
+    vectorgolfinputwidgets.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
