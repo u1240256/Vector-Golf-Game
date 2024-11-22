@@ -24,7 +24,7 @@
      </property>
      <property name="font">
       <font>
-       <pointsize>20</pointsize>
+       <pointsize>10</pointsize>
        <bold>true</bold>
       </font>
      </property>
@@ -49,7 +49,7 @@
      </property>
      <property name="font">
       <font>
-       <pointsize>28</pointsize>
+       <pointsize>20</pointsize>
        <bold>true</bold>
       </font>
      </property>
@@ -71,7 +71,7 @@
      </property>
      <property name="font">
       <font>
-       <pointsize>20</pointsize>
+       <pointsize>10</pointsize>
        <bold>true</bold>
       </font>
      </property>
@@ -96,7 +96,7 @@
      </property>
      <property name="font">
       <font>
-       <pointsize>28</pointsize>
+       <pointsize>20</pointsize>
        <bold>true</bold>
       </font>
      </property>
