@@ -40,12 +40,12 @@ void Vec2ComboInput::updatePlayerVector(){
 
     Vector2 leftVector = ui->leftVector->getVector();
     Vector2 rightVector = ui->rightVector->getVector();
-    double rightScalar = ui->rightMultiplierSpinBox->value();
     double leftScalar = ui->leftMultiplierSpinBox->value();
+    double rightScalar = ui->rightMultiplierSpinBox->value();
 
-    Vector2 linearComboLeftSide = leftVector * leftScalar;
-    Vector2 linearComboRightSide = rightVector * rightScalar;
-    Vector2 linearCombo = linearComboLeftSide + linearComboRightSide;
+    Vector2 leftTerm = leftVector * leftScalar;
+    Vector2 rightTerm = rightVector * rightScalar;
+    Vector2 linearCombo = leftTerm + rightTerm;
 
     ui->playerVector->setEntries( linearCombo );
 }
