@@ -4,6 +4,10 @@
 #include <QMainWindow>
 #include "leveldisplayform.h"
 #include "levelsmodel.h"
+#include "directionmagnitudedisplay.h"
+
+#include "vector2input.h"
+#include "matrix2x2input.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -19,7 +23,15 @@ public:
     MainWindow( LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel, QWidget *parent = nullptr );
     ~MainWindow();
 
+private slots:
+    void onSwingButtonClicked();
+
+signals:
+    void vectorComputed(float x, float y, float magnitude);
+
+
 private:
     Ui::MainWindow *ui;
+    directionmagnitudedisplay *directionMagnitudeDisplayWidget;
 };
 #endif // MAINWINDOW_H
