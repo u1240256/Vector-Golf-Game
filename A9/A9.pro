@@ -58,6 +58,7 @@ SOURCES += \
     FormulaEvaluator.cpp \
     GolfMath/Matrix2x2.cpp \
     GolfMath/Vector2.cpp \
+    contactlistener.cpp \
     directionmagnitudedisplay.cpp \
     invalidexpressionexception.cpp \
     level.cpp \
@@ -122,6 +123,7 @@ HEADERS += \
     FormulaEvaluator.h \
     GolfMath/Matrix2x2.h \
     GolfMath/Vector2.h \
+    contactlistener.h \
     directionmagnitudedisplay.h \
     invalidexpressionexception.h \
     level.h \

@@ -8,6 +8,7 @@
  * End Date: ...
  */
 #include "level.h"
+#include "contactlistener.h"
 
 Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     gravity = Vector2( 0 , -9.8);
@@ -56,6 +57,8 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     golfBall->CreateFixture(&fixtureDef);
 
     setGoal( Vector2( 50, 0 ) );
+
+    world.SetContactListener( new ContactListener(golfBall, goal) );
 }
 
 void Level::setGravity( Vector2& newGravity ) {
