@@ -39,9 +39,9 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
 
     drawGrid( painter, 20, 52 );
 
-    painter.setPen( Qt::blue );
-    painter.setBrush( Qt::blue );
-    painter.drawEllipse( QRect(ballPosition.x() * gridSize + 15, (15 + 20 * gridSize) - (ballPosition.y() * gridSize), gridSize / 1.5, gridSize / 1.5));
+    painter.setPen( Qt::black );
+    painter.setBrush( Qt::white );
+    painter.drawEllipse( QRect(ballPosition.x() * gridSize + 15, (15 + 20 * gridSize) - (ballPosition.y() * gridSize), gridSize, gridSize));
 
     painter.end();
 }
@@ -52,12 +52,15 @@ void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWi
 
     gridSize = (scaledHeight < scaledWidth) ? scaledHeight : scaledWidth;
 
+    painter.setBrush( QBrush( QColor( 91, 138, 91 ) ) );
+    painter.drawRect( QRect( 15, 15, gridSize * levelWidth, gridSize * levelHeight ) );
+
     painter.setPen( Qt::white );
 
 
     // Horizontal lines
     for ( int i = 0; i <= levelHeight ; i++ ) {
-        painter.setOpacity(0.1);
+        painter.setOpacity(0.2);
         if ( i % 4 == 0 ) {
             painter.setOpacity(1);
             painter.drawText( QPoint( 0, i * gridSize + 20),  QString::number( levelHeight - i ) );
@@ -69,7 +72,7 @@ void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWi
 
     // Vertical lines
     for ( int j = 0; j <= levelWidth ; j++ ) {
-        painter.setOpacity(0.1);
+        painter.setOpacity(0.2);
         if ( j % 4 == 0 ) {
             painter.setOpacity(1);
             painter.drawText( QPoint( j * gridSize + 10, levelHeight * gridSize + 25),  QString::number( j ) );
