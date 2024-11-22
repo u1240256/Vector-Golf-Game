@@ -23,7 +23,7 @@ public slots:
     void updateWorld( int levelIndex );
 
 signals:
-    void updateLevelDisplay( Vector2 golfBallPosition );
+    void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition );
 
 private:
     QVector<Level*> levels;

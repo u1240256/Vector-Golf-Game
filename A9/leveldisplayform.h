@@ -29,7 +29,7 @@ public:
     void paintEvent(QPaintEvent* paintEvent);
 
 public slots:
-    void updateBallPosition( Vector2 golfBallPosition );
+    void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition );
 
 signals:
     void updateWorld( int levelIndex );
@@ -40,6 +40,7 @@ private:
     int gridSize;
 
     Vector2 ballPosition;
+    Vector2 goalPosition;
 
     void drawGrid( QPainter& painter, int levelHeight, int levelWidth );
 };

@@ -17,5 +17,5 @@ LevelsModel::LevelsModel(QWidget *parent)
 
 void LevelsModel::updateWorld( int levelIndex ) {
     levels[levelIndex]->updateWorld();
-    emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition() );
+    emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition() );
 }

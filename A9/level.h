@@ -19,13 +19,16 @@ class Level
     Vector2 wind;
     b2World world;
     b2Body* golfBall;
+    b2Body* goal;
 
 public:
     Level();
     void setGravity( Vector2& newGravity );
     void setWind( Vector2& newWind );
+    void setGoal( Vector2 goalLocation );
     void updateWorld();
     Vector2 getGolfBallPosition();
+    Vector2 getGoalPosition();
 };
 
 #endif // LEVEL_H
