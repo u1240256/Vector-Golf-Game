@@ -37,21 +37,54 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
     // Create a painter
     QPainter painter( this );
 
-    drawGrid( painter, 100, 100 );
+    drawGrid( painter, 20, 52 );
+
+    painter.setPen( Qt::black );
+    painter.setBrush( Qt::white );
+    painter.drawEllipse( QRect(ballPosition.x() * gridSize + 15, (15 + 19.9 * gridSize) - (ballPosition.y() * gridSize), gridSize, gridSize));
 
     painter.end();
 }
 
 void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWidth ) {
-    int gridSize = 20;
+    int scaledHeight = ( this->height() - 30) / levelHeight;
+    int scaledWidth = ( this->width() - 30) / levelWidth;
+
+    gridSize = (scaledHeight < scaledWidth) ? scaledHeight : scaledWidth;
+
+    painter.setBrush( QBrush( QColor( 91, 138, 91 ) ) );
+    painter.drawRect( QRect( 15, 15, gridSize * levelWidth, gridSize * levelHeight ) );
+
     painter.setPen( Qt::white );
 
-    for ( int i = 0; i < levelHeight ; i++ ) {
-        painter.drawLine( 0, i * gridSize, levelWidth * gridSize, i * gridSize );
+
+    // Horizontal lines
+    for ( int i = 0; i <= levelHeight ; i++ ) {
+        painter.setOpacity(0.2);
+        if ( i % 4 == 0 ) {
+            painter.setOpacity(1);
+            painter.drawText( QPoint( 0, i * gridSize + 20),  QString::number( levelHeight - i ) );
+        }
+        painter.drawLine( 15, i * gridSize + 15, levelWidth * gridSize + 15, i * gridSize + 15);
+
+
     }
 
-    for ( int j = 0; j < levelWidth ; j++ ) {
-        painter.drawLine( j * gridSize, 0, j * gridSize, levelHeight * gridSize );
+    // Vertical lines
+    for ( int j = 0; j <= levelWidth ; j++ ) {
+        painter.setOpacity(0.2);
+        if ( j % 4 == 0 ) {
+            painter.setOpacity(1);
+            painter.drawText( QPoint( j * gridSize + 10, levelHeight * gridSize + 25),  QString::number( j ) );
+        }
+        painter.drawLine( j * gridSize + 15, 15, j * gridSize + 15, levelHeight * gridSize + 15);
+
+
     }
 
+    painter.setOpacity(1);
+}
+
+void LevelDisplayForm::updateBallPosition( Vector2 golfBallPosition ) {
+    ballPosition = golfBallPosition;
 }

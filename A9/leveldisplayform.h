@@ -12,6 +12,7 @@
 
 #include <QWidget>
 #include <QTimer>
+#include "GolfMath/Vector2.h"
 
 namespace Ui {
 class LevelDisplayForm;
@@ -27,12 +28,18 @@ public:
 
     void paintEvent(QPaintEvent* paintEvent);
 
+public slots:
+    void updateBallPosition( Vector2 golfBallPosition );
+
 signals:
     void updateWorld( int levelIndex );
 
 private:
     Ui::LevelDisplayForm *ui;
     QTimer timer;
+    int gridSize;
+
+    Vector2 ballPosition;
 
     void drawGrid( QPainter& painter, int levelHeight, int levelWidth );
 };
