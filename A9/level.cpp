@@ -8,6 +8,7 @@
  * End Date: ...
  */
 #include "level.h"
+#include "contactlistener.h"
 
 Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     gravity = Vector2( 0 , -9.8);
@@ -33,7 +34,7 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     // Define the dynamic body. We set its position and call the body factory.
     b2BodyDef bodyDef;
     bodyDef.type = b2_dynamicBody;
-    bodyDef.position.Set(0.0f, 20.0f);
+    bodyDef.position.Set(50.0f, 20.0f);
 
     golfBall = world.CreateBody(&bodyDef);
 
@@ -54,12 +55,45 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
 
     // Add the shape to the body.
     golfBall->CreateFixture(&fixtureDef);
+
+    setGoal( Vector2( 50, 0 ) );
+    contactListener = new ContactListener(golfBall, goal);
+    world.SetContactListener( contactListener );
 }
 
 void Level::updateWorld() {
     world.Step(1.0/60.0, 6, 2);
 }
 
+Vector2 Level::getGoalPosition() {
+    return Vector2(goal->GetPosition().x, goal->GetPosition().y);
+}
+
 Vector2 Level::getGolfBallPosition() {
     return Vector2(golfBall->GetPosition().x, golfBall->GetPosition().y );
 }
+
+void Level::setGoal( Vector2 goalLocation ) {
+    b2BodyDef goalDef;
+    goalDef.type = b2_staticBody;
+    goalDef.position.Set( goalLocation.x(), goalLocation.y() );
+    goal = world.CreateBody( &goalDef );
+
+    // Define another box shape for our dynamic body.
+    b2PolygonShape goalShape;
+    goalShape.SetAsBox(0.5f, 0.5f);
+
+    // Define the dynamic body fixture.
+    b2FixtureDef fixtureDef;
+    fixtureDef.shape = &goalShape;
+
+    // Add the shape to the body.
+    goal->CreateFixture(&fixtureDef);
+}
+
+ContactListener& Level::getContactListener() {
+    return *contactListener;
+}
+
+
+

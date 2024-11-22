@@ -11,6 +11,7 @@
 #define LEVEL_H
 
 #include "GolfMath/Vector2.h"
+#include "contactlistener.h"
 #include "Box2D/Box2D.h"
 
 class Level
@@ -19,13 +20,18 @@ class Level
     Vector2 wind;
     b2World world;
     b2Body* golfBall;
+    b2Body* goal;
+    ContactListener* contactListener;
 
 public:
     Level();
     void setGravity( Vector2& newGravity );
     void setWind( Vector2& newWind );
+    void setGoal( Vector2 goalLocation );
     void updateWorld();
     Vector2 getGolfBallPosition();
+    Vector2 getGoalPosition();
+    ContactListener& getContactListener();
 };
 
 #endif // LEVEL_H

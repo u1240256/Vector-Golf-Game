@@ -39,10 +39,15 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
 
     drawGrid( painter, 20, 52 );
 
+    //Draw Ball
     painter.setPen( Qt::black );
     painter.setBrush( Qt::white );
     painter.drawEllipse( QRect(ballPosition.x() * gridSize + 15, (15 + 19.9 * gridSize) - (ballPosition.y() * gridSize), gridSize, gridSize));
 
+    //Draw Goal
+    painter.setPen( Qt::red );
+    painter.setBrush( Qt::blue );
+    painter.drawRect( QRect(goalPosition.x() * gridSize + 15, (15 + 20 * gridSize) - (goalPosition.y() * gridSize), gridSize, gridSize) );
     painter.end();
 }
 
@@ -85,6 +90,12 @@ void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWi
     painter.setOpacity(1);
 }
 
-void LevelDisplayForm::updateBallPosition( Vector2 golfBallPosition ) {
+void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition ) {
     ballPosition = golfBallPosition;
+    this->goalPosition = goalHolePosition;
+}
+
+void LevelDisplayForm::levelCompleted() {
+    qDebug() << "Level Completed";
+    timer.stop();
 }
