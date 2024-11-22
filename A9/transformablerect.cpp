@@ -5,6 +5,6 @@
 #include <Box2D/Box2D.h>
 #include <stdio.h>
 
-TransformableRect::TransformableRect() {
+TransformableRect::TransformableRect( Vector2 bottomLeftCorner, float32 width, float32 height ) {
 
 }
