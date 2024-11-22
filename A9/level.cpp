@@ -34,7 +34,7 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     // Define the dynamic body. We set its position and call the body factory.
     b2BodyDef bodyDef;
     bodyDef.type = b2_dynamicBody;
-    bodyDef.position.Set(0.0f, 20.0f);
+    bodyDef.position.Set(50.0f, 20.0f);
 
     golfBall = world.CreateBody(&bodyDef);
 
@@ -57,8 +57,8 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     golfBall->CreateFixture(&fixtureDef);
 
     setGoal( Vector2( 50, 0 ) );
-
-    world.SetContactListener( new ContactListener(golfBall, goal) );
+    contactListener = new ContactListener(golfBall, goal);
+    world.SetContactListener( contactListener );
 }
 
 void Level::setGravity( Vector2& newGravity ) {
@@ -97,6 +97,10 @@ void Level::setGoal( Vector2 goalLocation ) {
 
     // Add the shape to the body.
     goal->CreateFixture(&fixtureDef);
+}
+
+ContactListener& Level::getContactListener() {
+    return *contactListener;
 }
 
 

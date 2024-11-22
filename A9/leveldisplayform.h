@@ -31,6 +31,8 @@ public:
 public slots:
     void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition );
 
+    void levelCompleted();
+
 signals:
     void updateWorld( int levelIndex );
 

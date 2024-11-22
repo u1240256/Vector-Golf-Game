@@ -94,3 +94,8 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
     ballPosition = golfBallPosition;
     this->goalPosition = goalHolePosition;
 }
+
+void LevelDisplayForm::levelCompleted() {
+    qDebug() << "Level Completed";
+    timer.stop();
+}

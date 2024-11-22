@@ -24,6 +24,7 @@ public slots:
 
 signals:
     void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition );
+    void levelCompleted();
 
 private:
     QVector<Level*> levels;
