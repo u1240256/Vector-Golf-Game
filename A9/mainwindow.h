@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include "leveldisplayform.h"
 #include "levelsmodel.h"
+#include "directionmagnitudedisplay.h"
 
 #include "vector2input.h"
 #include "matrix2x2input.h"
@@ -25,9 +26,12 @@ public:
 private slots:
     void onSwingButtonClicked();
 
+signals:
+    void vectorComputed(float x, float y, float magnitude);
+
 
 private:
     Ui::MainWindow *ui;
-    void clearLayout(QLayout* layout);
+    directionmagnitudedisplay *directionMagnitudeDisplayWidget;
 };
 #endif // MAINWINDOW_H

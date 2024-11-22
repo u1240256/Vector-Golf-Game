@@ -14,6 +14,10 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     ui->levelDisplayLayout->addWidget( levelDisplayForm );
     connectLevelsDisplayFormAndModel( levelDisplayForm, levelsModel );
 
+    directionMagnitudeDisplayWidget = new directionmagnitudedisplay(this);
+    //ui->horizontalLayout_2->addWidget(directionMagnitudeDisplayWidget);
+    ui->horizontalLayout_2->insertWidget(0, directionMagnitudeDisplayWidget);
+
     connect(ui->swingButton, &QPushButton::clicked, this, &MainWindow::onSwingButtonClicked);
 }
 
@@ -31,36 +35,12 @@ void MainWindow::onSwingButtonClicked() {
 
         float magnitude = sqrt(pow(finalVector.x(), 2) + pow(finalVector.y(), 2));
 
-        // Clear the previous result before we are going to display a new one
-        // clearLayout(ui->levelDisplayLayout);
-        // if (ui->levelDisplayLayout->count() > 0) {
-        //     qDebug() << "Layout has existing content. Clearing...";
-        //     clearLayout(ui->levelDisplayLayout);
-        // } else {
-        //     qDebug() << "Layout is already empty.";
-        // }
+        directionMagnitudeDisplayWidget->updateValues(finalVector.x(), finalVector.y(), magnitude);
 
-
-        ui->levelDisplayLayout->addWidget(new QLabel(
-            QString("Direction: [%1, %2], Magnitude: %3")
-                .arg(finalVector.x())
-                .arg(finalVector.y())
-                .arg(magnitude), this));
+        emit vectorComputed(finalVector.x(), finalVector.y(), magnitude);
 
     }catch(std::exception& e){ // Error handling
         QMessageBox::warning(this, "Error", QString("An error occurred").arg(e.what()));
     }
 }
-
-// Clear layouts to avoid duplicate results
-// void MainWindow::clearLayout(QLayout* layout) {
-//     if (!layout) return; // Check if layout is empty
-//     while (QLayoutItem* item = layout->takeAt(0)) {
-//         if (item->widget()) {
-//             delete item->widget();
-//         }
-//         delete item;
-//     }
-// }
-
 
