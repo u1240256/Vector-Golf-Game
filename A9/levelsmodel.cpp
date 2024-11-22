@@ -8,6 +8,7 @@
  * End Date: ...
  */
 #include "levelsmodel.h"
+#include "GolfMath/Vector2.h"
 
 LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
@@ -18,4 +19,8 @@ LevelsModel::LevelsModel(QWidget *parent)
 void LevelsModel::updateWorld( int levelIndex ) {
     levels[levelIndex]->updateWorld();
     emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition() );
+}
+
+void LevelsModel::hitBall( Vector2 velocity ) {
+    levels[0]->setGolfBallVelocity(velocity);
 }

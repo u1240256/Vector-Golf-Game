@@ -56,11 +56,11 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     golfBall->CreateFixture(&fixtureDef);
 }
 
-void Level::setGravity( Vector2& newGravity ) {
+void Level::setGravity( Vector2 newGravity ) {
     gravity = newGravity;
 }
 
-void Level::setWind( Vector2& newWind ) {
+void Level::setWind( Vector2 newWind ) {
     wind = newWind;
 }
 
@@ -70,4 +70,8 @@ void Level::updateWorld() {
 
 Vector2 Level::getGolfBallPosition() {
     return Vector2(golfBall->GetPosition().x, golfBall->GetPosition().y );
+}
+
+void Level::setGolfBallVelocity(Vector2 velocity) {
+    golfBall->SetLinearVelocity(velocity.asb2Vec2());
 }

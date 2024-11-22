@@ -3,6 +3,8 @@
 
 #include <QDialog>
 
+#include "GolfMath/Vector2.h"
+
 namespace Ui {
 class directionmagnitudedisplay;
 }
@@ -15,7 +17,7 @@ public:
     explicit directionmagnitudedisplay(QWidget *parent = nullptr);
     ~directionmagnitudedisplay();
 
-    void updateValues(float x, float y, float magnitude);
+    void updateValues(Vector2 velocity);
 
 private:
     Ui::directionmagnitudedisplay *ui;

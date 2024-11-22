@@ -22,6 +22,8 @@ public:
 public slots:
     void updateWorld( int levelIndex );
 
+    void hitBall( Vector2 golfBallVelocity );
+
 signals:
     void updateLevelDisplay( Vector2 golfBallPosition );
 
