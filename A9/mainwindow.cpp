@@ -4,6 +4,7 @@
 
 #include <QMessageBox>
 #include <QLabel>
+#include <QDebug>
 
 MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel, QWidget *parent)
     : QMainWindow(parent)
@@ -31,7 +32,14 @@ void MainWindow::onSwingButtonClicked() {
         float magnitude = sqrt(pow(finalVector.x(), 2) + pow(finalVector.y(), 2));
 
         // Clear the previous result before we are going to display a new one
-        clearLayout(ui->levelDisplayLayout);
+        // clearLayout(ui->levelDisplayLayout);
+        // if (ui->levelDisplayLayout->count() > 0) {
+        //     qDebug() << "Layout has existing content. Clearing...";
+        //     clearLayout(ui->levelDisplayLayout);
+        // } else {
+        //     qDebug() << "Layout is already empty.";
+        // }
+
 
         ui->levelDisplayLayout->addWidget(new QLabel(
             QString("Direction: [%1, %2], Magnitude: %3")
@@ -45,11 +53,14 @@ void MainWindow::onSwingButtonClicked() {
 }
 
 // Clear layouts to avoid duplicate results
-void MainWindow::clearLayout(QLayout* layout) {
-    while (QLayoutItem* item = layout->takeAt(0)) {
-        delete item->widget();
-        delete item;
-    }
-}
+// void MainWindow::clearLayout(QLayout* layout) {
+//     if (!layout) return; // Check if layout is empty
+//     while (QLayoutItem* item = layout->takeAt(0)) {
+//         if (item->widget()) {
+//             delete item->widget();
+//         }
+//         delete item;
+//     }
+// }
 
 
