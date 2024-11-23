@@ -19,6 +19,19 @@
   <property name="styleSheet">
    <string notr="true"/>
   </property>
+  <widget class="QLabel" name="BallPositionLabel">
+   <property name="geometry">
+    <rect>
+     <x>570</x>
+     <y>30</y>
+     <width>201</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Ball Position:</string>
+   </property>
+  </widget>
  </widget>
  <resources/>
  <connections/>

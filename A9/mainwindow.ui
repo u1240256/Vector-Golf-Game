@@ -16,7 +16,7 @@
   <widget class="QWidget" name="centralwidget">
    <layout class="QHBoxLayout" name="horizontalLayout">
     <item>
-     <layout class="QVBoxLayout" name="verticalLayout" stretch="1,2,0">
+     <layout class="QVBoxLayout" name="verticalLayout" stretch="1,2">
       <item>
        <layout class="QHBoxLayout" name="horizontalLayout_2">
         <item>
@@ -46,13 +46,6 @@
          <layout class="QHBoxLayout" name="levelDisplayLayout"/>
         </item>
        </layout>
-      </item>
-      <item>
-       <widget class="QLabel" name="BallPosition">
-        <property name="text">
-         <string>Ball Position:</string>
-        </property>
-       </widget>
       </item>
      </layout>
     </item>
