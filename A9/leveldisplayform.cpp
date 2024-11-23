@@ -93,6 +93,11 @@ void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWi
 void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition ) {
     ballPosition = golfBallPosition;
     this->goalPosition = goalHolePosition;
+    QString positionText = "Ball Position: ("
+                           + QString::number( golfBallPosition.x() ) + ", "
+                           + QString::number( golfBallPosition.y() ) + ")";
+
+    ui->BallPositionLabel->setText(positionText);
 }
 
 void LevelDisplayForm::levelCompleted() {
