@@ -25,6 +25,7 @@ public:
 
 private slots:
     void onSwingButtonClicked();
+    void onResetButtonClicked();
 
 signals:
     void vectorComputed(float x, float y, float magnitude);
@@ -33,5 +34,7 @@ signals:
 private:
     Ui::MainWindow *ui;
     directionmagnitudedisplay *directionMagnitudeDisplayWidget;
+    LevelDisplayForm* levelDisplayForm;
+    LevelsModel* levelsModel;
 };
 #endif // MAINWINDOW_H

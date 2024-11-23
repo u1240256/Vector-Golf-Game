@@ -30,6 +30,7 @@ public:
     Vector2 getGolfBallPosition();
     Vector2 getGoalPosition();
     ContactListener& getContactListener();
+    void resetBallPosition( Vector2& position );
 };
 
 #endif // LEVEL_H

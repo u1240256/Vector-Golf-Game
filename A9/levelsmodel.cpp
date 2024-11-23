@@ -24,3 +24,11 @@ void LevelsModel::updateWorld( int levelIndex ) {
         emit levelCompleted();
     }
 }
+
+Level* LevelsModel::getLevel(int index) const {
+    if (index >= 0 && index < levels.size()) {
+        return levels[index];  // Return the level at the given index
+    }
+    return nullptr;  // Return nullptr if the index is invalid
+}
+
