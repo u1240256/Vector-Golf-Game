@@ -44,11 +44,40 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
     painter.setBrush( Qt::white );
     painter.drawEllipse( QRect(ballPosition.x() * gridSize + 15, (15 + 19.9 * gridSize) - (ballPosition.y() * gridSize), gridSize, gridSize));
 
-    //Draw Goal
-    painter.setPen( Qt::red );
-    painter.setBrush( Qt::blue );
-    painter.drawRect( QRect(goalPosition.x() * gridSize + 15, (15 + 20 * gridSize) - (goalPosition.y() * gridSize), gridSize, gridSize) );
-    painter.end();
+    // Draw Goal/Hole
+    painter.setPen(Qt::red);
+    painter.setBrush(Qt::blue);
+    painter.drawRect(QRect(goalPosition.x() * gridSize + 15,
+                           (15 + 20 * gridSize) - (goalPosition.y() * gridSize),
+                           gridSize, gridSize));
+
+    // Draw Flag Pole (Yellow)
+    // Center pole on the blue block
+    float flagPoleX = goalPosition.x() + 0.5f;
+    float flagPoleHeight = 2.0f;
+    painter.setPen(Qt::black);
+    painter.setBrush(Qt::yellow);
+    painter.drawRect(QRectF((flagPoleX * gridSize) + 15 - 1,
+                            (15 + 20 * gridSize) - ((goalPosition.y() + flagPoleHeight) * gridSize),
+                            2,
+                            flagPoleHeight * gridSize));
+
+    // Draw Flag (Red color and align vertical edge to the pole)
+    float flagX = flagPoleX;
+
+    float flagHeight = 0.5f;
+    float sideLength = (2 * flagHeight) / sqrt(3);
+    float flagY = goalPosition.y() + flagPoleHeight - sideLength; // Top of the pole
+
+    QPolygon flag;
+    flag << QPoint((flagX * gridSize) + 15, (15 + 20 * gridSize) - ((flagY + 0.5f) * gridSize))  // Top point of the flag
+         << QPoint((flagX * gridSize) + 15, (15 + 20 * gridSize) - (flagY * gridSize))          // Base left (align to pole)
+         << QPoint((flagX * gridSize) + 15 + 0.6f * gridSize, (15 + 20 * gridSize) - ((flagY + 0.25f) * gridSize)); // Base right
+
+    painter.setBrush(Qt::red);
+    painter.setPen(Qt::black);
+    painter.drawPolygon(flag);
+
 }
 
 void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWidth ) {

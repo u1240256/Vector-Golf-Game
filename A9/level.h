@@ -23,6 +23,8 @@ class Level
     b2Body* goal;
     ContactListener* contactListener;
 
+    b2Body* flag; // The golf goal
+
 public:
     Level();
     void setGoal( Vector2 goalLocation );

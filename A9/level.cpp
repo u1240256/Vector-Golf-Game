@@ -42,6 +42,20 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     b2PolygonShape dynamicBox;
     dynamicBox.SetAsBox(0.5f, 0.5f);
 
+
+    // Add the support box below the ball
+    b2BodyDef supportBlockDef;
+    supportBlockDef.type = b2_staticBody;
+    supportBlockDef.position.Set(50.0f, 0.05f);
+    b2Body* supportBlock = world.CreateBody(&supportBlockDef);
+
+    b2PolygonShape supportBlockShape;
+    supportBlockShape.SetAsBox(0.5f, 0.5f);
+
+    b2FixtureDef supportFixtureDef;
+    supportFixtureDef.shape = &supportBlockShape;
+    supportBlock->CreateFixture(&supportFixtureDef);
+
     // Define the dynamic body fixture.
     b2FixtureDef fixtureDef;
     fixtureDef.shape = &dynamicBox;
@@ -61,6 +75,8 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     world.SetContactListener( contactListener );
 }
 
+
+
 void Level::updateWorld() {
     world.Step(1.0/60.0, 6, 2);
 }
@@ -73,23 +89,56 @@ Vector2 Level::getGolfBallPosition() {
     return Vector2(golfBall->GetPosition().x, golfBall->GetPosition().y );
 }
 
-void Level::setGoal( Vector2 goalLocation ) {
+// void Level::setGoal( Vector2 goalLocation ) {
+//     b2BodyDef goalDef;
+//     goalDef.type = b2_staticBody;
+//     goalDef.position.Set( goalLocation.x(), goalLocation.y() );
+//     goal = world.CreateBody( &goalDef );
+
+//     // Define another box shape for our dynamic body.
+//     b2PolygonShape goalShape;
+//     goalShape.SetAsBox(0.5f, 0.5f);
+
+//     // Define the dynamic body fixture.
+//     b2FixtureDef fixtureDef;
+//     fixtureDef.shape = &goalShape;
+
+//     // Add the shape to the body.
+//     goal->CreateFixture(&fixtureDef);
+// }
+
+void Level::setGoal(Vector2 goalLocation) {
+    // Trying to temporarily put golf goal at the left corner
+    goalLocation = Vector2(1, 1);
+
     b2BodyDef goalDef;
     goalDef.type = b2_staticBody;
-    goalDef.position.Set( goalLocation.x(), goalLocation.y() );
-    goal = world.CreateBody( &goalDef );
+    goalDef.position.Set(goalLocation.x(), goalLocation.y());
+    goal = world.CreateBody(&goalDef);
 
-    // Define another box shape for our dynamic body.
     b2PolygonShape goalShape;
     goalShape.SetAsBox(0.5f, 0.5f);
 
-    // Define the dynamic body fixture.
     b2FixtureDef fixtureDef;
     fixtureDef.shape = &goalShape;
-
-    // Add the shape to the body.
     goal->CreateFixture(&fixtureDef);
+
+    b2BodyDef flagDef;
+    flagDef.type = b2_staticBody;
+    flagDef.position.Set(goalLocation.x(), goalLocation.y() + 1.5f);
+    flag = world.CreateBody(&flagDef);
+
+    b2PolygonShape flagShape;
+    flagShape.SetAsBox(0.1f, 1.5f);
+
+    b2FixtureDef flagFixtureDef;
+    flagFixtureDef.shape = &flagShape;
+    flagFixtureDef.density = 0.0f;
+
+    flag->CreateFixture(&flagFixtureDef);
 }
+
+
 
 ContactListener& Level::getContactListener() {
     return *contactListener;
