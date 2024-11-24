@@ -54,11 +54,13 @@ void MainWindow::onResetButtonClicked() {
             throw std::runtime_error("Invalid level index.");
         }
 
-        Vector2 resetPosition( 0, 0.1 );
+        Vector2 resetPosition(0.0f, 1.0f );
+
         level->resetBallPosition( resetPosition );
 
-        level->updateWorld();
+        level -> setGoal( Vector2( 50, 0 ) );
 
+        level->updateWorld();
         Vector2 goalPosition = level->getGoalPosition();
         emit levelsModel->updateLevelDisplay( resetPosition, goalPosition );
 
