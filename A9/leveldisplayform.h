@@ -47,7 +47,7 @@ private:
     void drawGrid( QPainter& painter, int levelHeight, int levelWidth );
 
     float waveOffset = 0.0f;
-    float waveAmplitude = 0.2f;
+    float waveAmplitude = 0.5f;
     float waveFrequency = 1.0f;
 };
 

@@ -63,7 +63,7 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
     // Draw Flag Pole (Yellow)
     // Center pole on the blue block
     float flagPoleX = goalPosition.x() + 0.5f;
-    float flagPoleHeight = 2.0f;
+    float flagPoleHeight = 2.8f;
     painter.setPen(Qt::black);
     painter.setBrush(Qt::yellow);
     painter.drawRect(QRectF((flagPoleX * gridSize) + 15 - 1,
@@ -71,47 +71,38 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
                             2,
                             flagPoleHeight * gridSize));
 
-    // // Draw Flag (Red color and align vertical edge to the pole)
-    // float flagX = flagPoleX;
-
-    // float flagHeight = 0.5f;
-    // float sideLength = (2 * flagHeight) / sqrt(3);
-    // float flagY = goalPosition.y() + flagPoleHeight - sideLength; // Top of the pole
-
-    // QPolygon flag;
-    // flag << QPoint((flagX * gridSize) + 15, (15 + 20 * gridSize) - ((flagY + 0.5f) * gridSize))  // Top point of the flag
-    //      << QPoint((flagX * gridSize) + 15, (15 + 20 * gridSize) - (flagY * gridSize))          // Base left (align to pole)
-    //      << QPoint((flagX * gridSize) + 15 + 0.6f * gridSize, (15 + 20 * gridSize) - ((flagY + 0.25f) * gridSize)); // Base right
-
-    // painter.setBrush(Qt::red);
-    // painter.setPen(Qt::black);
-    // painter.drawPolygon(flag);
-
+    // Increment the wave offset to simulate the waving motion over time
+    // To avoid large values and maintain smooth animation
     waveOffset += waveFrequency * 0.1f;
     if (waveOffset > 2 * M_PI) {
         waveOffset -= 2 * M_PI;
     }
 
-
+    // Define the base coordinates for the flag's position
+    // X-coordinate of the flagpole's top
     float baseX = flagPoleX * gridSize + 15;
+    // Y-coordinate of the flagpole's top
     float baseY = (15 + 20 * gridSize) - ((goalPosition.y() + flagPoleHeight) * gridSize);
 
-    float flagWidth = 1.5f * gridSize;
-    float flagHeight = 1.0f * gridSize;
+    // Set the dimensions of the flag, increasing its width and height for better visibility
+    float flagWidth = 2.0f * gridSize;
+    float flagHeight = 1.2f * gridSize;
 
-    // pointA is at the top of the pole
+    // Define the first vertex (point A) at the top of the flagpole, a fixed point
     QPointF pointA(baseX, baseY);
 
-    // PointB ia at the vertcally below pointA
+    // Define the second vertex (point B) at the bottom of the flagpole, another fixed point
     QPointF pointB(baseX, baseY + flagHeight);
 
-    // PointC is the free point of the flag
-    float wave = waveAmplitude * sin(waveOffset);
+    // Calculate the position of the third vertex (point C), the free corner of the flag
+    // Add waving effects to its position
+    float wave = waveAmplitude * ( sin(waveOffset) + 0.3f * sin(3 * waveOffset + M_PI / 4) );
     float offsetX = flagWidth + wave * gridSize;
-    float offsetY = 0.05f * gridSize * sin(waveOffset * 2);
+    float offsetY = 0.1f * gridSize * sin(waveOffset * 2 + M_PI / 2);
 
     QPointF pointC(baseX + offsetX, baseY + flagHeight / 2 + offsetY);
 
+    // Draw the triangle flag
     QPolygonF flagShape;
     flagShape << pointA << pointB << pointC;
 
