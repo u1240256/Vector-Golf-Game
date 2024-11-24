@@ -13,10 +13,19 @@
 #include <QPainter>
 #include <QTimer>
 
+#include <cmath>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
 LevelDisplayForm::LevelDisplayForm(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::LevelDisplayForm)
     , timer(this)
+    , waveOffset(0.0f)
+    , waveAmplitude(0.2f)
+    , waveFrequency(0.1f)
 {
     ui->setupUi(this);
 
@@ -62,21 +71,53 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
                             2,
                             flagPoleHeight * gridSize));
 
-    // Draw Flag (Red color and align vertical edge to the pole)
-    float flagX = flagPoleX;
+    // // Draw Flag (Red color and align vertical edge to the pole)
+    // float flagX = flagPoleX;
 
-    float flagHeight = 0.5f;
-    float sideLength = (2 * flagHeight) / sqrt(3);
-    float flagY = goalPosition.y() + flagPoleHeight - sideLength; // Top of the pole
+    // float flagHeight = 0.5f;
+    // float sideLength = (2 * flagHeight) / sqrt(3);
+    // float flagY = goalPosition.y() + flagPoleHeight - sideLength; // Top of the pole
 
-    QPolygon flag;
-    flag << QPoint((flagX * gridSize) + 15, (15 + 20 * gridSize) - ((flagY + 0.5f) * gridSize))  // Top point of the flag
-         << QPoint((flagX * gridSize) + 15, (15 + 20 * gridSize) - (flagY * gridSize))          // Base left (align to pole)
-         << QPoint((flagX * gridSize) + 15 + 0.6f * gridSize, (15 + 20 * gridSize) - ((flagY + 0.25f) * gridSize)); // Base right
+    // QPolygon flag;
+    // flag << QPoint((flagX * gridSize) + 15, (15 + 20 * gridSize) - ((flagY + 0.5f) * gridSize))  // Top point of the flag
+    //      << QPoint((flagX * gridSize) + 15, (15 + 20 * gridSize) - (flagY * gridSize))          // Base left (align to pole)
+    //      << QPoint((flagX * gridSize) + 15 + 0.6f * gridSize, (15 + 20 * gridSize) - ((flagY + 0.25f) * gridSize)); // Base right
+
+    // painter.setBrush(Qt::red);
+    // painter.setPen(Qt::black);
+    // painter.drawPolygon(flag);
+
+    waveOffset += waveFrequency * 0.1f;
+    if (waveOffset > 2 * M_PI) {
+        waveOffset -= 2 * M_PI;
+    }
+
+
+    float baseX = flagPoleX * gridSize + 15;
+    float baseY = (15 + 20 * gridSize) - ((goalPosition.y() + flagPoleHeight) * gridSize);
+
+    float flagWidth = 1.5f * gridSize;
+    float flagHeight = 1.0f * gridSize;
+
+    // pointA is at the top of the pole
+    QPointF pointA(baseX, baseY);
+
+    // PointB ia at the vertcally below pointA
+    QPointF pointB(baseX, baseY + flagHeight);
+
+    // PointC is the free point of the flag
+    float wave = waveAmplitude * sin(waveOffset);
+    float offsetX = flagWidth + wave * gridSize;
+    float offsetY = 0.05f * gridSize * sin(waveOffset * 2);
+
+    QPointF pointC(baseX + offsetX, baseY + flagHeight / 2 + offsetY);
+
+    QPolygonF flagShape;
+    flagShape << pointA << pointB << pointC;
 
     painter.setBrush(Qt::red);
     painter.setPen(Qt::black);
-    painter.drawPolygon(flag);
+    painter.drawPolygon(flagShape);
 
 }
 
