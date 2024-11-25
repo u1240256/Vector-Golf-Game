@@ -34,8 +34,6 @@ public:
     ContactListener& getContactListener();
     void setGravity( Vector2 newGravity );
     void setWind( Vector2 newWind );
-    void updateWorld();
-    Vector2 getGolfBallPosition();
     void setGolfBallVelocity( Vector2 velocity );
 };
 
