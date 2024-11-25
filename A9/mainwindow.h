@@ -25,9 +25,11 @@ public:
 
 private slots:
     void onSwingButtonClicked();
+    void onVectorChanged();
 
 signals:
     void vectorComputed( Vector2 golfBallVelocity );
+    void sendCurrentVector( Vector2 currentVector );
 
 
 private:

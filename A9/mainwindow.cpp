@@ -19,6 +19,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     ui->horizontalLayout_2->insertWidget(0, directionMagnitudeDisplayWidget);
 
     connect(ui->swingButton, &QPushButton::clicked, this, &MainWindow::onSwingButtonClicked);
+    connect(ui->vectorInput, &Vector2Input::entryInputEdited, this, &MainWindow::onVectorChanged);
 }
 
 MainWindow::~MainWindow()
@@ -26,14 +27,18 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
+void MainWindow::onVectorChanged() {
+    emit sendCurrentVector( ui->vectorInput->getVector() );
+}
+
 void MainWindow::onSwingButtonClicked() {
     try{
-        Vector2 inputVector = ui->widget_2->getVector();
+        Vector2 inputVector = ui->vectorInput->getVector();
         Matrix2x2 inputMatrix = ui->widget->getMatrix();
 
         Vector2 finalVector = inputMatrix * inputVector;
 
-        float magnitude = sqrt(pow(finalVector.x(), 2) + pow(finalVector.y(), 2));
+        float magnitude = finalVector.magnitude();
 
         directionMagnitudeDisplayWidget->updateValues(finalVector);
 

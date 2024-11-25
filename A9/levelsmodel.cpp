@@ -20,6 +20,7 @@ void LevelsModel::updateWorld( int levelIndex ) {
     levels[levelIndex]->updateWorld();
 
     emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition() );
+    emit updateBallVelocity( levels[0]->getGolfBallVelocity() );
 
     if( levels[levelIndex]->getContactListener().checkLevelCompleted() ) {
         emit levelCompleted();

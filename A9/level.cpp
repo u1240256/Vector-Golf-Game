@@ -10,8 +10,9 @@
 #include "level.h"
 #include "contactlistener.h"
 
-Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
+Level::Level(Vector2 golfBallStartPos) : world( b2Vec2( 0.0f, -9.8f ) ) {
     gravity = Vector2( 0 , -9.8);
+    golfBallStartPosition = golfBallStartPos;
 
     // Define the ground body.
     b2BodyDef groundBodyDef;
@@ -34,7 +35,7 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
     // Define the dynamic body. We set its position and call the body factory.
     b2BodyDef bodyDef;
     bodyDef.type = b2_dynamicBody;
-    bodyDef.position.Set(50.0f, 20.0f);
+    bodyDef.position.Set(golfBallStartPosition.x(), golfBallStartPosition.y());
 
     golfBall = world.CreateBody(&bodyDef);
 
@@ -65,7 +66,7 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
 
     // Override the default friction.
     fixtureDef.friction = 0.7f;
-    fixtureDef.restitution = 0.2f;
+    fixtureDef.restitution = 0.3f;
 
     // Add the shape to the body.
     golfBall->CreateFixture(&fixtureDef);
@@ -147,4 +148,8 @@ ContactListener& Level::getContactListener() {
 
 void Level::setGolfBallVelocity(Vector2 velocity) {
     golfBall->SetLinearVelocity(velocity.asb2Vec2());
+}
+
+Vector2 Level::getGolfBallVelocity() {
+    return Vector2(golfBall->GetLinearVelocity());
 }

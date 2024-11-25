@@ -31,4 +31,14 @@ void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm*
                      &MainWindow::vectorComputed,
                      levelsModel,
                      &LevelsModel::hitBall);
+
+    QObject::connect(levelsModel,
+                     &LevelsModel::updateBallVelocity,
+                     levelDisplayForm,
+                     &LevelDisplayForm::updateVectorVelocityDisplay);
+
+    QObject::connect(mainWindow,
+                     &MainWindow::sendCurrentVector,
+                     levelDisplayForm,
+                     &LevelDisplayForm::updateCurrentVector);
 }

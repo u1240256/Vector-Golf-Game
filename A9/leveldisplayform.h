@@ -31,6 +31,10 @@ public:
 public slots:
     void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition );
 
+    void updateVectorVelocityDisplay( Vector2 golfBallVelocity );
+
+    void updateCurrentVector( Vector2 currentVector );
+
     void levelCompleted();
 
 signals:
@@ -40,11 +44,20 @@ private:
     Ui::LevelDisplayForm *ui;
     QTimer timer;
     int gridSize;
+    bool isPreviewVector;
 
     Vector2 ballPosition;
     Vector2 goalPosition;
+    Vector2 ballVelocity;
 
+    Vector2 currentlyEnteredVector;
+
+    void drawGoal( QPainter& painter );
     void drawGrid( QPainter& painter, int levelHeight, int levelWidth );
+    void drawBall( QPainter& painter );
+    void drawVelocity( QPainter& painter );
+
+    void drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, bool dashed );
 
     float waveOffset = 0.0f;
     float waveAmplitude = 0.5f;
