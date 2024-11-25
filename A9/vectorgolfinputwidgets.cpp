@@ -13,7 +13,8 @@ VectorGolfInputWidgets::~VectorGolfInputWidgets()
     delete ui;
 }
 
-void enableLinearComboSwingVector( Vector2 leftBaseVector, Vector2 rightBaseVector ){}
+void enableLinearComboSwingVector( Vector2 leftBaseVector, Vector2 rightBaseVector ){
+}
 
 void enableBasicSwingVector( Vector2 initialEntries ){}
 

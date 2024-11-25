@@ -3,6 +3,7 @@
 
 #include "GolfMath/Vector2.h"
 #include "GolfMath/Matrix2x2.h"
+#include "abstractvectorinput.h"
 #include <QWidget>
 
 namespace Ui {
@@ -216,6 +217,7 @@ public:
 
 private:
     Ui::VectorGolfInputWidgets *ui;
+    AbstractVectorInput* activeSwingVectorInput;
 };
 
 #endif // VECTORGOLFINPUTWIDGETS_H
