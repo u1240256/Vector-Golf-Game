@@ -27,6 +27,7 @@ void Vec2ComboInput::setupVectors(Vector2 leftVector, Vector2 rightVector){
     ui->rightVector->setEntries( rightVector );
 
     vectorsHaveBeenSetup = true;
+    updatePlayerVector();
 }
 
 Vector2 Vec2ComboInput::getVector(){

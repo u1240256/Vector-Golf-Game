@@ -40,7 +40,7 @@
     </widget>
    </item>
    <item>
-    <widget class="Vector2Input" name="transformedVector" native="true"/>
+    <widget class="Vector2Input" name="userVector" native="true"/>
    </item>
   </layout>
  </widget>

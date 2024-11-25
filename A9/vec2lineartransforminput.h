@@ -15,9 +15,16 @@ class Vec2LinearTransformInput : public QWidget, public AbstractVectorInput
 public:
     explicit Vec2LinearTransformInput( QWidget* parent = nullptr );
     ~Vec2LinearTransformInput();
+    Vector2 getVector();
+    void setPreTransformedVector( Vector2 preTransformedVector );
+
+private slots:
+    void updateUserVector();
 
 private:
     Ui::Vec2LinearTransformInput* ui;
+    bool preTransformedVectorIsSet = false;
+    void throwExceptionIfMatrixInvalid();
 };
 
 #endif // VEC2LINEARTRANSFORMINPUT_H
