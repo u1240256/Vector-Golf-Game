@@ -72,6 +72,7 @@ SOURCES += \
     transformablerect.cpp \
     transformablesquare.cpp \
     vec2comboinput.cpp \
+    vec2lineartransforminput.cpp \
     vector2input.cpp \
     vectorgolfinputwidgets.cpp \
     vectoriousgolfconnections.cpp
@@ -140,6 +141,7 @@ HEADERS += \
     transformablerect.h \
     transformablesquare.h \
     vec2comboinput.h \
+    vec2lineartransforminput.h \
     vector2input.h \
     vectorgolfinputwidgets.h \
     vectoriousgolfconnections.h
@@ -150,6 +152,7 @@ FORMS += \
     mainwindow.ui \
     matrix2x2input.ui \
     vec2comboinput.ui \
+    vec2lineartransforminput.ui \
     vector2input.ui \
     vectorgolfinputwidgets.ui
 
