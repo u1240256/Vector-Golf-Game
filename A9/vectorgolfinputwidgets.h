@@ -216,7 +216,7 @@ public:
     bool validateAllInputs();
 
 private:
-    Ui::VectorGolfInputWidgets *ui;
+    Ui::VectorGolfInputWidgets* ui;
     AbstractVectorInput* activeSwingVectorInput;
 };
 

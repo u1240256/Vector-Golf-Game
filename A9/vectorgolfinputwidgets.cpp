@@ -13,51 +13,52 @@ VectorGolfInputWidgets::~VectorGolfInputWidgets()
     delete ui;
 }
 
-void enableLinearComboSwingVector( Vector2 leftBaseVector, Vector2 rightBaseVector ){
+void VectorGolfInputWidgets::enableLinearComboSwingVector( Vector2 leftBaseVector, Vector2 rightBaseVector ){
+
 }
 
-void enableBasicSwingVector( Vector2 initialEntries ){}
+void VectorGolfInputWidgets::enableBasicSwingVector( Vector2 initialEntries ){}
 
-void enableLinearTransformSwingVector( Vector2 vector, Matrix2x2 initialMatrixEntries ){}
+void VectorGolfInputWidgets::enableLinearTransformSwingVector( Vector2 vector, Matrix2x2 initialMatrixEntries ){}
 
-void enableGravityVector( bool isEditable, Vector2 initialEntries ){}
+void VectorGolfInputWidgets::enableGravityVector( bool isEditable, Vector2 initialEntries ){}
 
-void disableGravityVector(){}
+void VectorGolfInputWidgets::disableGravityVector(){}
 
-void setGravityVectorEditable( bool isEditable ){}
+void VectorGolfInputWidgets::setGravityVectorEditable( bool isEditable ){}
 
-void setGravityVectorEntries( Vector2 entries ){}
+void VectorGolfInputWidgets::setGravityVectorEntries( Vector2 entries ){}
 
-void enableWindVector( bool isEditable, Vector2 entries ){}
+void VectorGolfInputWidgets::enableWindVector( bool isEditable, Vector2 entries ){}
 
-void disableWindVector(){}
+void VectorGolfInputWidgets::disableWindVector(){}
 
-void setWindVectorEditable( bool isEditable ){}
+void VectorGolfInputWidgets::setWindVectorEditable( bool isEditable ){}
 
-void setWindVectorEntries( Vector2 entries ){}
+void VectorGolfInputWidgets::setWindVectorEntries( Vector2 entries ){}
 
-void enableGlobalTransformMatrix( bool isEditable, Matrix2x2 initialEntries ){}
+void VectorGolfInputWidgets::enableGlobalTransformMatrix( bool isEditable, Matrix2x2 initialEntries ){}
 
-void disableGlobalTransformMatrix(){}
+void VectorGolfInputWidgets::disableGlobalTransformMatrix(){}
 
-void setGlobalTransformMatrixEditable( bool isEditable ){}
+void VectorGolfInputWidgets::setGlobalTransformMatrixEditable( bool isEditable ){}
 
-void setGlobalTransformMatrixEntries( Matrix2x2 entries ){}
+void VectorGolfInputWidgets::setGlobalTransformMatrixEntries( Matrix2x2 entries ){}
 
-Vector2 getSwingVector(){}
+Vector2 VectorGolfInputWidgets::getSwingVector(){}
 
-Vector2 getGravityVector(){}
+Vector2 VectorGolfInputWidgets::getGravityVector(){}
 
-Vector2 getWindVector(){}
+Vector2 VectorGolfInputWidgets::getWindVector(){}
 
-Matrix2x2 getGlobalTransformMatrix(){}
+Matrix2x2 VectorGolfInputWidgets::getGlobalTransformMatrix(){}
 
-bool validateSwingVectorInput(){}
+bool VectorGolfInputWidgets::validateSwingVectorInput(){}
 
-bool validateGravityVectorInput(){}
+bool VectorGolfInputWidgets::validateGravityVectorInput(){}
 
-bool validateWindVectorInput(){}
+bool VectorGolfInputWidgets::validateWindVectorInput(){}
 
-bool validateGlobalTransformMatrixInput(){}
+bool VectorGolfInputWidgets::validateGlobalTransformMatrixInput(){}
 
-bool validateAllInputs(){}
+bool VectorGolfInputWidgets::validateAllInputs(){}
