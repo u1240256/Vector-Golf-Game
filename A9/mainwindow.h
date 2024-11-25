@@ -27,7 +27,7 @@ private slots:
     void onSwingButtonClicked();
 
 signals:
-    void vectorComputed(float x, float y, float magnitude);
+    void vectorComputed( Vector2 golfBallVelocity );
 
 
 private:

@@ -11,7 +11,7 @@
 #include "levelsmodel.h"
 #include "leveldisplayform.h"
 
-void connectLevelsDisplayFormAndModel( LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel ) {
+void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel ) {
     QObject::connect(levelDisplayForm,
             &LevelDisplayForm::updateWorld,
             levelsModel,
@@ -26,4 +26,9 @@ void connectLevelsDisplayFormAndModel( LevelDisplayForm* levelDisplayForm, Level
                     &LevelsModel::levelCompleted,
                     levelDisplayForm,
                     &LevelDisplayForm::levelCompleted);
+
+    QObject::connect(mainWindow,
+                     &MainWindow::vectorComputed,
+                     levelsModel,
+                     &LevelsModel::hitBall);
 }

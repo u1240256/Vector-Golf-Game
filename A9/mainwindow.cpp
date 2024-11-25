@@ -12,7 +12,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
 {
     ui->setupUi(this);
     ui->levelDisplayLayout->addWidget( levelDisplayForm );
-    connectLevelsDisplayFormAndModel( levelDisplayForm, levelsModel );
+    connectLevelsDisplayFormAndModel( this, levelDisplayForm, levelsModel );
 
     directionMagnitudeDisplayWidget = new directionmagnitudedisplay(this);
     //ui->horizontalLayout_2->addWidget(directionMagnitudeDisplayWidget);
@@ -35,9 +35,9 @@ void MainWindow::onSwingButtonClicked() {
 
         float magnitude = sqrt(pow(finalVector.x(), 2) + pow(finalVector.y(), 2));
 
-        directionMagnitudeDisplayWidget->updateValues(finalVector.x(), finalVector.y(), magnitude);
+        directionMagnitudeDisplayWidget->updateValues(finalVector);
 
-        emit vectorComputed(finalVector.x(), finalVector.y(), magnitude);
+        emit vectorComputed( finalVector );
 
     }catch(std::exception& e){ // Error handling
         QMessageBox::warning(this, "Error", QString("An error occurred").arg(e.what()));

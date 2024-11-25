@@ -32,6 +32,9 @@ public:
     Vector2 getGolfBallPosition();
     Vector2 getGoalPosition();
     ContactListener& getContactListener();
+    void setGravity( Vector2 newGravity );
+    void setWind( Vector2 newWind );
+    void setGolfBallVelocity( Vector2 velocity );
 };
 
 #endif // LEVEL_H

@@ -76,7 +76,6 @@ Level::Level() : world( b2Vec2( 0.0f, -9.8f ) ) {
 }
 
 
-
 void Level::updateWorld() {
     world.Step(1.0/60.0, 6, 2);
 }
@@ -146,3 +145,6 @@ ContactListener& Level::getContactListener() {
 
 
 
+void Level::setGolfBallVelocity(Vector2 velocity) {
+    golfBall->SetLinearVelocity(velocity.asb2Vec2());
+}
