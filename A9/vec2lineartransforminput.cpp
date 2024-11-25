@@ -27,6 +27,11 @@ void Vec2LinearTransformInput::setPreTransformedVector( Vector2 preTransformedVe
     updateUserVector();
 }
 
+void Vec2LinearTransformInput::setTransformationMatrixEntries( Matrix2x2 matrixEntries ){
+    ui->matrixInput->setEntries( matrixEntries );
+    updateUserVector();
+}
+
 void Vec2LinearTransformInput::updateUserVector(){
     if( !preTransformedVectorIsSet ){
         return;

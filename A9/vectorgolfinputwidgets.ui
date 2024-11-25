@@ -56,7 +56,7 @@
       </widget>
      </item>
      <item>
-      <widget class="Vector2Input" name="linearTransformSwingVectorInput" native="true"/>
+      <widget class="Vec2LinearTransformInput" name="linearTransformSwingVectorInput" native="true"/>
      </item>
     </layout>
    </item>
@@ -195,6 +195,12 @@
    <class>Vec2ComboInput</class>
    <extends>QWidget</extends>
    <header>vec2comboinput.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>Vec2LinearTransformInput</class>
+   <extends>QWidget</extends>
+   <header>vec2lineartransforminput.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

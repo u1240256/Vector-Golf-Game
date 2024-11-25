@@ -39,7 +39,8 @@ void VectorGolfInputWidgets::enableLinearTransformSwingVector( Vector2 vector, M
     ui->basicSwingVectorInput->hide();
     ui->linearTransformSwingVectorInput->show();
 
-    // TODO: Setup Linear Transform Vector Input
+    ui->linearTransformSwingVectorInput->setPreTransformedVector( vector );
+    ui->linearTransformSwingVectorInput->setTransformationMatrixEntries( initialMatrixEntries );
     activeSwingVectorInput = ui->linearTransformSwingVectorInput;
 }
 
