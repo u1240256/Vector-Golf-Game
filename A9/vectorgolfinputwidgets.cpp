@@ -1,11 +1,14 @@
 #include "vectorgolfinputwidgets.h"
 #include "ui_vectorgolfinputwidgets.h"
+#include "abstractvectorinput.h"
+#include "invalidexpressionexception.h"
 
 VectorGolfInputWidgets::VectorGolfInputWidgets(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::VectorGolfInputWidgets)
 {
     ui->setupUi(this);
+    enableBasicSwingVector();
 }
 
 VectorGolfInputWidgets::~VectorGolfInputWidgets()
@@ -14,51 +17,168 @@ VectorGolfInputWidgets::~VectorGolfInputWidgets()
 }
 
 void VectorGolfInputWidgets::enableLinearComboSwingVector( Vector2 leftBaseVector, Vector2 rightBaseVector ){
+    ui->basicSwingVectorInput->hide();
+    ui->linearTransformSwingVectorInput->hide();
+    ui->linearComboSwingVectorInput->show();
 
+    ui->linearComboSwingVectorInput->setupVectors( leftBaseVector, rightBaseVector );
+    activeSwingVectorInput = ui->linearComboSwingVectorInput;
 }
 
-void VectorGolfInputWidgets::enableBasicSwingVector( Vector2 initialEntries ){}
+void VectorGolfInputWidgets::enableBasicSwingVector( Vector2 initialEntries ){
+    ui->linearComboSwingVectorInput->hide();
+    ui->linearTransformSwingVectorInput->hide();
+    ui->basicSwingVectorInput->show();
 
-void VectorGolfInputWidgets::enableLinearTransformSwingVector( Vector2 vector, Matrix2x2 initialMatrixEntries ){}
+    ui->basicSwingVectorInput->setEntries( initialEntries );
+    activeSwingVectorInput = ui->basicSwingVectorInput;
+}
 
-void VectorGolfInputWidgets::enableGravityVector( bool isEditable, Vector2 initialEntries ){}
+void VectorGolfInputWidgets::enableLinearTransformSwingVector( Vector2 vector, Matrix2x2 initialMatrixEntries ){
+    ui->linearComboSwingVectorInput->hide();
+    ui->basicSwingVectorInput->hide();
+    ui->linearTransformSwingVectorInput->show();
 
-void VectorGolfInputWidgets::disableGravityVector(){}
+    // TODO: Setup Linear Transform Vector Input
+    activeSwingVectorInput = ui->linearTransformSwingVectorInput;
+}
 
-void VectorGolfInputWidgets::setGravityVectorEditable( bool isEditable ){}
+void VectorGolfInputWidgets::enableGravityVector( bool isEditable, Vector2 initialEntries ){
+    enableVectorInput( ui->gravityVectorInput, ui->gravityVectorLabel, isEditable, initialEntries );
+}
 
-void VectorGolfInputWidgets::setGravityVectorEntries( Vector2 entries ){}
+void VectorGolfInputWidgets::disableGravityVector(){
+   disableInput( ui->gravityVectorInput, ui->gravityVectorLabel );
+}
 
-void VectorGolfInputWidgets::enableWindVector( bool isEditable, Vector2 entries ){}
+void VectorGolfInputWidgets::setGravityVectorEditable( bool isEditable ){
+    ui->gravityVectorInput->setReadOnly( !isEditable );
+}
 
-void VectorGolfInputWidgets::disableWindVector(){}
+void VectorGolfInputWidgets::setGravityVectorEntries( Vector2 entries ){
+    ui->gravityVectorInput->setEntries( entries );
+}
 
-void VectorGolfInputWidgets::setWindVectorEditable( bool isEditable ){}
+void VectorGolfInputWidgets::enableWindVector( bool isEditable, Vector2 initialEntries ){
+    enableVectorInput( ui->windVectorInput, ui->windVectorLabel, isEditable, initialEntries );
+}
 
-void VectorGolfInputWidgets::setWindVectorEntries( Vector2 entries ){}
+void VectorGolfInputWidgets::disableWindVector(){
+    disableInput( ui->windVectorInput, ui->windVectorLabel );
+}
 
-void VectorGolfInputWidgets::enableGlobalTransformMatrix( bool isEditable, Matrix2x2 initialEntries ){}
+void VectorGolfInputWidgets::setWindVectorEditable( bool isEditable ){
+    ui->windVectorInput->setReadOnly( !isEditable );
+}
 
-void VectorGolfInputWidgets::disableGlobalTransformMatrix(){}
+void VectorGolfInputWidgets::setWindVectorEntries( Vector2 entries ){
+    ui->windVectorInput->setEntries( entries );
+}
 
-void VectorGolfInputWidgets::setGlobalTransformMatrixEditable( bool isEditable ){}
+void VectorGolfInputWidgets::enableGlobalTransformMatrix( bool isEditable, Matrix2x2 initialEntries ){
+    enableMatrixInput( ui->globalTransformMatrixInput, ui->globalTransformLabel, isEditable, initialEntries );
+}
 
-void VectorGolfInputWidgets::setGlobalTransformMatrixEntries( Matrix2x2 entries ){}
+void VectorGolfInputWidgets::disableGlobalTransformMatrix(){
+    disableInput( ui->globalTransformMatrixInput, ui->globalTransformLabel );
+}
 
-Vector2 VectorGolfInputWidgets::getSwingVector(){}
+void VectorGolfInputWidgets::setGlobalTransformMatrixEditable( bool isEditable ){
+    ui->globalTransformMatrixInput->setReadOnly( !isEditable );
+}
 
-Vector2 VectorGolfInputWidgets::getGravityVector(){}
+void VectorGolfInputWidgets::setGlobalTransformMatrixEntries( Matrix2x2 entries ){
+    ui->globalTransformMatrixInput->setEntries( entries );
+}
 
-Vector2 VectorGolfInputWidgets::getWindVector(){}
+void VectorGolfInputWidgets::enableVectorInput( Vector2Input* input, QLabel* inputLabel, bool isEditable, Vector2 initialEntries ){
+    input->show();
+    input->setReadOnly( !isEditable );
+    input->setEntries( initialEntries );
 
-Matrix2x2 VectorGolfInputWidgets::getGlobalTransformMatrix(){}
+    inputLabel->show();
+}
 
-bool VectorGolfInputWidgets::validateSwingVectorInput(){}
+void VectorGolfInputWidgets::enableMatrixInput( Matrix2x2Input* input, QLabel* inputLabel, bool isEditable, Matrix2x2 initialEntries ){
+    input->show();
+    input->setReadOnly( !isEditable );
+    input->setEntries( initialEntries );
 
-bool VectorGolfInputWidgets::validateGravityVectorInput(){}
+    inputLabel->show();
+}
 
-bool VectorGolfInputWidgets::validateWindVectorInput(){}
+void VectorGolfInputWidgets::disableInput( QWidget* input, QLabel* inputLabel ){
+    input->hide();
+    inputLabel->hide();
+}
 
-bool VectorGolfInputWidgets::validateGlobalTransformMatrixInput(){}
+Vector2 VectorGolfInputWidgets::getSwingVector(){
+    return activeSwingVectorInput->getVector();
+}
 
-bool VectorGolfInputWidgets::validateAllInputs(){}
+Vector2 VectorGolfInputWidgets::getGravityVector(){
+    return ui->gravityVectorInput->getVector();
+}
+
+Vector2 VectorGolfInputWidgets::getWindVector(){
+    return ui->windVectorInput->getVector();
+}
+
+Matrix2x2 VectorGolfInputWidgets::getGlobalTransformMatrix(){
+    return ui->globalTransformMatrixInput->getMatrix();
+}
+
+bool VectorGolfInputWidgets::validateSwingVectorInput(){
+    return validateVectorInput( activeSwingVectorInput );
+}
+
+bool VectorGolfInputWidgets::validateGravityVectorInput(){
+    return validateVectorInput( ui->gravityVectorInput );
+}
+
+bool VectorGolfInputWidgets::validateWindVectorInput(){
+    return validateVectorInput( ui->windVectorInput );
+}
+
+bool VectorGolfInputWidgets::validateGlobalTransformMatrixInput(){
+    return validateMatrixInput( ui->globalTransformMatrixInput );
+}
+
+bool VectorGolfInputWidgets::validateAllInputs(){
+    try{
+        activeSwingVectorInput->getVector();
+        ui->windVectorInput->getVector();
+        ui->gravityVectorInput->getVector();
+        ui->globalTransformMatrixInput->getMatrix();
+    }
+    catch( InvalidExpressionException& exception ){
+        ui->errorMessageLabel->setText( exception.what() );
+        return false;
+    }
+
+    return true;
+}
+
+bool VectorGolfInputWidgets::validateVectorInput( AbstractVectorInput* vectorInput ){
+    try{
+        vectorInput->getVector();
+    }
+    catch( InvalidExpressionException& exception ){
+        ui->errorMessageLabel->setText( exception.what() );
+        return false;
+    }
+
+    return true;
+}
+
+bool VectorGolfInputWidgets::validateMatrixInput( Matrix2x2Input* matrixInput ){
+    try{
+        matrixInput->getMatrix();
+    }
+    catch( InvalidExpressionException& exception ){
+        ui->errorMessageLabel->setText( exception.what() );
+        return false;
+    }
+
+    return true;
+}

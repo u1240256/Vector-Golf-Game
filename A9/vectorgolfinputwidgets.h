@@ -4,6 +4,9 @@
 #include "GolfMath/Vector2.h"
 #include "GolfMath/Matrix2x2.h"
 #include "abstractvectorinput.h"
+#include "vector2input.h"
+#include "matrix2x2input.h"
+#include <QLabel>
 #include <QWidget>
 
 namespace Ui {
@@ -209,8 +212,8 @@ public:
     bool validateGlobalTransformMatrixInput();
 
     ///
-    /// \brief validateAllInputs - Checks whether all inputs contain valid entries. All invalid entries
-    ///        will be conveyed to the user with an error message.
+    /// \brief validateAllInputs - Checks whether all inputs contain valid entries. If an entry is
+    ///        invalid, an error message will be displayed to the user.
     /// \return True if all inputs contain valid entries. Otherwise, false.
     ///
     bool validateAllInputs();
@@ -218,6 +221,11 @@ public:
 private:
     Ui::VectorGolfInputWidgets* ui;
     AbstractVectorInput* activeSwingVectorInput;
+    void enableVectorInput( Vector2Input* input, QLabel* inputLabel, bool isEditable, Vector2 initialEntries );
+    void enableMatrixInput( Matrix2x2Input* input, QLabel* inputLabel, bool isEditable, Matrix2x2 initialEntries );
+    void disableInput( QWidget* input, QLabel* inputLabel );
+    bool validateVectorInput( AbstractVectorInput* vectorInput );
+    bool validateMatrixInput( Matrix2x2Input* matrixInput );
 };
 
 #endif // VECTORGOLFINPUTWIDGETS_H
