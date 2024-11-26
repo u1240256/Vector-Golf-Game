@@ -15,7 +15,6 @@
 
 class Level
 {
-    Vector2 gravity;
     Vector2 wind;
     Vector2 golfBallStartPosition;
     b2World world;
@@ -37,6 +36,7 @@ public:
     void setGolfBallVelocity( Vector2 velocity );
     void resetGolfBallPosition();
     Vector2 getGolfBallVelocity();
+    void resetBallPosition( Vector2& position );
 };
 
 #endif // LEVEL_H

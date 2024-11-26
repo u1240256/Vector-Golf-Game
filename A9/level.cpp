@@ -11,7 +11,6 @@
 #include "contactlistener.h"
 
 Level::Level(Vector2 golfBallStartPos) : world( b2Vec2( 0.0f, -9.8f ) ) {
-    gravity = Vector2( 0 , -9.8);
     golfBallStartPosition = golfBallStartPos;
 
     // Define the ground body.
@@ -27,10 +26,38 @@ Level::Level(Vector2 golfBallStartPos) : world( b2Vec2( 0.0f, -9.8f ) ) {
     b2PolygonShape groundBox;
 
     // The extents are the half-widths of the box.
-    groundBox.SetAsBox(50.0f, 0.1f);
+    groundBox.SetAsBox(53.0f, 0.1f);
 
     // Add the ground fixture to the ground body.
     groundBody->CreateFixture(&groundBox, 0.0f);
+
+    // Define the right barrier.
+    b2BodyDef rightBarrierDef;
+    rightBarrierDef.position.Set(52.0f, 0.0f);
+    b2Body* rightBarrier = world.CreateBody(&rightBarrierDef);
+
+    // Define the ground box shape.
+    b2PolygonShape rightBox;
+
+    // The extents are the half-widths of the box.
+    rightBox.SetAsBox(0.1f, 50.0f);
+
+    // Add the ground fixture to the ground body.
+    rightBarrier->CreateFixture(&rightBox, 0.0f);
+
+    // Define the right barrier.
+    b2BodyDef leftBarrierDef;
+    leftBarrierDef.position.Set(0.0f, 0.0f);
+    b2Body* leftBarrier = world.CreateBody(&leftBarrierDef);
+
+    // Define the ground box shape.
+    b2PolygonShape leftBox;
+
+    // The extents are the half-widths of the box.
+    leftBox.SetAsBox(0.1f, 50.0f);
+
+    // Add the ground fixture to the ground body.
+    leftBarrier->CreateFixture(&rightBox, 0.0f);
 
     // Define the dynamic body. We set its position and call the body factory.
     b2BodyDef bodyDef;
@@ -143,6 +170,18 @@ void Level::setGoal(Vector2 goalLocation) {
 ContactListener& Level::getContactListener() {
     return *contactListener;
 }
+
+void Level::resetBallPosition(Vector2& position) {
+    if ( golfBall ) {
+        golfBall->SetTransform( b2Vec2 ( position.x(), position.y()), 0.0f );
+        golfBall->SetLinearVelocity( b2Vec2 ( 0.0f, 0.0f ));
+        golfBall->SetAngularVelocity( 0.0f );
+    }
+
+    qDebug() << "Ball position reset to:" << position.x() << "," << position.y();
+
+}
+
 
 
 

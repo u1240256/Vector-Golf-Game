@@ -2,13 +2,14 @@
 #define VEC2COMBOINPUT_H
 
 #include "GolfMath/Vector2.h"
+#include "abstractvectorinput.h"
 #include <QWidget>
 
 namespace Ui {
 class Vec2ComboInput;
 }
 
-class Vec2ComboInput : public QWidget
+class Vec2ComboInput : public QWidget, public AbstractVectorInput
 {
     Q_OBJECT
 

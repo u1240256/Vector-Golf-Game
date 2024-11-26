@@ -13,11 +13,11 @@
   <property name="windowTitle">
    <string>Form</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout" stretch="0,0">
+  <layout class="QVBoxLayout" name="verticalLayout" stretch="1,1,0">
    <item>
     <layout class="QHBoxLayout" name="topRowInputs">
      <item>
-      <widget class="QLabel" name="label">
+      <widget class="QLabel" name="swingVectorLabel">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
          <horstretch>0</horstretch>
@@ -36,7 +36,7 @@
       </widget>
      </item>
      <item>
-      <widget class="Vec2ComboInput" name="widget_2" native="true">
+      <widget class="Vec2ComboInput" name="linearComboSwingVectorInput" native="true">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
          <horstretch>0</horstretch>
@@ -46,7 +46,7 @@
       </widget>
      </item>
      <item>
-      <widget class="Vector2Input" name="widget" native="true">
+      <widget class="Vector2Input" name="basicSwingVectorInput" native="true">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
          <horstretch>0</horstretch>
@@ -54,13 +54,16 @@
         </sizepolicy>
        </property>
       </widget>
+     </item>
+     <item>
+      <widget class="Vec2LinearTransformInput" name="linearTransformSwingVectorInput" native="true"/>
      </item>
     </layout>
    </item>
    <item>
     <layout class="QHBoxLayout" name="bottomRowInputs" stretch="0,0,0,0,0,0">
      <item>
-      <widget class="QLabel" name="label_4">
+      <widget class="QLabel" name="gravityVectorLabel">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
          <horstretch>0</horstretch>
@@ -89,7 +92,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QLabel" name="label_3">
+      <widget class="QLabel" name="windVectorLabel">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
          <horstretch>0</horstretch>
@@ -118,7 +121,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QLabel" name="label_2">
+      <widget class="QLabel" name="globalTransformLabel">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
          <horstretch>0</horstretch>
@@ -157,6 +160,22 @@
      </item>
     </layout>
    </item>
+   <item>
+    <widget class="QLabel" name="errorMessageLabel">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: red;</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </item>
   </layout>
  </widget>
  <customwidgets>
@@ -176,6 +195,12 @@
    <class>Vec2ComboInput</class>
    <extends>QWidget</extends>
    <header>vec2comboinput.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>Vec2LinearTransformInput</class>
+   <extends>QWidget</extends>
+   <header>vec2lineartransforminput.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

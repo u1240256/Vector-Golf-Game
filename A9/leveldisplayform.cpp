@@ -209,15 +209,15 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
     this->ballPosition = golfBallPosition;
     this->goalPosition = goalHolePosition;
     QString positionText = "Ball Position: ("
-                           + QString::number( golfBallPosition.x() ) + ", "
-                           + QString::number( golfBallPosition.y() ) + ")";
-
+                           + QString::number( (int) golfBallPosition.x() ) + ", "
+                           + QString::number( (int) golfBallPosition.y() ) + ")";
+    qDebug()<< golfBallPosition.x() << golfBallPosition.y();
     ui->BallPositionLabel->setText(positionText);
 }
 
 void LevelDisplayForm::levelCompleted() {
-    qDebug() << "Level Completed";
-    timer.stop();
+  //  qDebug() << "Level Completed";
+ //   timer.stop();
 }
 
 void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity ) {

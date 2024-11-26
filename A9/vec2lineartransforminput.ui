@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Vec2LinearTransformInput</class>
+ <widget class="QWidget" name="Vec2LinearTransformInput">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>600</width>
+    <height>300</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout" stretch="3,2,0,2">
+   <item>
+    <widget class="Matrix2x2Input" name="matrixInput" native="true"/>
+   </item>
+   <item>
+    <widget class="Vector2Input" name="preTransformedVector" native="true"/>
+   </item>
+   <item>
+    <widget class="QLabel" name="equalSignLabel">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>20</pointsize>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>=</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="Vector2Input" name="userVector" native="true"/>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>Matrix2x2Input</class>
+   <extends>QWidget</extends>
+   <header>matrix2x2input.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>Vector2Input</class>
+   <extends>QWidget</extends>
+   <header>vector2input.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

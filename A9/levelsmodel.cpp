@@ -14,6 +14,7 @@ LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
 {
     levels.push_back( new Level() );
+    //levels[0]->setGravity( Vector2 ( -1, 0 ) );
 }
 
 void LevelsModel::updateWorld( int levelIndex ) {
@@ -30,8 +31,6 @@ void LevelsModel::updateWorld( int levelIndex ) {
 void LevelsModel::hitBall( Vector2 velocity ) {
     levels[0]->setGolfBallVelocity(velocity);
 }
-<<<<<<< Updated upstream
-=======
 
 Level* LevelsModel::getLevel(int index) const {
     if (index >= 0 && index < levels.size()) {
@@ -43,5 +42,3 @@ Level* LevelsModel::getLevel(int index) const {
 void LevelsModel::resetBallPosition() {
     levels[0]->resetGolfBallPosition();
 }
-
->>>>>>> Stashed changes

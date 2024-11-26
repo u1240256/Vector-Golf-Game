@@ -58,6 +58,7 @@ SOURCES += \
     FormulaEvaluator.cpp \
     GolfMath/Matrix2x2.cpp \
     GolfMath/Vector2.cpp \
+    abstractvectorinput.cpp \
     contactlistener.cpp \
     directionmagnitudedisplay.cpp \
     invalidexpressionexception.cpp \
@@ -71,6 +72,7 @@ SOURCES += \
     transformablerect.cpp \
     transformablesquare.cpp \
     vec2comboinput.cpp \
+    vec2lineartransforminput.cpp \
     vector2input.cpp \
     vectorgolfinputwidgets.cpp \
     vectoriousgolfconnections.cpp
@@ -126,6 +128,7 @@ HEADERS += \
     FormulaEvaluator.h \
     GolfMath/Matrix2x2.h \
     GolfMath/Vector2.h \
+    abstractvectorinput.h \
     contactlistener.h \
     directionmagnitudedisplay.h \
     invalidexpressionexception.h \
@@ -138,6 +141,7 @@ HEADERS += \
     transformablerect.h \
     transformablesquare.h \
     vec2comboinput.h \
+    vec2lineartransforminput.h \
     vector2input.h \
     vectorgolfinputwidgets.h \
     vectoriousgolfconnections.h
@@ -148,6 +152,7 @@ FORMS += \
     mainwindow.ui \
     matrix2x2input.ui \
     vec2comboinput.ui \
+    vec2lineartransforminput.ui \
     vector2input.ui \
     vectorgolfinputwidgets.ui
 

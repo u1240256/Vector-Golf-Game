@@ -2,6 +2,7 @@
 #define VECTOR2INPUT_H
 
 #include "GolfMath/Vector2.h"
+#include "abstractvectorinput.h"
 #include <QWidget>
 #include <QSpinBox>
 #include <array>
@@ -10,7 +11,7 @@ namespace Ui {
 class Vector2Input;
 }
 
-class Vector2Input : public QWidget
+class Vector2Input : public QWidget, public AbstractVectorInput
 {
     Q_OBJECT
 

@@ -1,6 +1,12 @@
 #ifndef VECTORGOLFINPUTWIDGETS_H
 #define VECTORGOLFINPUTWIDGETS_H
 
+#include "GolfMath/Vector2.h"
+#include "GolfMath/Matrix2x2.h"
+#include "abstractvectorinput.h"
+#include "vector2input.h"
+#include "matrix2x2input.h"
+#include <QLabel>
 #include <QWidget>
 
 namespace Ui {
@@ -15,8 +21,211 @@ public:
     explicit VectorGolfInputWidgets(QWidget *parent = nullptr);
     ~VectorGolfInputWidgets();
 
+    ///
+    /// \brief enableLinearComboSwingVector - Sets the vector input mode of the
+    ///        swing vector to linear combo mode. This mode lets the user input two
+    ///        scalars that will each be applied to a different base vector. The sum
+    ///        of both scalar-vector products is the user's input vector. Vectors cannot
+    ///        be directly edited by the user in this mode.
+    /// \param leftBaseVector - The vector that will appear in the left scalar-vector product
+    ///        of the linear combination.
+    /// \param rightBaseVector - The vector that will appear in the right scalar-vector product
+    ///        of the linear combination.
+    ///
+    void enableLinearComboSwingVector( Vector2 leftBaseVector, Vector2 rightBaseVector );
+
+    ///
+    /// \brief enableBasicSwingVector - Sets the vector input mode of the swing vector
+    ///        to basic mode. This mode lets the user directly edit one 2-dimensional
+    ///        vector input.
+    /// \param initialEntries - The initial entries of the editable vector input. Both
+    ///        entries are zero by default.
+    ///
+    void enableBasicSwingVector( Vector2 initialEntries = Vector2( 0, 0 ) );
+
+    ///
+    /// \brief enableLinearTransformSwingVector - Sets the vector input mode of the swing
+    ///        vector to linear transformation mode. This mode lets the user directly edit
+    ///        one 2x2 matrix input, which will be applied to an uneditable vector to produce
+    ///        the user's input vector. Vectors cannot be directly edited by the user in this
+    ///        mode.
+    /// \param vector - The uneditable vector that the user's chosen matrix will be applied to
+    ///        to produce the user's input vector
+    /// \param initialMatrixEntries - The initial entries of the editable matrix input. All entries
+    ///        are zero by default.
+    ///
+    void enableLinearTransformSwingVector( Vector2 vector, Matrix2x2 initialMatrixEntries = Matrix2x2( Vector2( 0 , 0 ), Vector2( 0, 0 ) ) );
+
+    ///
+    /// \brief enableGravityVector - Displays a vector input associated with gravity.
+    ///        By default, the vector input can be editted by the user, but it can be
+    ///        set to be uneditable.
+    /// \param isEditable - Whether or not the gravity vector input can be editted by the
+    ///        user. True by default.
+    /// \param initialEntries - The initial entries of the gravity vector input.
+    ///
+    void enableGravityVector( bool isEditable = true, Vector2 initialEntries = Vector2( 0, 0 ) );
+
+    ///
+    /// \brief disableGravityVector - Removes the gravity vector input from the UI.
+    ///
+    void disableGravityVector();
+
+    ///
+    /// \brief setGravityVectorEditable - If the gravity vector input is enabled, makes it
+    ///        editable or uneditable.
+    /// \param isEditable - Whether or not the gravity vector input can be editted by the user.
+    ///
+    void setGravityVectorEditable( bool isEditable );
+
+    ///
+    /// \brief setGravityVectorEntries - Sets the entries of the gravity input vector.
+    /// \param entries - The new entries of the gravity input vector.
+    ///
+    void setGravityVectorEntries( Vector2 entries );
+
+    ///
+    /// \brief enableWindVector - Displays a vector input associated with wind.
+    ///        By default, the vector input can be editted by the user, but it can be
+    ///        set to be uneditable.
+    /// \param isEditable - Whether or not the wind vector input can be editted by the
+    ///        user. True by default.
+    /// \param initialEntries - The initial entries of the wind vector input.
+    ///
+    void enableWindVector( bool isEditable = true, Vector2 initialEntries = Vector2( 0, 0 ) );
+
+    ///
+    /// \brief disableWindVector - Removes the wind vector input from the UI.
+    ///
+    void disableWindVector();
+
+    ///
+    /// \brief setWindVectorEditable - If the wind vector input is enabled, makes it
+    ///        editable or uneditable.
+    /// \param isEditable - Whether or not the wind vector input can be editted by the user.
+    ///
+    void setWindVectorEditable( bool isEditable );
+
+    ///
+    /// \brief setWindVectorEntries - Sets the entries of the wind input vector.
+    /// \param entries - The new entries of the wind vector input.
+    ///
+    void setWindVectorEntries( Vector2 entries );
+
+    ///
+    /// \brief enableGlobalTransformMatrix - Displays a matrix input associated with
+    ///        a trasnformation on global space. By default, the matrix input can be
+    ///        editted by the user, but it can be set to be uneditable.
+    /// \param isEditable - Whether or not the global transform matrix input can be
+    ///        editted by the user. True by default.
+    /// \param initialEntries - The initial entries of the global transform matrix input.
+    ///        All entries are zero by default.
+    ///
+    void enableGlobalTransformMatrix( bool isEditable = true, Matrix2x2 initialEntries = Matrix2x2( Vector2( 0 , 0 ), Vector2( 0, 0 ) ) );
+
+    ///
+    /// \brief disableGlobalTransformMatrix - Removes the global transform matrix
+    ///        input from the UI.
+    ///
+    void disableGlobalTransformMatrix();
+
+    ///
+    /// \brief setGlobalTransformMatrixEditable - If the global transform matrix input is
+    ///        enabled, makes it editable or uneditable.
+    /// \param isEditable - Whether or not the global transform matrix input can be editted
+    ///        by the user.
+    ///
+    void setGlobalTransformMatrixEditable( bool isEditable );
+
+    ///
+    /// \brief setGlobalTransformMatrixEntries - Sets the entries of the global transfrom matrix input.
+    /// \param entries - The new entries of the global transform matrix input.
+    ///
+    void setGlobalTransformMatrixEntries( Matrix2x2 entries );
+
+    ///
+    /// \brief getSwingVector - Returns the current entries of the swing vector input.
+    /// \return - A Vector2 object containing the current entries of the swing vector input.
+    /// \throws - An InvalidExpressionException if the swing vector input contains invalid
+    ///           formula entries. Check whether this method will throw an exception with
+    ///           the validateSwingVectorInput or validateAllInputs methods.
+    ///
+    Vector2 getSwingVector();
+
+    ///
+    /// \brief getGravityVector - Returns the current entries of the gravity vector input.
+    /// \return - A Vector2 object containing the current entries of the gravity vector input.
+    /// \throws - An InvalidExpressionException if the gravity vector input contains invalid
+    ///           formula entries. Check whether this method will throw an exception with
+    ///           the validateGravityVectorInput or validateAllInputs methods.
+    ///
+    Vector2 getGravityVector();
+
+    ///
+    /// \brief getWindVector - Returns the current entries of the wind vector input.
+    /// \return - A Vector2 object containing the current entries of the wind vector input.
+    /// \throws - An InvalidExpressionException if the swing vector input contains invalid
+    ///           formula entries. Check whether this method will throw an exception with
+    ///           the validateWindVectorInput or validateAllInputs methods.
+    ///
+    Vector2 getWindVector();
+
+    ///
+    /// \brief getSwingVector - Returns the current entries of the global transform matrix input.
+    /// \return - A Vector2 object containing the current entries of the global transform matrix input.
+    /// \throws - An InvalidExpressionException if the matrix vector input contains invalid
+    ///           formula entries. Check whether this method will throw an exception with
+    ///           the validateGlobalTransformMatrixInput or validateAllInputs methods.
+    ///
+    Matrix2x2 getGlobalTransformMatrix();
+
+    ///
+    /// \brief validateSwingVectorInput - Checks whether the swing vector input contains
+    ///        valid entries. If any entry is invalid, an error message will be displayed to
+    ///        the user.
+    /// \return True if the swing vector input contains valid entries. Otherwise, false.
+    ///
+    bool validateSwingVectorInput();
+
+    ///
+    /// \brief validateGravityVectorInput - Checks whether the gravity vector input contains
+    ///        valid entries. If any entry is invalid, an error message will be displayed to
+    ///        the user.
+    /// \return True if the gravity vector input contains valid entries. Otherwise, false.
+    ///
+    bool validateGravityVectorInput();
+
+    ///
+    /// \brief validateWindVectorInput - Checks whether the wind vector input contains
+    ///        valid entries. If any entry is invalid, an error message will be displayed to
+    ///        the user.
+    /// \return True if the wind vector input contains valid entries. Otherwise, false.
+    ///
+    bool validateWindVectorInput();
+
+    ///
+    /// \brief validateGlobalTransformMatrixInput - Checks whether the global transform matrix
+    ///        input contains valid entries. If any entry is invalid, an error message will be
+    ///        displayed to the user.
+    /// \return True if the global transform matrix input contains valid entries. Otherwise, false.
+    ///
+    bool validateGlobalTransformMatrixInput();
+
+    ///
+    /// \brief validateAllInputs - Checks whether all inputs contain valid entries. If an entry is
+    ///        invalid, an error message will be displayed to the user.
+    /// \return True if all inputs contain valid entries. Otherwise, false.
+    ///
+    bool validateAllInputs();
+
 private:
-    Ui::VectorGolfInputWidgets *ui;
+    Ui::VectorGolfInputWidgets* ui;
+    AbstractVectorInput* activeSwingVectorInput;
+    void enableVectorInput( Vector2Input* input, QLabel* inputLabel, bool isEditable, Vector2 initialEntries );
+    void enableMatrixInput( Matrix2x2Input* input, QLabel* inputLabel, bool isEditable, Matrix2x2 initialEntries );
+    void disableInput( QWidget* input, QLabel* inputLabel );
+    bool validateVectorInput( AbstractVectorInput* vectorInput );
+    bool validateMatrixInput( Matrix2x2Input* matrixInput );
 };
 
 #endif // VECTORGOLFINPUTWIDGETS_H
