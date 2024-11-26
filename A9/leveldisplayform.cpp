@@ -23,9 +23,11 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::LevelDisplayForm)
     , timer(this)
+    , swingCount(0)
     , waveOffset(0.0f)
     , waveAmplitude(0.2f)
     , waveFrequency(0.1f)
+
 {
     ui->setupUi(this);
 
@@ -287,8 +289,14 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
     QString positionText = "Ball Position: ("
                            + QString::number( (int) golfBallPosition.x() ) + ", "
                            + QString::number( (int) golfBallPosition.y() ) + ")";
-    qDebug()<< golfBallPosition.x() << golfBallPosition.y();
     ui->BallPositionLabel->setText(positionText);
+}
+
+void LevelDisplayForm::onSwingButtonClicked(){
+    swingCount += 1;
+    qDebug()<< "I came here and swing count is:" << swingCount;
+    ui->SwingCountLabel->setText( "Swings: " + QString::number(swingCount));
+
 }
 
 void LevelDisplayForm::levelCompleted() {
@@ -375,3 +383,4 @@ void LevelDisplayForm::emitParticle() {
         emitParticles = false;  // Stop emitting particles
     }
 }
+

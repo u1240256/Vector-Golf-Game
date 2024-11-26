@@ -38,6 +38,9 @@ void MainWindow::onVectorChanged() {
 }
 
 void MainWindow::onSwingButtonClicked() {
+    if (levelDisplayForm) {
+        levelDisplayForm->onSwingButtonClicked(); // Update the label
+    }
     emit vectorComputed( ui->mathObjectInputs->getSwingVector() );
 }
 
