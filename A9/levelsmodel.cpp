@@ -14,6 +14,7 @@ LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
 {
     levels.push_back( new Level() );
+    //levels[0]->setGravity( Vector2 ( -1, 0 ) );
 }
 
 void LevelsModel::updateWorld( int levelIndex ) {

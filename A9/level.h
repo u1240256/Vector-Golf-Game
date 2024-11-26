@@ -15,7 +15,6 @@
 
 class Level
 {
-    Vector2 gravity;
     Vector2 wind;
     Vector2 golfBallStartPosition;
     b2World world;

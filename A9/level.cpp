@@ -11,7 +11,6 @@
 #include "contactlistener.h"
 
 Level::Level(Vector2 golfBallStartPos) : world( b2Vec2( 0.0f, -9.8f ) ) {
-    gravity = Vector2( 0 , -9.8);
     golfBallStartPosition = golfBallStartPos;
 
     // Define the ground body.
@@ -152,4 +151,8 @@ void Level::setGolfBallVelocity(Vector2 velocity) {
 
 Vector2 Level::getGolfBallVelocity() {
     return Vector2(golfBall->GetLinearVelocity());
+}
+
+void Level::setGravity( Vector2 newGravity ) {
+    world.SetGravity( newGravity.asb2Vec2() );
 }
