@@ -37,8 +37,8 @@ void LevelsModel::updateWorld( int levelIndex ) {
     }
 }
 
-void LevelsModel::hitBall( Vector2 velocity ) {
-    levels[0]->setGolfBallVelocity(velocity);
+void LevelsModel::hitBall() {
+    levels[0]->swingClub();
 }
 
 Level* LevelsModel::getLevel(int index) const {
@@ -49,7 +49,7 @@ Level* LevelsModel::getLevel(int index) const {
 }
 
 void LevelsModel::resetBallPosition() {
-    levels[0]->resetGolfBallPosition();
+    levels[ currentLevelIndex ]->resetGolfBallPosition();
 }
 
 void LevelsModel::setGravityOfCurrentLevel( Vector2 gravityVector ) {
@@ -57,9 +57,13 @@ void LevelsModel::setGravityOfCurrentLevel( Vector2 gravityVector ) {
 }
 
 void LevelsModel::setWindOfCurrentLevel( Vector2 windVector ) {
-    levels[ currentLevelIndex ]->setWind( windVector )
+    levels[ currentLevelIndex ]->setWind( windVector );
 }
 
 void LevelsModel::setGlobalTransformMatrixOfCurrentLevel( Matrix2x2 globalTransform ) {
     levels[ currentLevelIndex ]->setGlobalTransform( globalTransform );
+}
+
+void LevelsModel::setSwingVector( Vector2 swingVector ) {
+    levels[ currentLevelIndex ]->setGolfBallVelocity( swingVector );
 }

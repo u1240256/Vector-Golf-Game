@@ -24,6 +24,7 @@ class Level
     ContactListener* contactListener;
     QVector<TransformableRect*> obstacles;
     b2Body* flag; // The golf goal
+    Vector2 swingVector;
 
 public:
     Level( Vector2 golfBallStartPos = Vector2( 50,20 ) );
@@ -36,12 +37,15 @@ public:
     void setGravity( Vector2 newGravity );
     void setWind( Vector2 newWind );
     Vector2 getWindVelocity();
-    void setGolfBallVelocity( Vector2 velocity );
+    void swingClub();
     void resetGolfBallPosition();
     Vector2 getGolfBallVelocity();
     void resetBallPosition( Vector2& position );
     void addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition );
     void setGlobalTransform( Matrix2x2 globalTransform );
+
+public slots:
+    void setGolfBallVelocity( Vector2 golfBallVelocity );
 
 private:
     bool levelCompleted = false;

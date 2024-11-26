@@ -25,7 +25,7 @@ public:
 public slots:
     void updateWorld( int levelIndex );
 
-    void hitBall( Vector2 golfBallVelocity );
+    void hitBall();
 
     void setGravityOfCurrentLevel( Vector2 gravityVector );
 
@@ -34,6 +34,8 @@ public slots:
     void setGlobalTransformMatrixOfCurrentLevel( Matrix2x2 globalTransform );
 
     void resetBallPosition();
+
+    void setSwingVector( Vector2 swingVector );
 
 signals:
     void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition, QVector<QPair<Vector2,Vector2>> obstaclePositions );

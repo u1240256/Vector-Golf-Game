@@ -23,14 +23,14 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     connect( ui->swingButton,
              &QPushButton::clicked,
              this,
-             &LevelsModel::/*Swing Slot*/ );
+             &LevelsModel::hitBall );
 
     connect(levelsModel, &LevelsModel::ballEnteredHole, levelDisplayForm, &LevelDisplayForm::onBallEnteredHole);
 
     connect( ui->mathObjectInputs,
              &VectorGolfInputWidgets::swingVectorChanged,
              levelsModel,
-             &LevelsModel::/*Set Swing Vector Slot*/ );
+             &LevelsModel::setSwingVector );
     connect( ui->mathObjectInputs,
              &VectorGolfInputWidgets::gravityVectorChanged,
              levelsModel,

@@ -180,8 +180,8 @@ void Level::resetBallPosition(Vector2& position) {
 
 }
 
-void Level::setGolfBallVelocity(Vector2 velocity) {
-    golfBall->SetLinearVelocity((velocity + wind).asb2Vec2());
+void Level::swingClub() {
+    golfBall->SetLinearVelocity((swingVector + wind).asb2Vec2());
 }
 
 Vector2 Level::getGolfBallVelocity() {
@@ -209,6 +209,10 @@ void Level::setGlobalTransform( Matrix2x2 globalTransform ) {
     for(TransformableRect* obstacle : obstacles ) {
         obstacle->applyTransformation( globalTransform );
     }
+}
+
+void Level::setGolfBallVelocity( Vector2 golfBallVelocity ) {
+    swingVector = golfBallVelocity;
 }
 
 Vector2 Level::getWindVelocity() {
