@@ -197,3 +197,8 @@ void Level::resetGolfBallPosition() {
     golfBall->SetTransform( golfBallStartPosition.asb2Vec2(), 0 );
     golfBall->SetLinearVelocity( Vector2( 0, 0 ).asb2Vec2() );
 }
+
+void Level::addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition ) {
+    TransformableRect* obstacle = new TransformableRect(bottomLeftPosition, topRightPosition, &world );
+    obstacles.push_back( obstacle );
+}

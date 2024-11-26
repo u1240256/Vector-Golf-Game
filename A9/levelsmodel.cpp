@@ -14,6 +14,7 @@ LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
 {
     levels.push_back( new Level() );
+    levels[0]->addObstacle( Vector2( 10,0 ), Vector2( 15,20 ) );
     //levels[0]->setGravity( Vector2 ( -1, 0 ) );
 }
 
