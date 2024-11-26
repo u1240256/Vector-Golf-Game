@@ -57,7 +57,7 @@ void MainWindow::onResetButtonClicked() {
             throw std::runtime_error("Invalid level index.");
         }
 
-        Vector2 resetPosition(0.0f, 1.0f );
+        Vector2 resetPosition(0.0f, 0.1f );
 
         level->resetBallPosition( resetPosition );
 
