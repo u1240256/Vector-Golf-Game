@@ -9,6 +9,8 @@
  */
 #include "level.h"
 #include "contactlistener.h"
+#include "GolfMath/Matrix2x2.h"
+#include "transformablerect.h"
 
 Level::Level(Vector2 golfBallStartPos) : world( b2Vec2( 0.0f, -9.8f ) ) {
     golfBallStartPosition = golfBallStartPos;
@@ -185,12 +187,28 @@ void Level::setGolfBallVelocity(Vector2 velocity) {
 Vector2 Level::getGolfBallVelocity() {
     return Vector2(golfBall->GetLinearVelocity());
 }
+
+QVector<QPair<Vector2,Vector2>> Level::getObstaclePositions() {
+    QVector<QPair<Vector2,Vector2>> obstaclePositions;
+    for(TransformableRect* obstacle : obstacles ) {
+        obstaclePositions.push_back(obstacle->getPosition() );
+    }
+
+    return obstaclePositions;
+}
+
 void Level::setGravity( Vector2 newGravity ) {
     world.SetGravity( newGravity.asb2Vec2() );
 }
 
 void Level::setWind( Vector2 newWind ) {
     this->wind = newWind;
+}
+
+void Level::setGlobalTransform( Matrix2x2 globalTransform ) {
+    for(TransformableRect* obstacle : obstacles ) {
+        obstacle->applyTransformation( globalTransform );
+    }
 }
 
 Vector2 Level::getWindVelocity() {
@@ -200,4 +218,9 @@ Vector2 Level::getWindVelocity() {
 void Level::resetGolfBallPosition() {
     golfBall->SetTransform( golfBallStartPosition.asb2Vec2(), 0 );
     golfBall->SetLinearVelocity( Vector2( 0, 0 ).asb2Vec2() );
+}
+
+void Level::addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition ) {
+    TransformableRect* obstacle = new TransformableRect(bottomLeftPosition, topRightPosition, &world );
+    obstacles.push_back( obstacle );
 }

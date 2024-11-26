@@ -12,6 +12,7 @@
 
 #include "GolfMath/Vector2.h"
 #include "contactlistener.h"
+#include "transformablerect.h"
 
 class Level
 {
@@ -21,15 +22,17 @@ class Level
     b2Body* golfBall;
     b2Body* goal;
     ContactListener* contactListener;
+    QVector<TransformableRect*> obstacles;
     b2Body* flag; // The golf goal
 
 public:
-    Level(Vector2 golfBallStartPos = Vector2(50,20));
+    Level( Vector2 golfBallStartPos = Vector2( 50,20 ) );
     void setGoal( Vector2 goalLocation );
     void updateWorld();
     Vector2 getGolfBallPosition();
     Vector2 getGoalPosition();
     ContactListener& getContactListener();
+    QVector<QPair<Vector2,Vector2>> getObstaclePositions();
     void setGravity( Vector2 newGravity );
     void setWind( Vector2 newWind );
     Vector2 getWindVelocity();
@@ -37,6 +40,8 @@ public:
     void resetGolfBallPosition();
     Vector2 getGolfBallVelocity();
     void resetBallPosition( Vector2& position );
+    void addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition );
+    void setGlobalTransform( Matrix2x2 globalTransform );
 
 private:
     bool levelCompleted = false;
