@@ -31,7 +31,7 @@ signals:
     void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition, QVector<QPair<Vector2,Vector2>> obstaclePositions );
     void levelCompleted();
     void updateVelocities( Vector2 golfBallVelocity, Vector2 windVelocity );
-
+    void onlyEnableInputVector();
     void ballEnteredHole();
 
 private:

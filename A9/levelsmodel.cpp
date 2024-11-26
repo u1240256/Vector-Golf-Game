@@ -30,6 +30,10 @@ void LevelsModel::updateWorld( int levelIndex ) {
         emit levelCompleted();
         emit ballEnteredHole();
     }
+
+    if(levelIndex == 0) {
+        emit onlyEnableInputVector();
+    }
 }
 
 void LevelsModel::hitBall( Vector2 velocity ) {
