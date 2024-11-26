@@ -293,11 +293,22 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
 }
 
 void LevelDisplayForm::onSwingButtonClicked(){
+    if( !ballInHole ){
     swingCount += 1;
+    }
     qDebug()<< "I came here and swing count is:" << swingCount;
     ui->SwingCountLabel->setText( "Swings: " + QString::number(swingCount));
 
 }
+
+void LevelDisplayForm::onResetTriggered() {
+    if( !ballInHole ){
+        swingCount = 0;
+        ui->SwingCountLabel->setText("Swings: " + QString::number(swingCount));
+        qDebug() << "Swing counter reset.";
+    }
+}
+
 
 void LevelDisplayForm::levelCompleted() {
   //  qDebug() << "Level Completed";

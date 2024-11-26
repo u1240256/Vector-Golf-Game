@@ -34,6 +34,7 @@ signals:
     void vectorComputed( Vector2 golfBallVelocity );
     void sendCurrentVector( Vector2 currentVector );
     void resetBallPosition();
+    void resetTriggered();
 
 private:
     Ui::MainWindow *ui;

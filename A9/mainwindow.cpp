@@ -25,6 +25,8 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     connect(ui->resetButton, &QPushButton::clicked, this, &MainWindow::onResetButtonClicked);
 
     connect(levelsModel, &LevelsModel::ballEnteredHole, levelDisplayForm, &LevelDisplayForm::onBallEnteredHole);
+    connect(ui->resetButton, &QPushButton::clicked, this, &MainWindow::resetTriggered);
+    connect(this, &MainWindow::resetTriggered, levelDisplayForm, &LevelDisplayForm::onResetTriggered);
 
 }
 
@@ -65,6 +67,7 @@ void MainWindow::onResetButtonClicked() {
         // // ui->vectorInput->setEntries(Vector2( 0, 0 ));
 
         // qDebug() << "Reset successful: Ball position and inputs cleared.";
+    emit resetTriggered();
     emit resetBallPosition();
 }
 // void MainWindow::onResetButtonClicked() {

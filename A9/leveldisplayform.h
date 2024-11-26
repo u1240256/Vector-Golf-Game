@@ -46,6 +46,7 @@ public slots:
 
     void emitParticle();
 
+    void onResetTriggered();
 
 signals:
     void updateWorld( int levelIndex );
