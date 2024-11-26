@@ -14,14 +14,14 @@ LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
 {
     levels.push_back( new Level() );
-    //levels[0]->setGravity( Vector2 ( -1, 0 ) );
+    levels[0]->setWind( Vector2 ( -5, 5 ) );
 }
 
 void LevelsModel::updateWorld( int levelIndex ) {
     levels[levelIndex]->updateWorld();
 
     emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition() );
-    emit updateBallVelocity( levels[0]->getGolfBallVelocity() );
+    emit updateVelocities( levels[0]->getGolfBallVelocity(), levels[0]->getWindVelocity() );
 
     if( levels[levelIndex]->getContactListener().checkLevelCompleted() ) {
         emit levelCompleted();

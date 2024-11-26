@@ -33,7 +33,7 @@ void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm*
                      &LevelsModel::hitBall);
 
     QObject::connect(levelsModel,
-                     &LevelsModel::updateBallVelocity,
+                     &LevelsModel::updateVelocities,
                      levelDisplayForm,
                      &LevelDisplayForm::updateVectorVelocityDisplay);
 

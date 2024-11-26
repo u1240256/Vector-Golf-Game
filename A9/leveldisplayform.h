@@ -31,7 +31,7 @@ public:
 public slots:
     void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition );
 
-    void updateVectorVelocityDisplay( Vector2 golfBallVelocity );
+    void updateVectorVelocityDisplay( Vector2 golfBallVelocity, Vector2 windVelocity );
 
     void updateCurrentVector( Vector2 currentVector );
 
@@ -49,6 +49,7 @@ private:
     Vector2 ballPosition;
     Vector2 goalPosition;
     Vector2 ballVelocity;
+    Vector2 windVelocity;
 
     Vector2 currentlyEnteredVector;
 

@@ -138,11 +138,13 @@ void LevelDisplayForm::drawGoal( QPainter& painter ) {
 
     // Calculate the position of the third vertex (point C), the free corner of the flag
     // Add waving effects to its position
-    float wave = waveAmplitude * ( sin(waveOffset) + 0.3f * sin(3 * waveOffset + M_PI / 4) );
-    float offsetX = flagWidth + wave * gridSize;
-    float offsetY = 0.1f * gridSize * sin(waveOffset * 2 + M_PI / 2);
+    // float wave = waveAmplitude * ( sin(waveOffset) + 0.3f * sin(3 * waveOffset + M_PI / 4) );
+    // float offsetX = flagWidth + wave * gridSize;
+    // float offsetY = 0.1f * gridSize * sin(waveOffset * 2 + M_PI / 2);
 
-    QPointF pointC(baseX + offsetX, baseY + flagHeight / 2 + offsetY);
+    float directionalFlagWidth = windVelocity.x() > 0 ? flagWidth : -flagWidth;
+
+    QPointF pointC( baseX + windVelocity.x() + directionalFlagWidth , baseY + flagHeight / 2 - 2 * windVelocity.y() );
 
     // Draw the triangle flag
     QPolygonF flagShape;
@@ -160,6 +162,7 @@ void LevelDisplayForm::drawBall( QPainter& painter ) {
 }
 
 void LevelDisplayForm::drawVelocity( QPainter& painter ) {
+    // Draw ball velocity.
     Vector2 velocityStartPoint = Vector2( ballPosition.x() * gridSize + 15 + gridSize / 2, (15 + 19.9 * gridSize) - ballPosition.y() * gridSize + gridSize / 2 );
     Vector2 velocityEndPoint = Vector2( ( ballPosition.x() + ballVelocity.x() ) * gridSize + 15 + gridSize / 2, (15 + 19.9 * gridSize) - (ballPosition.y() + ballVelocity.y() ) * gridSize + gridSize / 2 );
 
@@ -172,6 +175,15 @@ void LevelDisplayForm::drawVelocity( QPainter& painter ) {
         pen = QPen( Qt::blue, 2, Qt::SolidLine );
         brush = QBrush( Qt::blue );
     }
+
+    drawArrow( painter, velocityStartPoint, velocityEndPoint, pen, brush );
+
+    // Draw wind velocity.
+    velocityStartPoint = Vector2( goalPosition.x() * gridSize, (15 + 19.9 * gridSize) - goalPosition.y() * gridSize );
+    velocityEndPoint = Vector2( ( goalPosition.x() + windVelocity.x()) * gridSize, (15 + 19.9 * gridSize) - ( goalPosition.y() + windVelocity.y() ) * gridSize );
+
+    pen = QPen( Qt::red, 2, Qt::DashLine);
+    brush = QBrush( Qt::red );
 
     drawArrow( painter, velocityStartPoint, velocityEndPoint, pen, brush );
 
@@ -220,7 +232,7 @@ void LevelDisplayForm::levelCompleted() {
  //   timer.stop();
 }
 
-void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity ) {
+void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity, Vector2 windVelocity ) {
     if ( golfBallVelocity.magnitude() > 0 ) {
         isPreviewVector = false;
         this->ballVelocity = golfBallVelocity;
@@ -229,6 +241,14 @@ void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity ) {
         isPreviewVector = true;
         this->ballVelocity = currentlyEnteredVector;
     }
+
+    // Calculate the position of the third vertex (point C), the free corner of the flag
+    // Add waving effects to its position
+    float wave = waveAmplitude * ( sin(waveOffset) + 0.3f * sin(3 * waveOffset + M_PI / 4) );
+    float offsetX = 2 * wave;
+    float offsetY = 0.5 * sin(waveOffset * 2 + M_PI / 2);
+
+    this->windVelocity = Vector2( windVelocity.x() + offsetX, windVelocity.y() + offsetY );
 
 }
 

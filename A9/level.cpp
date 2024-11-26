@@ -186,7 +186,7 @@ void Level::resetBallPosition(Vector2& position) {
 
 
 void Level::setGolfBallVelocity(Vector2 velocity) {
-    golfBall->SetLinearVelocity(velocity.asb2Vec2());
+    golfBall->SetLinearVelocity((velocity + wind).asb2Vec2());
 }
 
 Vector2 Level::getGolfBallVelocity() {
@@ -195,4 +195,12 @@ Vector2 Level::getGolfBallVelocity() {
 
 void Level::setGravity( Vector2 newGravity ) {
     world.SetGravity( newGravity.asb2Vec2() );
+}
+
+void Level::setWind( Vector2 newWind ) {
+    this->wind = newWind;
+}
+
+Vector2 Level::getWindVelocity() {
+    return wind;
 }
