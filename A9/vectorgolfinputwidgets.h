@@ -218,6 +218,12 @@ public:
     ///
     bool validateAllInputs();
 
+signals:
+    void swingVectorChanged( Vector2 swingVector );
+    void gravityVectorChanged( Vector2 gravityVector );
+    void windVectorChanged( Vector2 windVector );
+    void globalTransformMatrixChanged( Matrix2x2 globalTransformMatrix );
+
 private:
     Ui::VectorGolfInputWidgets* ui;
     AbstractVectorInput* activeSwingVectorInput;
@@ -226,6 +232,10 @@ private:
     void disableInput( QWidget* input, QLabel* inputLabel );
     bool validateVectorInput( AbstractVectorInput* vectorInput );
     bool validateMatrixInput( Matrix2x2Input* matrixInput );
+    void processSwingVectorChange( AbstractVectorInput* changedSwingVector );
+    void notifyGravityVectorChanged();
+    void notifyWindVectorChanged();
+    void notifyGlobalTransformMatrixChanged();
 };
 
 #endif // VECTORGOLFINPUTWIDGETS_H

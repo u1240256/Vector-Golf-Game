@@ -14,6 +14,10 @@ Vec2LinearTransformInput::Vec2LinearTransformInput( QWidget* parent )
              &Matrix2x2Input::entryInputEdited,
              this,
              &Vec2LinearTransformInput::updateUserVector );
+    connect( ui->userVector,
+             &Vector2Input::vectorContentsChanged,
+             this,
+             [ this ](){ emit vectorContentsChanged(); });
 }
 
 Vector2 Vec2LinearTransformInput::getVector(){

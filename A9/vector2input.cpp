@@ -20,7 +20,7 @@ Vector2Input::Vector2Input( QWidget* parent )
                  this,
                  [ this, i ](){
                     entryChangedSinceCached.at( i ) = true;
-                    emit entryInputEdited();
+                    emit vectorContentsChanged();
                 } );
     }
 }
@@ -50,6 +50,7 @@ void Vector2Input::cacheEntry( int entryIndex, double valueToCache ){
 void Vector2Input::setEntry( int entryIndex, double entryValue ){
     entryInputs.at( entryIndex )->setText( QString::number( entryValue ) );
     cacheEntry( entryIndex, entryValue );
+    emit vectorContentsChanged();
 }
 
 void Vector2Input::setEntries( Vector2 entryValues ){
@@ -61,6 +62,7 @@ void Vector2Input::setEntries( Vector2 entryValues ){
 void Vector2Input::setEntryFormula( int entryIndex, const QString& formula ){
     entryInputs.at( entryIndex )->setText( formula );
     entryChangedSinceCached.at( entryIndex ) = true;
+    emit vectorContentsChanged();
 }
 
 void Vector2Input::setReadOnly( bool isReadOnly ){

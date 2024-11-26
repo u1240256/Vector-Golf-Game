@@ -23,6 +23,9 @@ public:
 private slots:
     void updateUserVector();
 
+signals:
+    void vectorContentsChanged();
+
 private:
     Ui::Vec2LinearTransformInput* ui;
     bool preTransformedVectorIsSet = false;

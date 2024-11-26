@@ -9,6 +9,32 @@ VectorGolfInputWidgets::VectorGolfInputWidgets(QWidget *parent)
 {
     ui->setupUi(this);
     enableBasicSwingVector();
+
+    connect( ui->gravityVectorInput,
+             &Vector2Input::vectorContentsChanged,
+             this,
+             &VectorGolfInputWidgets::notifyGravityVectorChanged );
+    connect( ui->windVectorInput,
+             &Vector2Input::vectorContentsChanged,
+             this,
+             &VectorGolfInputWidgets::notifyWindVectorChanged );
+    connect( ui->globalTransformMatrixInput,
+             &Matrix2x2Input::entryInputEdited,
+             this,
+             &VectorGolfInputWidgets::notifyGlobalTransformMatrixChanged );
+
+    connect( ui->basicSwingVectorInput,
+             &Vector2Input::vectorContentsChanged,
+             this,
+             [ this ](){ processSwingVectorChange( ui->basicSwingVectorInput ); } );
+    connect( ui->linearComboSwingVectorInput,
+             &Vec2ComboInput::vectorContentsChanged,
+             this,
+             [ this ](){ processSwingVectorChange( ui->linearComboSwingVectorInput ); } );
+    connect( ui->linearTransformSwingVectorInput,
+             &Vec2LinearTransformInput::vectorContentsChanged,
+             this,
+             [ this ](){ processSwingVectorChange( ui->linearTransformSwingVectorInput ); } );
 }
 
 VectorGolfInputWidgets::~VectorGolfInputWidgets()
@@ -182,4 +208,36 @@ bool VectorGolfInputWidgets::validateMatrixInput( Matrix2x2Input* matrixInput ){
     }
 
     return true;
+}
+
+void VectorGolfInputWidgets::processSwingVectorChange( AbstractVectorInput* changedSwingVector ){
+    if( activeSwingVectorInput != changedSwingVector ){
+        return;
+    }
+
+    try{
+        emit swingVectorChanged( activeSwingVectorInput->getVector() );
+    }
+    catch( InvalidExpressionException& exception ){}
+}
+
+void VectorGolfInputWidgets::notifyGravityVectorChanged(){
+    try{
+        emit gravityVectorChanged( ui->gravityVectorInput->getVector() );
+    }
+    catch( InvalidExpressionException& exception ){}
+}
+
+void VectorGolfInputWidgets::notifyWindVectorChanged(){
+    try{
+        emit windVectorChanged( ui->windVectorInput->getVector() );
+    }
+    catch( InvalidExpressionException& exception ){}
+}
+
+void VectorGolfInputWidgets::notifyGlobalTransformMatrixChanged(){
+    try{
+        emit globalTransformMatrixChanged( ui->globalTransformMatrixInput->getMatrix() );
+    }
+    catch( InvalidExpressionException& exception ){}
 }

@@ -49,6 +49,7 @@ void Vec2ComboInput::updatePlayerVector(){
     Vector2 linearCombo = leftTerm + rightTerm;
 
     ui->playerVector->setEntries( linearCombo );
+    emit vectorContentsChanged();
 }
 
 Vec2ComboInput::~Vec2ComboInput()

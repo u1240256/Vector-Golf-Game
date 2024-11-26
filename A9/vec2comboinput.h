@@ -22,6 +22,9 @@ public:
 private slots:
     void updatePlayerVector();
 
+signals:
+    void vectorContentsChanged();
+
 private:
     Ui::Vec2ComboInput *ui;
     bool vectorsHaveBeenSetup = false;

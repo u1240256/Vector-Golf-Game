@@ -27,7 +27,7 @@ public slots:
     void setReadOnly( bool isReadOnly );
 
 signals:
-    void entryInputEdited();
+    void vectorContentsChanged();
 
 private:
     Ui::Vector2Input *ui;
