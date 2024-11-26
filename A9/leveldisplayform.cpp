@@ -23,14 +23,17 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::LevelDisplayForm)
     , timer(this)
+    , levelWidth(52)
+    , levelHeight(20)
     , waveOffset(0.0f)
-    , waveAmplitude(0.2f)
-    , waveFrequency(0.1f)
 {
     ui->setupUi(this);
 
     waveAmplitude = normalWaveAmplitude;
     waveFrequency = normalWaveFrequency;
+
+    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), 30);
+
     //std::srand(static_cast<unsigned int>(std::time(nullptr)));
     QObject::connect(&timer,
                      &QTimer::timeout,
@@ -58,41 +61,48 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
     // Create a painter
     QPainter painter( this );
 
-    drawGrid( painter, 20, 52 );
+    drawGrid( painter );
+
+    drawGoal( painter );
 
     drawVelocity( painter );
 
     drawBall( painter );
 
-    drawGoal( painter );
-
     drawObstacles( painter );
+
     // Draw particles
     for (Particle& particle : particles) {
-        particle.draw(painter, gridSize);
+        particle.draw(painter, gridCoordinates.getGridSize( Vector2(1, 0) ).magnitude() );
     }
 }
 
-void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWidth ) {
-    int scaledHeight = ( this->height() - 30) / levelHeight;
-    int scaledWidth = ( this->width() - 30) / levelWidth;
+void LevelDisplayForm::drawGrid( QPainter& painter ) {
+    // Update coordinates if grid is resized.
+    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), 30);
 
-    gridSize = (scaledHeight < scaledWidth) ? scaledHeight : scaledWidth;
-
-    painter.setBrush( QBrush( QColor( 91, 138, 91 ) ) );
-    painter.drawRect( QRect( 15, 15, gridSize * levelWidth, gridSize * levelHeight ) );
-
-    painter.setPen( Qt::white );
-
+    drawRect(painter,
+             gridCoordinates.getGridCoordinates( Vector2( 0, levelHeight ) ),
+             gridCoordinates.getGridSize( Vector2( levelWidth, levelHeight ) ),
+             QPen(Qt::transparent),
+             QBrush( QColor( 91, 138, 91 ) ) );
 
     // Horizontal lines
     for ( int i = 0; i <= levelHeight ; i++ ) {
         painter.setOpacity(0.2);
         if ( i % 4 == 0 ) {
             painter.setOpacity(1);
-            painter.drawText( QPoint( 0, i * gridSize + 20),  QString::number( levelHeight - i ) );
+            drawText( painter,
+                     gridCoordinates.getGridCoordinates( Vector2( -1, i - 0.5 ) ),
+                     QString::number( i ),
+                     QPen(Qt::white) );
         }
-        painter.drawLine( 15, i * gridSize + 15, levelWidth * gridSize + 15, i * gridSize + 15);
+
+        drawLine( painter,
+                 gridCoordinates.getGridCoordinates( Vector2( 0, i ) ),
+                 gridCoordinates.getGridCoordinates( Vector2( levelWidth, i ) ),
+                 QPen(Qt::white),
+                 Qt::transparent );
 
 
     }
@@ -102,9 +112,17 @@ void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWi
         painter.setOpacity(0.2);
         if ( j % 4 == 0 ) {
             painter.setOpacity(1);
-            painter.drawText( QPoint( j * gridSize + 10, levelHeight * gridSize + 25),  QString::number( j ) );
+            drawText( painter,
+                     gridCoordinates.getGridCoordinates( Vector2( j - 0.5, -1) ),
+                     QString::number( j ),
+                     QPen(Qt::white) );
         }
-        painter.drawLine( j * gridSize + 15, 15, j * gridSize + 15, levelHeight * gridSize + 15);
+
+        drawLine( painter,
+                 gridCoordinates.getGridCoordinates( Vector2( j, 0 ) ),
+                gridCoordinates.getGridCoordinates( Vector2( j, levelHeight ) ),
+                 QPen(Qt::white),
+                 Qt::transparent );
 
 
     }
@@ -114,90 +132,39 @@ void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWi
 
 void LevelDisplayForm::drawGoal( QPainter& painter ) {
     // Draw Goal/Hole
-    painter.setPen(Qt::red);
-    painter.setBrush(Qt::blue);
-    painter.drawRect(QRect(goalPosition.x() * gridSize + 15,
-                           (15 + 20 * gridSize) - (goalPosition.y() * gridSize),
-                           gridSize, gridSize));
+    drawRect(painter,
+             gridCoordinates.getGridCoordinates( goalPosition ),
+             gridCoordinates.getGridSize( Vector2( 1, 1 ) ),
+             QPen(Qt::white),
+             QBrush(Qt::black));
 
     // Draw Flag Pole (Yellow)
     // Center pole on the blue block
-    float flagPoleX = goalPosition.x() + 0.5f;
+
     float flagPoleHeight = 2.8f;
-    painter.setPen(Qt::black);
-    painter.setBrush(Qt::yellow);
-    painter.drawRect(QRectF((flagPoleX * gridSize) + 15 - 1,
-                            (15 + 20 * gridSize) - ((goalPosition.y() + flagPoleHeight) * gridSize),
-                            2,
-                            flagPoleHeight * gridSize));
 
-    // Increment the wave offset to simulate the waving motion over time
-    // To avoid large values and maintain smooth animation
-    waveOffset += waveFrequency * 0.1f;
-    if (waveOffset > 2 * M_PI) {
-        waveOffset -= 2 * M_PI;
-    }
+    flagPosition = Vector2( goalPosition.x() + 0.4f, goalPosition.y() + flagPoleHeight  );
+    Vector2 flagPoleSize = Vector2( 0.2, 2.8 );
 
-    // Define the base coordinates for the flag's position
-    // X-coordinate of the flagpole's top
-    float baseX = flagPoleX * gridSize + 15;
-    // Y-coordinate of the flagpole's top
-    float baseY = (15 + 20 * gridSize) - ((goalPosition.y() + flagPoleHeight) * gridSize);
+    drawRect(painter,
+             gridCoordinates.getGridCoordinates( flagPosition ),
+             gridCoordinates.getGridSize( flagPoleSize ),
+             QPen(Qt::black),
+             QBrush(Qt::yellow));
 
-    // Set the dimensions of the flag, increasing its width and height for better visibility
-    float flagWidth = 2.0f * gridSize;
-    float flagHeight = 1.2f * gridSize;
 
-    // Define the first vertex (point A) at the top of the flagpole, a fixed point
-    QPointF pointA(baseX, baseY);
 
-    // Define the second vertex (point B) at the bottom of the flagpole, another fixed point
-    QPointF pointB(baseX, baseY + flagHeight);
+    flagPosition = flagPosition + Vector2( windVelocity.x() > 0 ? 0.0 : 0.2, 0 );
+    Vector2 flagSize = Vector2( windVelocity.x() > 0 ? 2 : -2, 1.2f );
+    Vector2 clampedWind = windVelocity.magnitude() * 0.25 < 3 ? windVelocity * 0.25 : Vector2( 3, 3 );
 
-    // Calculate the position of the third vertex (point C), the free corner of the flag
-    // Add waving effects to its position
-    // float wave = waveAmplitude * ( sin(waveOffset) + 0.3f * sin(3 * waveOffset + M_PI / 4) );
-    // float offsetX = flagWidth + wave * gridSize;
-    // float offsetY = 0.1f * gridSize * sin(waveOffset * 2 + M_PI / 2);
-
-    float directionalFlagWidth = windVelocity.x() > 0 ? flagWidth : -flagWidth;
-
-    QPointF pointC( baseX + windVelocity.x() + directionalFlagWidth , baseY + flagHeight / 2 - 2 * windVelocity.y() );
-
-    // Draw the triangle flag
-    QPolygonF flagShape;
-    flagShape << pointA << pointB << pointC;
-
-    painter.setBrush(Qt::red);
-    painter.setPen(Qt::black);
-    painter.drawPolygon(flagShape);
+    drawTriangle( painter,
+                 gridCoordinates.getGridCoordinates( flagPosition ),
+                 gridCoordinates.getGridCoordinates( flagPosition + Vector2( 0, flagSize.y() ) ),
+                 gridCoordinates.getGridCoordinates( flagPosition + flagSize + clampedWind + Vector2( 0, flagSize.y() ) * -(0.5) ),
+                 QPen( Qt::black ),
+                 QBrush( Qt::red ) );
 }
-
-// void LevelDisplayForm::drawBall( QPainter& painter ) {
-//     if (ballInHole && ballSinkProgress >= 1.0f) {
-//         // Ball has fully sunk into the hole
-//         qDebug() << "Ball has fully sunk.";
-//         return;
-//     }
-
-//     // Apply sinking effect
-//     float sinkOffset = ballSinkProgress * gridSize;
-//     float scale = 1.0f - ballSinkProgress;  // Ball shrinks as it sinks
-
-//     //qDebug() << "Drawing ball with sinkOffset:" << sinkOffset << "and scale:" << scale;
-
-//     QRectF ballRect(
-//         (ballPosition.x() * gridSize + 15) + (gridSize * (1 - scale) / 2),
-//         ((15 + 19.9 * gridSize) - (ballPosition.y() * gridSize)) + sinkOffset,
-//         gridSize * scale,
-//         gridSize * scale
-//         );
-
-//     painter.setPen( Qt::black );
-//     painter.setBrush( Qt::white );
-//     // Use ballRect instead of the original rectangle
-//     painter.drawEllipse( ballRect );
-// }
 
 void LevelDisplayForm::drawBall(QPainter& painter) {
     if (ballInHole) {
@@ -205,12 +172,11 @@ void LevelDisplayForm::drawBall(QPainter& painter) {
         return;
     }
 
-    // Existing code to draw the ball
-    painter.setPen(Qt::black);
-    painter.setBrush(Qt::white);
-    painter.drawEllipse(QRect(ballPosition.x() * gridSize + 15,
-                              (15 + 19.9 * gridSize) - (ballPosition.y() * gridSize),
-                              gridSize, gridSize));
+    drawEllipse( painter,
+                gridCoordinates.getGridCoordinates( ballPosition ),
+                gridCoordinates.getGridSize( Vector2( 1, 1 ) ),
+                QPen( Qt::black ),
+                QBrush( Qt::white ) );
 }
 
 
@@ -219,11 +185,6 @@ void LevelDisplayForm::drawVelocity( QPainter& painter ) {
         // Ball is in the hole, so do not draw the velocity arrow
         return;
     }
-
-
-    // Draw ball velocity.
-    Vector2 velocityStartPoint = Vector2( ballPosition.x() * gridSize + 15 + gridSize / 2, (15 + 19.9 * gridSize) - ballPosition.y() * gridSize + gridSize / 2 );
-    Vector2 velocityEndPoint = Vector2( ( ballPosition.x() + ballVelocity.x() ) * gridSize + 15 + gridSize / 2, (15 + 19.9 * gridSize) - (ballPosition.y() + ballVelocity.y() ) * gridSize + gridSize / 2 );
 
     QPen pen;
     QBrush brush;
@@ -235,53 +196,102 @@ void LevelDisplayForm::drawVelocity( QPainter& painter ) {
         brush = QBrush( Qt::blue );
     }
 
-    drawArrow( painter, velocityStartPoint, velocityEndPoint, pen, brush );
+    Vector2 arrowCentering = Vector2( 0.5f, -0.5F );
 
-    // Draw wind velocity.
-    velocityStartPoint = Vector2( goalPosition.x() * gridSize + 15, (15 + 19.9 * gridSize) - goalPosition.y() * gridSize );
-    velocityEndPoint = Vector2( ( goalPosition.x() + windVelocity.x()) * gridSize + 20, (15 + 19.9 * gridSize) - ( goalPosition.y() + windVelocity.y() ) * gridSize );
+    drawArrow( painter,
+              gridCoordinates.getGridCoordinates( ballPosition + ballVelocity + arrowCentering),
+              gridCoordinates.getGridCoordinates( ballPosition + arrowCentering ),
+              pen,
+              brush );
 
-    pen = QPen( Qt::red, 2, Qt::DashLine);
-    brush = QBrush( Qt::red );
+    arrowCentering = Vector2( 0, 1.2 );
 
-    drawArrow( painter, velocityStartPoint, velocityEndPoint, pen, brush );
+    drawArrow( painter,
+              gridCoordinates.getGridCoordinates( flagPosition + windVelocity + arrowCentering ),
+              gridCoordinates.getGridCoordinates( flagPosition + arrowCentering ),
+              QPen( QColor( 135, 24, 24 ), 2, Qt::DashLine),
+              QBrush( QColor( 135, 24, 24 ) ) );
 
+}
+
+QLineF LevelDisplayForm::drawLine( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill ) {
+    painter.setPen( style );
+    painter.setBrush( fill );
+
+    QLineF line = QLineF( startPt.x(), startPt.y(), endPt.x(), endPt.y() );
+
+    painter.drawLine( line );
+
+    return line;
+}
+
+QRectF LevelDisplayForm::drawRect( QPainter& painter, Vector2 topLeftPt, Vector2 rectSize, QPen style, QBrush fill ) {
+    painter.setPen( style );
+    painter.setBrush( fill );
+
+    QRectF rect = QRectF( topLeftPt.x(), topLeftPt.y(), rectSize.x(), rectSize.y() );
+
+    painter.drawRect( rect );
+
+    return rect;
+}
+
+QPolygonF LevelDisplayForm::drawTriangle( QPainter& painter, Vector2 pt1, Vector2 pt2, Vector2 pt3, QPen style, QBrush fill ) {
+    painter.setPen( style );
+    painter.setBrush( fill );
+
+    QPolygonF triangle;
+    triangle << QPointF( pt1.x(), pt1.y() ) << QPointF( pt2.x(), pt2.y() ) << QPointF( pt3.x(), pt3.y() );
+
+    painter.drawPolygon(triangle);
+
+    return triangle;
+}
+
+QRectF LevelDisplayForm::drawEllipse( QPainter& painter, Vector2 center, Vector2 radii, QPen style, QBrush fill ) {
+    painter.setPen( style );
+    painter.setBrush( fill );
+
+    QRectF ellipse = QRectF( center.x(), center.y(), radii.x(), radii.y() );
+
+    painter.drawEllipse( ellipse );
+
+    return ellipse;
+}
+
+void LevelDisplayForm::drawText( QPainter& painter, Vector2 point, QString text, QPen style ) {
+    painter.setPen( style );
+
+    painter.drawText( QPoint( point.x(), point.y() ), text );
 }
 
 void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill ) {
-    QLineF arrowLine = QLine( endPt.x(), endPt.y(), startPt.x(), startPt.y());
-
-    painter.setPen( style );
-
-    painter.setBrush( fill );
-    painter.drawLine( arrowLine );
-
-
+    QLineF arrowLine = drawLine( painter, startPt, endPt, style, fill );
     QLineF perpendicularLine = arrowLine.normalVector();
-    //perpendicularLine.setP1( perpendicularLine.pointAt( 0.5 ) );
     perpendicularLine.setLength( 5 );
 
-    QPointF p1 = perpendicularLine.p2();
+    Vector2 pt1 = Vector2( perpendicularLine.p2().x(), perpendicularLine.p2().y() );
     perpendicularLine.setAngle( perpendicularLine.angle() - 180 );
 
-    QPointF p2 = perpendicularLine.p2();
+    Vector2 pt2 = Vector2(perpendicularLine.p2().x(), perpendicularLine.p2().y() );
 
     arrowLine.setAngle( arrowLine.angle() - 180 );
     arrowLine.setLength( 7 );
+    Vector2 pt3 = Vector2( arrowLine.p2().x(), arrowLine.p2().y() );
 
-    QPolygonF arrowTip;
-    arrowTip << p1 << p2 << arrowLine.p2();
-    painter.drawPolygon( arrowTip );
+    drawTriangle( painter, pt1, pt2, pt3, style, fill );
 }
 
 void LevelDisplayForm::drawObstacles( QPainter& painter ) {
-    painter.setPen( Qt::black );
-    painter.setBrush( Qt::white );
     for( QPair<Vector2, Vector2> obstaclePositionPair : obstaclePositions ) {
-        painter.drawRect( obstaclePositionPair.first.x() * gridSize + 15
-                        , (15 + 19.9 * gridSize) - obstaclePositionPair.second.y() * gridSize
-                        , obstaclePositionPair.second.x() * gridSize + 22.5 - (obstaclePositionPair.first.x() * gridSize + 15)
-                        , -((15 + 19.9 * gridSize) - obstaclePositionPair.second.y() * gridSize - ((15 + 19.9 * gridSize) - obstaclePositionPair.first.y() * gridSize)));
+        Vector2 topLeftCoordinate = Vector2( obstaclePositionPair.first.x(), obstaclePositionPair.second.y() );
+        Vector2 rectSize = obstaclePositionPair.second + obstaclePositionPair.first * -1;
+
+        drawRect( painter,
+                 gridCoordinates.getGridCoordinates( topLeftCoordinate ),
+                 gridCoordinates.getGridSize( rectSize ),
+                 QPen( Qt::white ),
+                 QBrush( Qt::white ));
     }
 }
 
@@ -297,7 +307,7 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
     QString positionText = "Ball Position: ("
                            + QString::number( (int) golfBallPosition.x() ) + ", "
                            + QString::number( (int) golfBallPosition.y() ) + ")";
-    qDebug()<< golfBallPosition.x() << golfBallPosition.y();
+
     ui->BallPositionLabel->setText(positionText);
 }
 
@@ -307,15 +317,6 @@ void LevelDisplayForm::levelCompleted() {
 }
 
 void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity, Vector2 windVelocity ) {
-    // if ( golfBallVelocity.magnitude() > 0 ) {
-    //     isPreviewVector = false;
-    //     this->ballVelocity = golfBallVelocity;
-    // }
-    // else {
-    //     isPreviewVector = true;
-    //     this->ballVelocity = currentlyEnteredVector;
-    // }
-
     if (!ballInHole) {
         if (golfBallVelocity.magnitude() > 0) {
             isPreviewVector = false;
@@ -324,6 +325,13 @@ void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity, Ve
             isPreviewVector = true;
             this->ballVelocity = currentlyEnteredVector;
         }
+    }
+
+    // Increment the wave offset to simulate the waving motion over time
+    // To avoid large values and maintain smooth animation
+    waveOffset += waveFrequency * 0.1f;
+    if (waveOffset > 2 * M_PI) {
+        waveOffset -= 2 * M_PI;
     }
 
     // Calculate the position of the third vertex (point C), the free corner of the flag
@@ -374,12 +382,10 @@ void LevelDisplayForm::updateParticles(float deltaTime) {
 
 void LevelDisplayForm::emitParticle() {
     if (particlesEmitted < maxParticlesToEmit) {
-        // Calculate the position at the hole
-        float holeX = goalPosition.x() * gridSize + 15 + gridSize / 2;
-        float holeY = (15 + 20 * gridSize) - (goalPosition.y() * gridSize) + gridSize / 2;
+        Vector2 holePosition = gridCoordinates.getGridCoordinates( goalPosition + Vector2( 0.5f, 0 ) );
 
-        Particle newParticle(QPointF(holeX, holeY));
-        particles.append(newParticle);
+        Particle newParticle(QPointF( holePosition.x(), holePosition.y() ) );
+        particles.append( newParticle );
         particlesEmitted++;
     } else {
         emitParticles = false;  // Stop emitting particles

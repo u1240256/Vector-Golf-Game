@@ -26,7 +26,7 @@ class Level
     b2Body* flag; // The golf goal
 
 public:
-    Level( Vector2 golfBallStartPos = Vector2( 50,20 ) );
+    Level( Vector2 golfBallStartPos = Vector2( 50, 20 ), Vector2 goalPos = Vector2( 1, 1 ) );
     void setGoal( Vector2 goalLocation );
     void updateWorld();
     Vector2 getGolfBallPosition();

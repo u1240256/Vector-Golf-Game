@@ -10,7 +10,7 @@
 #include "level.h"
 #include "contactlistener.h"
 
-Level::Level(Vector2 golfBallStartPos) : world( b2Vec2( 0.0f, -9.8f ) ) {
+Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f, -9.8f ) ) {
     golfBallStartPosition = golfBallStartPos;
 
     // Define the ground body.
@@ -98,7 +98,7 @@ Level::Level(Vector2 golfBallStartPos) : world( b2Vec2( 0.0f, -9.8f ) ) {
     // Add the shape to the body.
     golfBall->CreateFixture(&fixtureDef);
 
-    setGoal( Vector2( 50, 0 ) );
+    setGoal( goalPos );
     contactListener = new ContactListener(golfBall, goal);
     world.SetContactListener( contactListener );
 }
@@ -131,9 +131,6 @@ Vector2 Level::getGolfBallPosition() {
 }
 
 void Level::setGoal(Vector2 goalLocation) {
-    // Trying to temporarily put golf goal at the left corner
-    goalLocation = Vector2(1, 1);
-
     b2BodyDef goalDef;
     goalDef.type = b2_staticBody;
     goalDef.position.Set(goalLocation.x(), goalLocation.y());
@@ -179,7 +176,9 @@ void Level::resetBallPosition(Vector2& position) {
 }
 
 void Level::setGolfBallVelocity(Vector2 velocity) {
-    golfBall->SetLinearVelocity((velocity + wind).asb2Vec2());
+    if ( golfBall->GetLinearVelocity().Length() == 0 ) {
+        golfBall->SetLinearVelocity((velocity + wind).asb2Vec2());
+    }
 }
 
 Vector2 Level::getGolfBallVelocity() {

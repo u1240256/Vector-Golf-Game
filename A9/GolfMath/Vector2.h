@@ -51,11 +51,11 @@ public:
     /// \param operand - Vector2 to multiply this vector with.
     /// \return - Float result of dot operation between two vectors.
     ///
-    float operator*( Vector2& operand );
+    float operator*( Vector2 operand );
 
     Vector2 operator*( float scalar );
 
-    Vector2 operator+( Vector2& operand );
+    Vector2 operator+( Vector2 operand );
 
     ///
     /// \brief asQVector - Returns this vector represented as a QVector.
@@ -69,7 +69,7 @@ public:
     /// \param matrix2x2 - Vector to output.
     /// \return - QDebug for sending information to some output.
     ///
-    friend QDebug operator<<( QDebug debug, Vector2& vector2 );
+    friend QDebug operator<<( QDebug debug, Vector2 vector2 );
 
 };
 
