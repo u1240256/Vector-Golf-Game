@@ -28,11 +28,13 @@ private slots:
 
 signals:
     void resetBallPosition();
+    void swing();
 
 private:
     Ui::MainWindow *ui;
     directionmagnitudedisplay *directionMagnitudeDisplayWidget;
     LevelDisplayForm* levelDisplayForm;
     LevelsModel* levelsModel;
+    void swingIfInputsValid();
 };
 #endif // MAINWINDOW_H
