@@ -25,9 +25,11 @@ public:
 
 private slots:
     void onResetButtonClicked();
+    void swingIfInputsValid();
 
 signals:
     void resetBallPosition();
+    void swing();
 
 private:
     Ui::MainWindow *ui;

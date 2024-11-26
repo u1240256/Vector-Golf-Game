@@ -23,6 +23,10 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     connect( ui->swingButton,
              &QPushButton::clicked,
              this,
+             &MainWindow::swingIfInputsValid );
+    connect( this,
+             &MainWindow::swing,
+             levelsModel,
              &LevelsModel::hitBall );
 
     connect(levelsModel, &LevelsModel::ballEnteredHole, levelDisplayForm, &LevelDisplayForm::onBallEnteredHole);
@@ -49,6 +53,12 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::swingIfInputsValid(){
+    if( ui->mathObjectInputs->validateAllInputs() ){
+        emit swing();
+    }
 }
 
 void MainWindow::onResetButtonClicked() {
