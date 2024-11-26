@@ -50,7 +50,7 @@ Level* LevelsModel::getLevel(int index) const {
 }
 
 void LevelsModel::resetBallPosition() {
-    levels[0]->resetGolfBallPosition();
+    levels[ currentLevelIndex ]->resetGolfBallPosition();
 }
 
 void LevelsModel::setGravityOfLevel( Vector2 gravityVector ) {
