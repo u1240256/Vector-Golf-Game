@@ -46,4 +46,9 @@ void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm*
                      &MainWindow::sendCurrentVector,
                      levelDisplayForm,
                      &LevelDisplayForm::updateCurrentVector);
+
+    QObject::connect(levelDisplayForm,
+                     &LevelDisplayForm::updateVectors,
+                     mainWindow,
+                     &MainWindow::onVectorChanged);
 }

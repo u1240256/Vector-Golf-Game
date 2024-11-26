@@ -32,7 +32,7 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
     QObject::connect(&timer,
                      &QTimer::timeout,
                      this,
-                     [this]{ emit updateWorld( 0 ); update(); });
+                     [this]{ emit updateWorld( 0 ); update(); emit updateVectors(); });
 
     timer.start( 10 );
 }

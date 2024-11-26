@@ -39,6 +39,7 @@ public slots:
 
 signals:
     void updateWorld( int levelIndex );
+    void updateVectors();
 
 private:
     Ui::LevelDisplayForm *ui;

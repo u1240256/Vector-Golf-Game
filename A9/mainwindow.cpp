@@ -32,23 +32,11 @@ MainWindow::~MainWindow()
 }
 
 void MainWindow::onVectorChanged() {
-    // emit sendCurrentVector( ui->vectorInput->getVector() );
+    emit sendCurrentVector( ui->mathObjectInputs->getSwingVector() );
 }
 
 void MainWindow::onSwingButtonClicked() {
-    // try{
-    //     Vector2 inputVector = ui->vectorInput->getVector();
-    //     Matrix2x2 inputMatrix = ui->widget->getMatrix();
-
-    //     Vector2 finalVector = inputMatrix * inputVector;
-
-    //     directionMagnitudeDisplayWidget->updateValues(finalVector);
-
-    //     emit vectorComputed( finalVector );
-
-    // }catch(std::exception& e){ // Error handling
-    //     QMessageBox::warning(this, "Error", QString("An error occurred").arg(e.what()));
-    // }
+    emit vectorComputed( ui->mathObjectInputs->getSwingVector() );
 }
 
 void MainWindow::onResetButtonClicked() {
