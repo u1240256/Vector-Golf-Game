@@ -11,9 +11,11 @@ class CoordinateGridConverter
     int gridHeight;
 
 public:
+    CoordinateGridConverter();
     CoordinateGridConverter( int gridWidth, int gridHeight, int windowWidth, int windowheight, int windowMargin );
 
-    Vector2 GetGridCoordinates( Vector2 worldCoordinates );
+    Vector2 getGridCoordinates( Vector2 worldCoordinates );
+    Vector2 getGridSize( Vector2 worldSize );
 };
 
 #endif // COORDINATEGRIDCONVERTER_H

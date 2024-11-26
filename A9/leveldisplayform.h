@@ -14,6 +14,7 @@
 #include <QTimer>
 #include "GolfMath/Vector2.h"
 #include "particle.h"
+#include "GolfMath/coordinategridconverter.h"
 
 namespace Ui {
 class LevelDisplayForm;
@@ -52,10 +53,16 @@ private:
     Ui::LevelDisplayForm *ui;
     QTimer timer;
     int gridSize;
+    int levelWidth;
+    int levelHeight;
+
+    CoordinateGridConverter gridCoordinates;
+
     bool isPreviewVector;
 
     Vector2 ballPosition;
     Vector2 goalPosition;
+    Vector2 flagPosition;
     Vector2 ballVelocity;
     QVector<QPair<Vector2, Vector2>> obstaclePositions;
     Vector2 windVelocity;
@@ -63,10 +70,17 @@ private:
     Vector2 currentlyEnteredVector;
 
     void drawGoal( QPainter& painter );
-    void drawGrid( QPainter& painter, int levelHeight, int levelWidth );
+    void drawGrid( QPainter& painter );
     void drawBall( QPainter& painter );
     void drawVelocity( QPainter& painter );
     void drawObstacles( QPainter& painter );
+
+    QLineF drawLine( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill );
+    QRectF drawRect( QPainter& painter, Vector2 topLeftPt, Vector2 rectSize, QPen style, QBrush fill );
+    QPolygonF drawTriangle( QPainter& painter, Vector2 pt1, Vector2 pt2, Vector2 pt3, QPen style, QBrush fill );
+    QRectF drawEllipse( QPainter& painter, Vector2 center, Vector2 radii, QPen style, QBrush fill );
+
+    void drawText( QPainter& painter, Vector2 point, QString text, QPen style );
 
     void drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill );
 
@@ -83,8 +97,8 @@ private:
     const float normalWaveFrequency = 0.1f;
 
     // Dynamic wave parameters (after ball enters hole)
-    const float dynamicWaveAmplitude = 0.5f;
-    const float dynamicWaveFrequency = 0.3f;
+    const float dynamicWaveAmplitude = 1.0f;
+    const float dynamicWaveFrequency = 0.5f;
 
     QList<Particle> particles;
     bool emitParticles = false;
