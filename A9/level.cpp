@@ -106,6 +106,13 @@ Level::Level(Vector2 golfBallStartPos) : world( b2Vec2( 0.0f, -9.8f ) ) {
 
 void Level::updateWorld() {
     world.Step(1.0/60.0, 6, 2);
+
+    if (contactListener->checkLevelCompleted()) {
+        golfBall->SetLinearVelocity(b2Vec2(0.0f, 0.0f));
+        golfBall->SetAngularVelocity(0.0f);
+        // Optionally, set the ball to be inactive:
+        golfBall->SetType(b2_staticBody);
+    }
 }
 
 Vector2 Level::getGoalPosition() {
@@ -115,24 +122,6 @@ Vector2 Level::getGoalPosition() {
 Vector2 Level::getGolfBallPosition() {
     return Vector2(golfBall->GetPosition().x, golfBall->GetPosition().y );
 }
-
-// void Level::setGoal( Vector2 goalLocation ) {
-//     b2BodyDef goalDef;
-//     goalDef.type = b2_staticBody;
-//     goalDef.position.Set( goalLocation.x(), goalLocation.y() );
-//     goal = world.CreateBody( &goalDef );
-
-//     // Define another box shape for our dynamic body.
-//     b2PolygonShape goalShape;
-//     goalShape.SetAsBox(0.5f, 0.5f);
-
-//     // Define the dynamic body fixture.
-//     b2FixtureDef fixtureDef;
-//     fixtureDef.shape = &goalShape;
-
-//     // Add the shape to the body.
-//     goal->CreateFixture(&fixtureDef);
-// }
 
 void Level::setGoal(Vector2 goalLocation) {
     // Trying to temporarily put golf goal at the left corner

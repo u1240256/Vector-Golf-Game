@@ -37,6 +37,8 @@ public slots:
 
     void levelCompleted();
 
+    void onBallEnteredHole();
+
 signals:
     void updateWorld( int levelIndex );
     void updateVectors();
@@ -64,6 +66,18 @@ private:
     float waveOffset = 0.0f;
     float waveAmplitude = 0.5f;
     float waveFrequency = 1.0f;
+
+    bool ballInHole = false;
+
+    float ballSinkProgress = 0.0f;  // Progress of the ball sinking animation
+
+    // Normal wave parameters
+    const float normalWaveAmplitude = 0.2f;
+    const float normalWaveFrequency = 0.1f;
+
+    // Dynamic wave parameters (after ball enters hole)
+    const float dynamicWaveAmplitude = 0.5f;
+    const float dynamicWaveFrequency = 0.3f;
 };
 
 #endif // LEVELDISPLAYFORM_H

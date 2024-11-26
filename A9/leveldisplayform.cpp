@@ -29,10 +29,19 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
 {
     ui->setupUi(this);
 
+    waveAmplitude = normalWaveAmplitude;
+    waveFrequency = normalWaveFrequency;
+
     QObject::connect(&timer,
                      &QTimer::timeout,
                      this,
-                     [this]{ emit updateWorld( 0 ); update(); emit updateVectors(); });
+                     [this]{
+                        if (ballInHole && ballSinkProgress < 1.0f) {
+                            // Adjust the increment for desired speed
+                            ballSinkProgress += 0.05f;
+                            //qDebug() << "Updating ballSinkProgress:" << ballSinkProgress;
+                        }
+                        emit updateWorld( 0 ); update(); emit updateVectors(); });
 
     timer.start( 10 );
 }
@@ -115,10 +124,19 @@ void LevelDisplayForm::drawGoal( QPainter& painter ) {
 
     // Increment the wave offset to simulate the waving motion over time
     // To avoid large values and maintain smooth animation
+    // waveOffset += waveFrequency * 0.1f;
+    // if (waveOffset > 2 * M_PI) {
+    //     waveOffset -= 2 * M_PI;
+    // }
+
+    // Update waveOffset
     waveOffset += waveFrequency * 0.1f;
     if (waveOffset > 2 * M_PI) {
         waveOffset -= 2 * M_PI;
     }
+
+    // Calculate waving effect using current wave parameters
+    float wave = waveAmplitude * (sin(waveOffset) + 0.3f * sin(3 * waveOffset + M_PI / 4));
 
     // Define the base coordinates for the flag's position
     // X-coordinate of the flagpole's top
@@ -156,10 +174,31 @@ void LevelDisplayForm::drawGoal( QPainter& painter ) {
 }
 
 void LevelDisplayForm::drawBall( QPainter& painter ) {
+    if (ballInHole && ballSinkProgress >= 1.0f) {
+        // Ball has fully sunk into the hole
+        qDebug() << "Ball has fully sunk.";
+        return;
+    }
+
+    // Apply sinking effect
+    float sinkOffset = ballSinkProgress * gridSize;
+    float scale = 1.0f - ballSinkProgress;  // Ball shrinks as it sinks
+
+    //qDebug() << "Drawing ball with sinkOffset:" << sinkOffset << "and scale:" << scale;
+
+    QRectF ballRect(
+        (ballPosition.x() * gridSize + 15) + (gridSize * (1 - scale) / 2),
+        ((15 + 19.9 * gridSize) - (ballPosition.y() * gridSize)) + sinkOffset,
+        gridSize * scale,
+        gridSize * scale
+        );
+
     painter.setPen( Qt::black );
     painter.setBrush( Qt::white );
-    painter.drawEllipse( QRect(ballPosition.x() * gridSize + 15, (15 + 19.9 * gridSize) - (ballPosition.y() * gridSize), gridSize, gridSize));
+    // Use ballRect instead of the original rectangle
+    painter.drawEllipse( ballRect );
 }
+
 
 void LevelDisplayForm::drawVelocity( QPainter& painter ) {
     // Draw ball velocity.
@@ -218,8 +257,14 @@ void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 en
 }
 
 void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition ) {
-    this->ballPosition = golfBallPosition;
+    // this->ballPosition = golfBallPosition;
+    // this->goalPosition = goalHolePosition;
+    if (!ballInHole) {
+        this->ballPosition = golfBallPosition;
+    }
     this->goalPosition = goalHolePosition;
+
+
     QString positionText = "Ball Position: ("
                            + QString::number( (int) golfBallPosition.x() ) + ", "
                            + QString::number( (int) golfBallPosition.y() ) + ")";
@@ -242,6 +287,16 @@ void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity, Ve
         this->ballVelocity = currentlyEnteredVector;
     }
 
+    // if (!ballInHole) {
+    //     if (golfBallVelocity.magnitude() > 0) {
+    //         isPreviewVector = false;
+    //         this->ballVelocity = golfBallVelocity;
+    //     } else {
+    //         isPreviewVector = true;
+    //         this->ballVelocity = currentlyEnteredVector;
+    //     }
+    // }
+
     // Calculate the position of the third vertex (point C), the free corner of the flag
     // Add waving effects to its position
     float wave = waveAmplitude * ( sin(waveOffset) + 0.3f * sin(3 * waveOffset + M_PI / 4) );
@@ -255,3 +310,17 @@ void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity, Ve
 void LevelDisplayForm::updateCurrentVector( Vector2 currentVector ) {
     this->currentlyEnteredVector = currentVector;
 }
+
+void LevelDisplayForm::onBallEnteredHole() {
+    //qDebug() << "Ball has entered the hole.";
+    ballInHole = true;
+
+    // Increase the flag waving amplitude and frequency
+    waveAmplitude = dynamicWaveAmplitude;
+    waveFrequency = dynamicWaveFrequency;
+
+    // Start sinking animation
+    ballSinkProgress = 0.0f;
+
+}
+

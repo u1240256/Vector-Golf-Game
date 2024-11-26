@@ -32,6 +32,8 @@ signals:
     void levelCompleted();
     void updateVelocities( Vector2 golfBallVelocity, Vector2 windVelocity );
 
+    void ballEnteredHole();
+
 private:
     QVector<Level*> levels;
 };
