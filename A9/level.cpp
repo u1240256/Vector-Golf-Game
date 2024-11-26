@@ -199,6 +199,8 @@ void Level::setWind( Vector2 newWind ) {
 
 Vector2 Level::getWindVelocity() {
     return wind;
+}
+
 void Level::resetGolfBallPosition() {
     golfBall->SetTransform( golfBallStartPosition.asb2Vec2(), 0 );
     golfBall->SetLinearVelocity( Vector2( 0, 0 ).asb2Vec2() );
