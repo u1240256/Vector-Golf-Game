@@ -187,6 +187,11 @@ Vector2 Level::getGolfBallVelocity() {
 }
 
 QVector<QPair<Vector2,Vector2>> Level::getObstaclePositions() {
+    QVector<QPair<Vector2,Vector2>> obstaclePositions;
+    for(TransformableRect* obstacle : obstacles ) {
+        obstaclePositions.push_back(obstacle->getPosition() );
+    }
+
     return obstaclePositions;
 }
 
@@ -209,5 +214,5 @@ void Level::resetGolfBallPosition() {
 
 void Level::addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition ) {
     TransformableRect* obstacle = new TransformableRect(bottomLeftPosition, topRightPosition, &world );
-    obstaclePositions.push_back( QPair<Vector2, Vector2>( bottomLeftPosition, topRightPosition ) );
+    obstacles.push_back( obstacle );
 }
