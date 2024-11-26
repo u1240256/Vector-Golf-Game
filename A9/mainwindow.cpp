@@ -42,8 +42,6 @@ void MainWindow::onSwingButtonClicked() {
 
         Vector2 finalVector = inputMatrix * inputVector;
 
-        float magnitude = finalVector.magnitude();
-
         directionMagnitudeDisplayWidget->updateValues(finalVector);
 
         emit vectorComputed( finalVector );
@@ -69,9 +67,9 @@ void MainWindow::onResetButtonClicked() {
         Vector2 goalPosition = level->getGoalPosition();
         emit levelsModel->updateLevelDisplay( resetPosition, goalPosition );
 
-        ui->widget->setEntries(Matrix2x2(Vector2( 0, 0 ), Vector2( 0, 0 )));
+        ui->widget->setEntries(Matrix2x2(Vector2( 1, 0 ), Vector2( 0, 1 )));
 
-        ui->widget_2->setEntries(Vector2( 0, 0 ));
+        ui->vectorInput->setEntries(Vector2( 0, 0 ));
 
         qDebug() << "Reset successful: Ball position and inputs cleared.";
 }
