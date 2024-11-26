@@ -24,6 +24,8 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     // connect(ui->vectorInput, &Vector2Input::entryInputEdited, this, &MainWindow::onVectorChanged);
     connect(ui->resetButton, &QPushButton::clicked, this, &MainWindow::onResetButtonClicked);
 
+    connect(levelsModel, &LevelsModel::ballEnteredHole, levelDisplayForm, &LevelDisplayForm::onBallEnteredHole);
+
 }
 
 MainWindow::~MainWindow()
