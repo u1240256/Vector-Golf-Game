@@ -25,6 +25,7 @@ public:
 
 private slots:
     void onResetButtonClicked();
+    void swingIfInputsValid();
 
 signals:
     void resetBallPosition();
@@ -35,6 +36,5 @@ private:
     directionmagnitudedisplay *directionMagnitudeDisplayWidget;
     LevelDisplayForm* levelDisplayForm;
     LevelsModel* levelsModel;
-    void swingIfInputsValid();
 };
 #endif // MAINWINDOW_H
