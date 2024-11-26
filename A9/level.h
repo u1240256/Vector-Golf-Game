@@ -35,6 +35,7 @@ public:
     void setWind( Vector2 newWind );
     void setGolfBallVelocity( Vector2 velocity );
     Vector2 getGolfBallVelocity();
+    void resetBallPosition( Vector2& position );
 };
 
 #endif // LEVEL_H

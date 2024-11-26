@@ -26,6 +26,7 @@ public:
 private slots:
     void onSwingButtonClicked();
     void onVectorChanged();
+    void onResetButtonClicked();
 
 signals:
     void vectorComputed( Vector2 golfBallVelocity );
@@ -35,5 +36,7 @@ signals:
 private:
     Ui::MainWindow *ui;
     directionmagnitudedisplay *directionMagnitudeDisplayWidget;
+    LevelDisplayForm* levelDisplayForm;
+    LevelsModel* levelsModel;
 };
 #endif // MAINWINDOW_H

@@ -18,6 +18,7 @@ class LevelsModel : public QWidget
     Q_OBJECT
 public:
     explicit LevelsModel(QWidget *parent = nullptr);
+    Level* getLevel( int index ) const;
 
 public slots:
     void updateWorld( int levelIndex );

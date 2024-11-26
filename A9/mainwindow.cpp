@@ -9,6 +9,8 @@
 MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
+    , levelDisplayForm(levelDisplayForm)
+    , levelsModel(levelsModel)
 {
     ui->setupUi(this);
     ui->levelDisplayLayout->addWidget( levelDisplayForm );
@@ -20,6 +22,8 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
 
     connect(ui->swingButton, &QPushButton::clicked, this, &MainWindow::onSwingButtonClicked);
     connect(ui->vectorInput, &Vector2Input::entryInputEdited, this, &MainWindow::onVectorChanged);
+    connect(ui->resetButton, &QPushButton::clicked, this, &MainWindow::onResetButtonClicked);
+
 }
 
 MainWindow::~MainWindow()
@@ -49,3 +53,25 @@ void MainWindow::onSwingButtonClicked() {
     }
 }
 
+void MainWindow::onResetButtonClicked() {
+        Level* level = levelsModel->getLevel(0);
+        if (level == nullptr) {
+            throw std::runtime_error("Invalid level index.");
+        }
+
+        Vector2 resetPosition(0.0f, 1.0f );
+
+        level->resetBallPosition( resetPosition );
+
+        level -> setGoal( Vector2( 50, 0 ) );
+
+        level->updateWorld();
+        Vector2 goalPosition = level->getGoalPosition();
+        emit levelsModel->updateLevelDisplay( resetPosition, goalPosition );
+
+        ui->widget->setEntries(Matrix2x2(Vector2( 0, 0 ), Vector2( 0, 0 )));
+
+        ui->widget_2->setEntries(Vector2( 0, 0 ));
+
+        qDebug() << "Reset successful: Ball position and inputs cleared.";
+}
