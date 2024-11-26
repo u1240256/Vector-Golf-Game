@@ -289,9 +289,7 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
     this->ballPosition = golfBallPosition;
     this->goalPosition = goalHolePosition;
     this->obstaclePositions = obstacles;
-void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition ) {
-    // this->ballPosition = golfBallPosition;
-    // this->goalPosition = goalHolePosition;
+
     if (!ballInHole) {
         this->ballPosition = golfBallPosition;
     }
@@ -304,7 +302,6 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
     qDebug()<< golfBallPosition.x() << golfBallPosition.y();
     ui->BallPositionLabel->setText(positionText);
 }
-
 
 void LevelDisplayForm::levelCompleted() {
   //  qDebug() << "Level Completed";
