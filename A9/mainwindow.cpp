@@ -24,6 +24,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              &QPushButton::clicked,
              this,
              &MainWindow::swingIfInputsValid );
+
     connect( this,
              &MainWindow::swing,
              levelsModel,

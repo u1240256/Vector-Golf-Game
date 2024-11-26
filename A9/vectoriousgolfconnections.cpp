@@ -28,11 +28,6 @@ void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm*
                     &LevelDisplayForm::levelCompleted);
 
     QObject::connect(mainWindow,
-                     &MainWindow::vectorComputed,
-                     levelsModel,
-                     &LevelsModel::hitBall);
-
-    QObject::connect(mainWindow,
                      &MainWindow::resetBallPosition,
                      levelsModel,
                      &LevelsModel::resetBallPosition);
@@ -41,14 +36,4 @@ void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm*
                      &LevelsModel::updateVelocities,
                      levelDisplayForm,
                      &LevelDisplayForm::updateVectorVelocityDisplay);
-
-    QObject::connect(mainWindow,
-                     &MainWindow::sendCurrentVector,
-                     levelDisplayForm,
-                     &LevelDisplayForm::updateCurrentVector);
-
-    QObject::connect(levelDisplayForm,
-                     &LevelDisplayForm::updateVectors,
-                     mainWindow,
-                     &MainWindow::onVectorChanged);
 }
