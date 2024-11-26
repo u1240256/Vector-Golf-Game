@@ -21,7 +21,6 @@ class Level
     b2Body* golfBall;
     b2Body* goal;
     ContactListener* contactListener;
-
     b2Body* flag; // The golf goal
 
 public:
