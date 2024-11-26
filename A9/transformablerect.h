@@ -13,9 +13,11 @@ public:
     TransformableRect( Vector2 bottomLeftCorner, Vector2 topRightCorner, b2World* world );
     ~TransformableRect();
     void applyTransformation( Matrix2x2 transformation );
-
+    QPair<Vector2, Vector2> getPosition();
 
 private:
+    Vector2 bottomLeftCorner;
+    Vector2 topRightCorner;
     std::vector<TransformableSquare*> modules;
     void createSquare( Vector2 bottomLeftCorner, float32 width, b2World* world );
     void createVerticalRect( Vector2 bottomLeftCorner, Vector2 topRightCorner, b2World* world );

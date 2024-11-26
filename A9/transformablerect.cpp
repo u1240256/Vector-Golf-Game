@@ -7,7 +7,10 @@
 
 #include "iostream"
 
-TransformableRect::TransformableRect( Vector2 bottomLeftCorner, Vector2 topRightCorner, b2World* world ) {
+TransformableRect::TransformableRect( Vector2 bottomLeftCorner, Vector2 topRightCorner, b2World* world )
+    : bottomLeftCorner( bottomLeftCorner )
+    , topRightCorner( topRightCorner )
+{
     float32 width = topRightCorner[ 0 ] - bottomLeftCorner[ 0 ];
     float32 height = topRightCorner[ 1 ] - bottomLeftCorner[ 1 ];
 
@@ -77,6 +80,10 @@ void TransformableRect::applyTransformation( Matrix2x2 transformation ){
     for( TransformableSquare* module : modules ){
         module->applyTransformation( transformation );
     }
+}
+
+QPair<Vector2, Vector2> TransformableRect::getPosition(){
+    return QPair( bottomLeftCorner, topRightCorner );
 }
 
 TransformableRect::~TransformableRect(){
