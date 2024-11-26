@@ -30,3 +30,18 @@ void LevelsModel::updateWorld( int levelIndex ) {
 void LevelsModel::hitBall( Vector2 velocity ) {
     levels[0]->setGolfBallVelocity(velocity);
 }
+<<<<<<< Updated upstream
+=======
+
+Level* LevelsModel::getLevel(int index) const {
+    if (index >= 0 && index < levels.size()) {
+        return levels[index];  // Return the level at the given index
+    }
+    return nullptr;  // Return nullptr if the index is invalid
+}
+
+void LevelsModel::resetBallPosition() {
+    levels[0]->resetGolfBallPosition();
+}
+
+>>>>>>> Stashed changes

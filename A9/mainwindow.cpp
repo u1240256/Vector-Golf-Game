@@ -49,3 +49,9 @@ void MainWindow::onSwingButtonClicked() {
     }
 }
 
+<<<<<<< Updated upstream
+=======
+void MainWindow::onResetButtonClicked() {
+    emit resetBallPosition();
+}
+>>>>>>> Stashed changes

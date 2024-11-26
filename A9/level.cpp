@@ -153,3 +153,10 @@ void Level::setGolfBallVelocity(Vector2 velocity) {
 Vector2 Level::getGolfBallVelocity() {
     return Vector2(golfBall->GetLinearVelocity());
 }
+void Level::setGravity( Vector2 newGravity ) {
+    world.SetGravity( newGravity.asb2Vec2() );
+}
+
+void Level::resetGolfBallPosition() {
+    golfBall->SetTransform( golfBallStartPosition.asb2Vec2(), 0 );
+}
