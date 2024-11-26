@@ -26,10 +26,38 @@ Level::Level(Vector2 golfBallStartPos) : world( b2Vec2( 0.0f, -9.8f ) ) {
     b2PolygonShape groundBox;
 
     // The extents are the half-widths of the box.
-    groundBox.SetAsBox(50.0f, 0.1f);
+    groundBox.SetAsBox(53.0f, 0.1f);
 
     // Add the ground fixture to the ground body.
     groundBody->CreateFixture(&groundBox, 0.0f);
+
+    // Define the right barrier.
+    b2BodyDef rightBarrierDef;
+    rightBarrierDef.position.Set(52.0f, 0.0f);
+    b2Body* rightBarrier = world.CreateBody(&rightBarrierDef);
+
+    // Define the ground box shape.
+    b2PolygonShape rightBox;
+
+    // The extents are the half-widths of the box.
+    rightBox.SetAsBox(0.1f, 50.0f);
+
+    // Add the ground fixture to the ground body.
+    rightBarrier->CreateFixture(&rightBox, 0.0f);
+
+    // Define the right barrier.
+    b2BodyDef leftBarrierDef;
+    leftBarrierDef.position.Set(0.0f, 0.0f);
+    b2Body* leftBarrier = world.CreateBody(&leftBarrierDef);
+
+    // Define the ground box shape.
+    b2PolygonShape leftBox;
+
+    // The extents are the half-widths of the box.
+    leftBox.SetAsBox(0.1f, 50.0f);
+
+    // Add the ground fixture to the ground body.
+    leftBarrier->CreateFixture(&rightBox, 0.0f);
 
     // Define the dynamic body. We set its position and call the body factory.
     b2BodyDef bodyDef;
