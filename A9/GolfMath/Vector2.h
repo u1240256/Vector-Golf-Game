@@ -19,6 +19,8 @@ public:
 
     Vector2( float x, float y );
 
+    Vector2( b2Vec2 inVec );
+
     ///
     /// \brief x - x-value of vector.
     /// \return - Float x-value.
@@ -30,6 +32,12 @@ public:
     /// \return  - Float y-value.
     ///
     float& y();
+
+    ///
+    /// \brief magnitude - magnitude of vector.
+    /// \return - Float value of magnitude.
+    ///
+    float magnitude();
 
     ///
     /// \brief operator [] - Get the value at the given index. (0 for x, 1 for y).

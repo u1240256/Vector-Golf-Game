@@ -48,11 +48,53 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
 
     drawGrid( painter, 20, 52 );
 
-    //Draw Ball
-    painter.setPen( Qt::black );
-    painter.setBrush( Qt::white );
-    painter.drawEllipse( QRect(ballPosition.x() * gridSize + 15, (15 + 19.9 * gridSize) - (ballPosition.y() * gridSize), gridSize, gridSize));
+    drawVelocity( painter );
 
+    drawBall( painter );
+
+    drawGoal( painter );
+}
+
+void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWidth ) {
+    int scaledHeight = ( this->height() - 30) / levelHeight;
+    int scaledWidth = ( this->width() - 30) / levelWidth;
+
+    gridSize = (scaledHeight < scaledWidth) ? scaledHeight : scaledWidth;
+
+    painter.setBrush( QBrush( QColor( 91, 138, 91 ) ) );
+    painter.drawRect( QRect( 15, 15, gridSize * levelWidth, gridSize * levelHeight ) );
+
+    painter.setPen( Qt::white );
+
+
+    // Horizontal lines
+    for ( int i = 0; i <= levelHeight ; i++ ) {
+        painter.setOpacity(0.2);
+        if ( i % 4 == 0 ) {
+            painter.setOpacity(1);
+            painter.drawText( QPoint( 0, i * gridSize + 20),  QString::number( levelHeight - i ) );
+        }
+        painter.drawLine( 15, i * gridSize + 15, levelWidth * gridSize + 15, i * gridSize + 15);
+
+
+    }
+
+    // Vertical lines
+    for ( int j = 0; j <= levelWidth ; j++ ) {
+        painter.setOpacity(0.2);
+        if ( j % 4 == 0 ) {
+            painter.setOpacity(1);
+            painter.drawText( QPoint( j * gridSize + 10, levelHeight * gridSize + 25),  QString::number( j ) );
+        }
+        painter.drawLine( j * gridSize + 15, 15, j * gridSize + 15, levelHeight * gridSize + 15);
+
+
+    }
+
+    painter.setOpacity(1);
+}
+
+void LevelDisplayForm::drawGoal( QPainter& painter ) {
     // Draw Goal/Hole
     painter.setPen(Qt::red);
     painter.setBrush(Qt::blue);
@@ -109,50 +151,62 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
     painter.setBrush(Qt::red);
     painter.setPen(Qt::black);
     painter.drawPolygon(flagShape);
+}
+
+void LevelDisplayForm::drawBall( QPainter& painter ) {
+    painter.setPen( Qt::black );
+    painter.setBrush( Qt::white );
+    painter.drawEllipse( QRect(ballPosition.x() * gridSize + 15, (15 + 19.9 * gridSize) - (ballPosition.y() * gridSize), gridSize, gridSize));
+}
+
+void LevelDisplayForm::drawVelocity( QPainter& painter ) {
+    Vector2 velocityStartPoint = Vector2( ballPosition.x() * gridSize + 15 + gridSize / 2, (15 + 19.9 * gridSize) - ballPosition.y() * gridSize + gridSize / 2 );
+    Vector2 velocityEndPoint = Vector2( ( ballPosition.x() + ballVelocity.x() ) * gridSize + 15 + gridSize / 2, (15 + 19.9 * gridSize) - (ballPosition.y() + ballVelocity.y() ) * gridSize + gridSize / 2 );
+
+    QPen pen;
+    QBrush brush;
+    if ( isPreviewVector ) {
+        pen = QPen( Qt::yellow, 2, Qt::DotLine );
+        brush = QBrush( Qt::yellow );
+    } else {
+        pen = QPen( Qt::blue, 2, Qt::SolidLine );
+        brush = QBrush( Qt::blue );
+    }
+
+    drawArrow( painter, velocityStartPoint, velocityEndPoint, pen, brush );
 
 }
 
-void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWidth ) {
-    int scaledHeight = ( this->height() - 30) / levelHeight;
-    int scaledWidth = ( this->width() - 30) / levelWidth;
-
-    gridSize = (scaledHeight < scaledWidth) ? scaledHeight : scaledWidth;
-
-    painter.setBrush( QBrush( QColor( 91, 138, 91 ) ) );
-    painter.drawRect( QRect( 15, 15, gridSize * levelWidth, gridSize * levelHeight ) );
-
-    painter.setPen( Qt::white );
+void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill ) {
 
 
-    // Horizontal lines
-    for ( int i = 0; i <= levelHeight ; i++ ) {
-        painter.setOpacity(0.2);
-        if ( i % 4 == 0 ) {
-            painter.setOpacity(1);
-            painter.drawText( QPoint( 0, i * gridSize + 20),  QString::number( levelHeight - i ) );
-        }
-        painter.drawLine( 15, i * gridSize + 15, levelWidth * gridSize + 15, i * gridSize + 15);
+    QLineF arrowLine = QLine( endPt.x(), endPt.y(), startPt.x(), startPt.y());
+
+    painter.setPen( style );
+
+    painter.setBrush( fill );
+    painter.drawLine( arrowLine );
 
 
-    }
+    QLineF perpendicularLine = arrowLine.normalVector();
+    //perpendicularLine.setP1( perpendicularLine.pointAt( 0.5 ) );
+    perpendicularLine.setLength( 5 );
 
-    // Vertical lines
-    for ( int j = 0; j <= levelWidth ; j++ ) {
-        painter.setOpacity(0.2);
-        if ( j % 4 == 0 ) {
-            painter.setOpacity(1);
-            painter.drawText( QPoint( j * gridSize + 10, levelHeight * gridSize + 25),  QString::number( j ) );
-        }
-        painter.drawLine( j * gridSize + 15, 15, j * gridSize + 15, levelHeight * gridSize + 15);
+    QPointF p1 = perpendicularLine.p2();
+    perpendicularLine.setAngle( perpendicularLine.angle() - 180 );
 
+    QPointF p2 = perpendicularLine.p2();
 
-    }
+    arrowLine.setAngle( arrowLine.angle() - 180 );
+    arrowLine.setLength( 7 );
 
-    painter.setOpacity(1);
+    QPolygonF arrowTip;
+    arrowTip << p1 << p2 << arrowLine.p2();
+    painter.drawPolygon( arrowTip );
 }
 
 void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition ) {
-    ballPosition = golfBallPosition;
+    this->ballPosition = golfBallPosition;
     this->goalPosition = goalHolePosition;
     QString positionText = "Ball Position: ("
                            + QString::number( golfBallPosition.x() ) + ", "
@@ -164,4 +218,20 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
 void LevelDisplayForm::levelCompleted() {
     qDebug() << "Level Completed";
     timer.stop();
+}
+
+void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity ) {
+    if ( golfBallVelocity.magnitude() > 0 ) {
+        isPreviewVector = false;
+        this->ballVelocity = golfBallVelocity;
+    }
+    else {
+        isPreviewVector = true;
+        this->ballVelocity = currentlyEnteredVector;
+    }
+
+}
+
+void LevelDisplayForm::updateCurrentVector( Vector2 currentVector ) {
+    this->currentlyEnteredVector = currentVector;
 }

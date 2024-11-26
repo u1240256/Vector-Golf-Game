@@ -12,12 +12,12 @@
 
 #include "GolfMath/Vector2.h"
 #include "contactlistener.h"
-#include "Box2D/Box2D.h"
 
 class Level
 {
     Vector2 gravity;
     Vector2 wind;
+    Vector2 golfBallStartPosition;
     b2World world;
     b2Body* golfBall;
     b2Body* goal;
@@ -26,7 +26,7 @@ class Level
     b2Body* flag; // The golf goal
 
 public:
-    Level();
+    Level(Vector2 golfBallStartPos = Vector2(50,20));
     void setGoal( Vector2 goalLocation );
     void updateWorld();
     Vector2 getGolfBallPosition();
@@ -35,6 +35,7 @@ public:
     void setGravity( Vector2 newGravity );
     void setWind( Vector2 newWind );
     void setGolfBallVelocity( Vector2 velocity );
+    Vector2 getGolfBallVelocity();
 };
 
 #endif // LEVEL_H

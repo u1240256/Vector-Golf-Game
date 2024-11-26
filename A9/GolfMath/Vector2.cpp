@@ -18,12 +18,21 @@ Vector2::Vector2( float x, float y ) {
     values[ 1 ] = y;
 }
 
+Vector2::Vector2( b2Vec2 inVec ) {
+    values[ 0 ] = inVec.x;
+    values[ 1 ] = inVec.y;
+}
+
 float& Vector2::x() {
     return ( *this )[ 0 ];
 }
 
 float& Vector2::y() {
     return ( *this )[ 1 ];
+}
+
+float Vector2::magnitude() {
+    return ( sqrt(values[ 0 ] * values[ 0 ] + values[ 1 ] * values[ 1 ]));
 }
 
 float& Vector2::operator[]( int index ) {

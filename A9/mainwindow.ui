@@ -20,7 +20,7 @@
       <item>
        <layout class="QHBoxLayout" name="horizontalLayout_2">
         <item>
-         <widget class="Vector2Input" name="widget_2" native="true"/>
+         <widget class="Vector2Input" name="vectorInput" native="true"/>
         </item>
         <item>
          <widget class="Matrix2x2Input" name="widget" native="true"/>
@@ -57,7 +57,7 @@
      <x>0</x>
      <y>0</y>
      <width>839</width>
-     <height>24</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>
