@@ -12,6 +12,8 @@
 
 #include <QWidget>
 #include "level.h"
+#include "GolfMath/Vector2.h"
+#include "GolfMath/Matrix2x2.h"
 
 class LevelsModel : public QWidget
 {
@@ -25,17 +27,24 @@ public slots:
 
     void hitBall( Vector2 golfBallVelocity );
 
+    void setGravityOfCurrentLevel( Vector2 gravityVector );
+
+    void setWindOfCurrentLevel( Vector2 windVector );
+
+    void setGlobalTransformMatrixOfCurrentLevel( Matrix2x2 globalTransform );
+
     void resetBallPosition();
 
 signals:
-    void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition );
+    void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition, QVector<QPair<Vector2,Vector2>> obstaclePositions );
     void levelCompleted();
     void updateVelocities( Vector2 golfBallVelocity, Vector2 windVelocity );
-
+    void onlyEnableInputVector();
     void ballEnteredHole();
 
 private:
     QVector<Level*> levels;
+    int currentLevelIndex;
 };
 
 #endif // LEVELSMODEL_H

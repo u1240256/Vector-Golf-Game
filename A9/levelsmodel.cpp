@@ -8,24 +8,32 @@
  * End Date: ...
  */
 #include "levelsmodel.h"
+#include "level.h"
 #include "GolfMath/Vector2.h"
 
 LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
 {
     levels.push_back( new Level() );
+    levels[0]->addObstacle( Vector2( 10,0 ), Vector2( 15,20 ) );
+    //levels[0]->setGravity( Vector2 ( -1, 0 ) );
     levels[0]->setWind( Vector2 ( 5, 5 ) );
+    currentLevelIndex = 0;
 }
 
 void LevelsModel::updateWorld( int levelIndex ) {
     levels[levelIndex]->updateWorld();
+    emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition(), emit levels[levelIndex]->getObstaclePositions() );
 
-    emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition() );
     emit updateVelocities( levels[0]->getGolfBallVelocity(), levels[0]->getWindVelocity() );
 
     if( levels[levelIndex]->getContactListener().checkLevelCompleted() ) {
         emit levelCompleted();
         emit ballEnteredHole();
+    }
+
+    if(levelIndex == 0) {
+        emit onlyEnableInputVector();
     }
 }
 
@@ -42,4 +50,16 @@ Level* LevelsModel::getLevel(int index) const {
 
 void LevelsModel::resetBallPosition() {
     levels[0]->resetGolfBallPosition();
+}
+
+void LevelsModel::setGravityOfCurrentLevel( Vector2 gravityVector ) {
+    levels[ currentLevelIndex ]->setGravity( gravityVector );
+}
+
+void LevelsModel::setWindOfCurrentLevel( Vector2 windVector ) {
+    levels[ currentLevelIndex ]->setWind( windVector )
+}
+
+void LevelsModel::setGlobalTransformMatrixOfCurrentLevel( Matrix2x2 globalTransform ) {
+    levels[ currentLevelIndex ]->setGlobalTransform( globalTransform );
 }

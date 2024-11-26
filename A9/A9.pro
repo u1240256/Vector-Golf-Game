@@ -58,6 +58,7 @@ SOURCES += \
     FormulaEvaluator.cpp \
     GolfMath/Matrix2x2.cpp \
     GolfMath/Vector2.cpp \
+    GolfMath/coordinategridconverter.cpp \
     abstractvectorinput.cpp \
     contactlistener.cpp \
     customlineedit.cpp \
@@ -130,6 +131,7 @@ HEADERS += \
     FormulaEvaluator.h \
     GolfMath/Matrix2x2.h \
     GolfMath/Vector2.h \
+    GolfMath/coordinategridconverter.h \
     abstractvectorinput.h \
     contactlistener.h \
     customlineedit.h \
