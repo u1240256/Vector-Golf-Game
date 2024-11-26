@@ -107,11 +107,18 @@ Level::Level(Vector2 golfBallStartPos) : world( b2Vec2( 0.0f, -9.8f ) ) {
 void Level::updateWorld() {
     world.Step(1.0/60.0, 6, 2);
 
-    if (contactListener->checkLevelCompleted()) {
-        golfBall->SetLinearVelocity(b2Vec2(0.0f, 0.0f));
-        golfBall->SetAngularVelocity(0.0f);
-        // Optionally, set the ball to be inactive:
-        golfBall->SetType(b2_staticBody);
+    // if (contactListener->checkLevelCompleted()) {
+    //     golfBall->SetLinearVelocity(b2Vec2(0.0f, 0.0f));
+    //     golfBall->SetAngularVelocity(0.0f);
+    //     // Optionally, set the ball to be inactive:
+    //     golfBall->SetType(b2_staticBody);
+    // }
+
+    if (contactListener->checkLevelCompleted() && !levelCompleted) {
+        // Deactivate the ball to remove it from the simulation
+        golfBall->SetActive(false);
+
+        levelCompleted = true;
     }
 }
 

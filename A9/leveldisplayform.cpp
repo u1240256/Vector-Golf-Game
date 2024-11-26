@@ -36,11 +36,11 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
                      &QTimer::timeout,
                      this,
                      [this]{
-                        if (ballInHole && ballSinkProgress < 1.0f) {
-                            // Adjust the increment for desired speed
-                            ballSinkProgress += 0.05f;
-                            //qDebug() << "Updating ballSinkProgress:" << ballSinkProgress;
-                        }
+                        // if (ballInHole && ballSinkProgress < 1.0f) {
+                        //     // Adjust the increment for desired speed
+                        //     ballSinkProgress += 0.05f;
+                        //     //qDebug() << "Updating ballSinkProgress:" << ballSinkProgress;
+                        // }
 
                         float deltaTime = timer.interval() / 1000.0f;  // Convert milliseconds to seconds
                         updateParticles(deltaTime);
@@ -172,34 +172,54 @@ void LevelDisplayForm::drawGoal( QPainter& painter ) {
     painter.drawPolygon(flagShape);
 }
 
-void LevelDisplayForm::drawBall( QPainter& painter ) {
-    if (ballInHole && ballSinkProgress >= 1.0f) {
-        // Ball has fully sunk into the hole
-        qDebug() << "Ball has fully sunk.";
+// void LevelDisplayForm::drawBall( QPainter& painter ) {
+//     if (ballInHole && ballSinkProgress >= 1.0f) {
+//         // Ball has fully sunk into the hole
+//         qDebug() << "Ball has fully sunk.";
+//         return;
+//     }
+
+//     // Apply sinking effect
+//     float sinkOffset = ballSinkProgress * gridSize;
+//     float scale = 1.0f - ballSinkProgress;  // Ball shrinks as it sinks
+
+//     //qDebug() << "Drawing ball with sinkOffset:" << sinkOffset << "and scale:" << scale;
+
+//     QRectF ballRect(
+//         (ballPosition.x() * gridSize + 15) + (gridSize * (1 - scale) / 2),
+//         ((15 + 19.9 * gridSize) - (ballPosition.y() * gridSize)) + sinkOffset,
+//         gridSize * scale,
+//         gridSize * scale
+//         );
+
+//     painter.setPen( Qt::black );
+//     painter.setBrush( Qt::white );
+//     // Use ballRect instead of the original rectangle
+//     painter.drawEllipse( ballRect );
+// }
+
+void LevelDisplayForm::drawBall(QPainter& painter) {
+    if (ballInHole) {
+        // Ball has entered the hole; do not draw it
         return;
     }
 
-    // Apply sinking effect
-    float sinkOffset = ballSinkProgress * gridSize;
-    float scale = 1.0f - ballSinkProgress;  // Ball shrinks as it sinks
-
-    //qDebug() << "Drawing ball with sinkOffset:" << sinkOffset << "and scale:" << scale;
-
-    QRectF ballRect(
-        (ballPosition.x() * gridSize + 15) + (gridSize * (1 - scale) / 2),
-        ((15 + 19.9 * gridSize) - (ballPosition.y() * gridSize)) + sinkOffset,
-        gridSize * scale,
-        gridSize * scale
-        );
-
-    painter.setPen( Qt::black );
-    painter.setBrush( Qt::white );
-    // Use ballRect instead of the original rectangle
-    painter.drawEllipse( ballRect );
+    // Existing code to draw the ball
+    painter.setPen(Qt::black);
+    painter.setBrush(Qt::white);
+    painter.drawEllipse(QRect(ballPosition.x() * gridSize + 15,
+                              (15 + 19.9 * gridSize) - (ballPosition.y() * gridSize),
+                              gridSize, gridSize));
 }
 
 
 void LevelDisplayForm::drawVelocity( QPainter& painter ) {
+    if (ballInHole) {
+        // Ball is in the hole, so do not draw the velocity arrow
+        return;
+    }
+
+
     // Draw ball velocity.
     Vector2 velocityStartPoint = Vector2( ballPosition.x() * gridSize + 15 + gridSize / 2, (15 + 19.9 * gridSize) - ballPosition.y() * gridSize + gridSize / 2 );
     Vector2 velocityEndPoint = Vector2( ( ballPosition.x() + ballVelocity.x() ) * gridSize + 15 + gridSize / 2, (15 + 19.9 * gridSize) - (ballPosition.y() + ballVelocity.y() ) * gridSize + gridSize / 2 );
@@ -277,24 +297,24 @@ void LevelDisplayForm::levelCompleted() {
 }
 
 void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity, Vector2 windVelocity ) {
-    if ( golfBallVelocity.magnitude() > 0 ) {
-        isPreviewVector = false;
-        this->ballVelocity = golfBallVelocity;
-    }
-    else {
-        isPreviewVector = true;
-        this->ballVelocity = currentlyEnteredVector;
-    }
-
-    // if (!ballInHole) {
-    //     if (golfBallVelocity.magnitude() > 0) {
-    //         isPreviewVector = false;
-    //         this->ballVelocity = golfBallVelocity;
-    //     } else {
-    //         isPreviewVector = true;
-    //         this->ballVelocity = currentlyEnteredVector;
-    //     }
+    // if ( golfBallVelocity.magnitude() > 0 ) {
+    //     isPreviewVector = false;
+    //     this->ballVelocity = golfBallVelocity;
     // }
+    // else {
+    //     isPreviewVector = true;
+    //     this->ballVelocity = currentlyEnteredVector;
+    // }
+
+    if (!ballInHole) {
+        if (golfBallVelocity.magnitude() > 0) {
+            isPreviewVector = false;
+            this->ballVelocity = golfBallVelocity;
+        } else {
+            isPreviewVector = true;
+            this->ballVelocity = currentlyEnteredVector;
+        }
+    }
 
     // Calculate the position of the third vertex (point C), the free corner of the flag
     // Add waving effects to its position
@@ -319,7 +339,7 @@ void LevelDisplayForm::onBallEnteredHole() {
     waveFrequency = dynamicWaveFrequency;
 
     // Start sinking animation
-    ballSinkProgress = 0.0f;
+    // ballSinkProgress = 0.0f;
 
     // Start emitting particles
     emitParticles = true;

@@ -38,6 +38,9 @@ public:
     void resetGolfBallPosition();
     Vector2 getGolfBallVelocity();
     void resetBallPosition( Vector2& position );
+
+private:
+    bool levelCompleted = false;
 };
 
 #endif // LEVEL_H
