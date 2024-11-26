@@ -69,6 +69,7 @@ SOURCES += \
     main.cpp \
     mainwindow.cpp \
     matrix2x2input.cpp \
+    particle.cpp \
     tinyexpr/tinyexpr.c \
     transformablerect.cpp \
     transformablesquare.cpp \
@@ -139,6 +140,7 @@ HEADERS += \
     levelsmodel.h \
     mainwindow.h \
     matrix2x2input.h \
+    particle.h \
     tinyexpr/tinyexpr.h \
     transformablerect.h \
     transformablesquare.h \

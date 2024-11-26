@@ -21,7 +21,6 @@ class Level
     b2Body* golfBall;
     b2Body* goal;
     ContactListener* contactListener;
-
     b2Body* flag; // The golf goal
 
 public:
@@ -38,6 +37,9 @@ public:
     void resetGolfBallPosition();
     Vector2 getGolfBallVelocity();
     void resetBallPosition( Vector2& position );
+
+private:
+    bool levelCompleted = false;
 };
 
 #endif // LEVEL_H

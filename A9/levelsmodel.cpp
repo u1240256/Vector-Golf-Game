@@ -25,6 +25,7 @@ void LevelsModel::updateWorld( int levelIndex ) {
 
     if( levels[levelIndex]->getContactListener().checkLevelCompleted() ) {
         emit levelCompleted();
+        emit ballEnteredHole();
     }
 }
 
