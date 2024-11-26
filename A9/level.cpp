@@ -168,7 +168,7 @@ ContactListener& Level::getContactListener() {
 }
 
 void Level::resetBallPosition(Vector2& position) {
-    if ( golfBall ) {
+    if ( golfBall && !levelCompleted ) {
         golfBall->SetTransform( b2Vec2 ( position.x(), position.y()), 0.0f );
         golfBall->SetLinearVelocity( b2Vec2 ( 0.0f, 0.0f ));
         golfBall->SetAngularVelocity( 0.0f );
