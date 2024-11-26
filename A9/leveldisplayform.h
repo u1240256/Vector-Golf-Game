@@ -29,7 +29,7 @@ public:
     void paintEvent(QPaintEvent* paintEvent);
 
 public slots:
-    void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition );
+    void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition, QVector<QPair<Vector2,Vector2>> obstaclePositions );
 
     void updateVectorVelocityDisplay( Vector2 golfBallVelocity );
 
@@ -50,6 +50,7 @@ private:
     Vector2 ballPosition;
     Vector2 goalPosition;
     Vector2 ballVelocity;
+    QVector<QPair<Vector2, Vector2>> obstaclePositions;
 
     Vector2 currentlyEnteredVector;
 
@@ -57,6 +58,7 @@ private:
     void drawGrid( QPainter& painter, int levelHeight, int levelWidth );
     void drawBall( QPainter& painter );
     void drawVelocity( QPainter& painter );
+    void drawObstacles( QPainter& painter );
 
     void drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill );
 

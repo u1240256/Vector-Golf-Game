@@ -53,6 +53,8 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
     drawBall( painter );
 
     drawGoal( painter );
+
+    drawObstacles( painter );
 }
 
 void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWidth ) {
@@ -178,8 +180,6 @@ void LevelDisplayForm::drawVelocity( QPainter& painter ) {
 }
 
 void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill ) {
-
-
     QLineF arrowLine = QLine( endPt.x(), endPt.y(), startPt.x(), startPt.y());
 
     painter.setPen( style );
@@ -205,15 +205,28 @@ void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 en
     painter.drawPolygon( arrowTip );
 }
 
-void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition ) {
+void LevelDisplayForm::drawObstacles( QPainter& painter ) {
+    painter.setPen( Qt::black );
+    painter.setBrush( Qt::white );
+    for( QPair<Vector2, Vector2> obstaclePositionPair : obstaclePositions ) {
+        painter.drawRect( obstaclePositionPair.first.x() * gridSize + 15
+                        , (15 + 19.9 * gridSize) - obstaclePositionPair.second.y() * gridSize
+                        , obstaclePositionPair.second.x() * gridSize + 22.5 - (obstaclePositionPair.first.x() * gridSize + 15)
+                        , -((15 + 19.9 * gridSize) - obstaclePositionPair.second.y() * gridSize - ((15 + 19.9 * gridSize) - obstaclePositionPair.first.y() * gridSize)));
+    }
+}
+
+void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition, QVector<QPair<Vector2, Vector2>> obstacles ) {
     this->ballPosition = golfBallPosition;
     this->goalPosition = goalHolePosition;
+    this->obstaclePositions = obstacles;
     QString positionText = "Ball Position: ("
                            + QString::number( (int) golfBallPosition.x() ) + ", "
                            + QString::number( (int) golfBallPosition.y() ) + ")";
     qDebug()<< golfBallPosition.x() << golfBallPosition.y();
     ui->BallPositionLabel->setText(positionText);
 }
+
 
 void LevelDisplayForm::levelCompleted() {
   //  qDebug() << "Level Completed";
@@ -235,3 +248,4 @@ void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity ) {
 void LevelDisplayForm::updateCurrentVector( Vector2 currentVector ) {
     this->currentlyEnteredVector = currentVector;
 }
+

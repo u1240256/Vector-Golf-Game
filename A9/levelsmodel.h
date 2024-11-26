@@ -28,7 +28,7 @@ public slots:
     void resetBallPosition();
 
 signals:
-    void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition );
+    void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition, QVector<QPair<Vector2,Vector2>> obstaclePositions );
     void levelCompleted();
     void updateBallVelocity( Vector2 golfBallVelocity );
 

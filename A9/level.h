@@ -22,7 +22,7 @@ class Level
     b2Body* golfBall;
     b2Body* goal;
     ContactListener* contactListener;
-    QVector<TransformableRect*> obstacles;
+    QVector<QPair<Vector2, Vector2>> obstaclePositions;
 
     b2Body* flag; // The golf goal
 
@@ -33,6 +33,7 @@ public:
     Vector2 getGolfBallPosition();
     Vector2 getGoalPosition();
     ContactListener& getContactListener();
+    QVector<QPair<Vector2,Vector2>> getObstaclePositions();
     void setGravity( Vector2 newGravity );
     void setWind( Vector2 newWind );
     void setGolfBallVelocity( Vector2 velocity );
