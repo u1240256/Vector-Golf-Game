@@ -182,9 +182,6 @@ void Level::resetBallPosition(Vector2& position) {
 
 }
 
-
-
-
 void Level::setGolfBallVelocity(Vector2 velocity) {
     golfBall->SetLinearVelocity(velocity.asb2Vec2());
 }
@@ -198,4 +195,5 @@ void Level::setGravity( Vector2 newGravity ) {
 
 void Level::resetGolfBallPosition() {
     golfBall->SetTransform( golfBallStartPosition.asb2Vec2(), 0 );
+    golfBall->SetLinearVelocity( Vector2( 0, 0 ).asb2Vec2() );
 }
