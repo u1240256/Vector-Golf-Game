@@ -11,7 +11,7 @@ Vector2Input::Vector2Input( QWidget* parent )
     entryInputs.at( 0 ) = ui->entry1Input;
     entryInputs.at( 1 ) = ui->entry2Input;
 
-    entryChangedSinceCached.fill( false );
+    entryChangedSinceCached.fill( true );
     cachedEntries.fill( 0.0 );
 
     for( int i = 0; i < 2; ++i ){

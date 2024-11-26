@@ -183,6 +183,7 @@ bool VectorGolfInputWidgets::validateAllInputs(){
         return false;
     }
 
+    ui->errorMessageLabel->clear();
     return true;
 }
 
