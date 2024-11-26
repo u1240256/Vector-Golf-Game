@@ -182,9 +182,6 @@ void Level::resetBallPosition(Vector2& position) {
 
 }
 
-
-
-
 void Level::setGolfBallVelocity(Vector2 velocity) {
     golfBall->SetLinearVelocity((velocity + wind).asb2Vec2());
 }
@@ -192,7 +189,6 @@ void Level::setGolfBallVelocity(Vector2 velocity) {
 Vector2 Level::getGolfBallVelocity() {
     return Vector2(golfBall->GetLinearVelocity());
 }
-
 void Level::setGravity( Vector2 newGravity ) {
     world.SetGravity( newGravity.asb2Vec2() );
 }
@@ -203,4 +199,7 @@ void Level::setWind( Vector2 newWind ) {
 
 Vector2 Level::getWindVelocity() {
     return wind;
+void Level::resetGolfBallPosition() {
+    golfBall->SetTransform( golfBallStartPosition.asb2Vec2(), 0 );
+    golfBall->SetLinearVelocity( Vector2( 0, 0 ).asb2Vec2() );
 }

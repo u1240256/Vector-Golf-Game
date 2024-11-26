@@ -23,15 +23,17 @@ public:
     MainWindow( LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel, QWidget *parent = nullptr );
     ~MainWindow();
 
+public slots:
+    void onVectorChanged();
+
 private slots:
     void onSwingButtonClicked();
-    void onVectorChanged();
     void onResetButtonClicked();
 
 signals:
     void vectorComputed( Vector2 golfBallVelocity );
     void sendCurrentVector( Vector2 currentVector );
-
+    void resetBallPosition();
 
 private:
     Ui::MainWindow *ui;

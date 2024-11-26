@@ -39,3 +39,6 @@ Level* LevelsModel::getLevel(int index) const {
     return nullptr;  // Return nullptr if the index is invalid
 }
 
+void LevelsModel::resetBallPosition() {
+    levels[0]->resetGolfBallPosition();
+}
