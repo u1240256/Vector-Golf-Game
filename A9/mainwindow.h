@@ -30,7 +30,7 @@ private slots:
 signals:
     void vectorComputed( Vector2 golfBallVelocity );
     void sendCurrentVector( Vector2 currentVector );
-
+    void resetBallPosition();
 
 private:
     Ui::MainWindow *ui;

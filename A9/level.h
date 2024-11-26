@@ -35,6 +35,7 @@ public:
     void setGravity( Vector2 newGravity );
     void setWind( Vector2 newWind );
     void setGolfBallVelocity( Vector2 velocity );
+    void resetGolfBallPosition();
     Vector2 getGolfBallVelocity();
 };
 

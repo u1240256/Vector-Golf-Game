@@ -24,6 +24,8 @@ public slots:
 
     void hitBall( Vector2 golfBallVelocity );
 
+    void resetBallPosition();
+
 signals:
     void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition );
     void levelCompleted();
