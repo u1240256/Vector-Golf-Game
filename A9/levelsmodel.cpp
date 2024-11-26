@@ -19,6 +19,7 @@ LevelsModel::LevelsModel(QWidget *parent)
     //levels[0]->setGravity( Vector2 ( -1, 0 ) );
     levels[0]->setWind( Vector2 ( -3, 3 ) );
     levels[0]->setGoal( Vector2 ( 4, 1 ) );
+    currentLevelIndex = 0;
 }
 
 void LevelsModel::updateWorld( int levelIndex ) {
@@ -30,6 +31,10 @@ void LevelsModel::updateWorld( int levelIndex ) {
     if( levels[levelIndex]->getContactListener().checkLevelCompleted() ) {
         emit levelCompleted();
         emit ballEnteredHole();
+    }
+
+    if(levelIndex == 0) {
+        emit onlyEnableInputVector();
     }
 }
 
@@ -46,4 +51,16 @@ Level* LevelsModel::getLevel(int index) const {
 
 void LevelsModel::resetBallPosition() {
     levels[0]->resetGolfBallPosition();
+}
+
+void LevelsModel::setGravityOfLevel( Vector2 gravityVector ) {
+    levels[ currentLevelIndex ]->setGravity( gravityVector );
+}
+
+void LevelsModel::setWindOfCurrentLevel( Vector2 windVector ) {
+    levels[ currentLevelIndex ]->setWind( windVector )
+}
+
+void LevelsModel::setGlobalTransformMatrixOfCurrentLevel( Matrix2x2 globalTransform ) {
+    levels[ currentLevelIndex ]->setGlobalTransform( globalTransform );
 }
