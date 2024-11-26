@@ -163,29 +163,30 @@ void LevelDisplayForm::drawVelocity( QPainter& painter ) {
     Vector2 velocityStartPoint = Vector2( ballPosition.x() * gridSize + 15 + gridSize / 2, (15 + 19.9 * gridSize) - ballPosition.y() * gridSize + gridSize / 2 );
     Vector2 velocityEndPoint = Vector2( ( ballPosition.x() + ballVelocity.x() ) * gridSize + 15 + gridSize / 2, (15 + 19.9 * gridSize) - (ballPosition.y() + ballVelocity.y() ) * gridSize + gridSize / 2 );
 
-    drawArrow( painter, velocityStartPoint, velocityEndPoint, isPreviewVector );
+    QPen pen;
+    QBrush brush;
+    if ( isPreviewVector ) {
+        pen = QPen( Qt::yellow, 2, Qt::DotLine );
+        brush = QBrush( Qt::yellow );
+    } else {
+        pen = QPen( Qt::blue, 2, Qt::SolidLine );
+        brush = QBrush( Qt::blue );
+    }
+
+    drawArrow( painter, velocityStartPoint, velocityEndPoint, pen, brush );
 
 }
 
-void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, bool dashed ) {
+void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill ) {
 
 
     QLineF arrowLine = QLine( endPt.x(), endPt.y(), startPt.x(), startPt.y());
 
-    if (!dashed) {
-        QPen pen = QPen( Qt::blue, 1, Qt::SolidLine );
-        painter.setPen( pen );
+    painter.setPen( style );
 
-        painter.setBrush( Qt::blue );
-        painter.drawLine( arrowLine );
-    }
-    else {
-        QPen pen = QPen( Qt::yellow, 1, Qt::DotLine );
-        painter.setPen( pen );
+    painter.setBrush( fill );
+    painter.drawLine( arrowLine );
 
-        painter.setBrush( Qt::yellow );
-        painter.drawLine( arrowLine );
-    }
 
     QLineF perpendicularLine = arrowLine.normalVector();
     //perpendicularLine.setP1( perpendicularLine.pointAt( 0.5 ) );
@@ -220,7 +221,7 @@ void LevelDisplayForm::levelCompleted() {
 }
 
 void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity ) {
-    if ( golfBallVelocity.magnitude() >= 1 ) {
+    if ( golfBallVelocity.magnitude() > 0 ) {
         isPreviewVector = false;
         this->ballVelocity = golfBallVelocity;
     }

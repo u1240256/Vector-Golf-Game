@@ -57,7 +57,7 @@ private:
     void drawBall( QPainter& painter );
     void drawVelocity( QPainter& painter );
 
-    void drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, bool dashed );
+    void drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill );
 
     float waveOffset = 0.0f;
     float waveAmplitude = 0.5f;
