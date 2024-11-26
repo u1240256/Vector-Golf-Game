@@ -20,25 +20,35 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     //ui->horizontalLayout_2->addWidget(directionMagnitudeDisplayWidget);
     ui->horizontalLayout_2->insertWidget(0, directionMagnitudeDisplayWidget);
 
-    connect(ui->swingButton, &QPushButton::clicked, this, &MainWindow::onSwingButtonClicked);
-    // connect(ui->vectorInput, &Vector2Input::entryInputEdited, this, &MainWindow::onVectorChanged);
-    connect(ui->resetButton, &QPushButton::clicked, this, &MainWindow::onResetButtonClicked);
+    connect( ui->swingButton,
+             &QPushButton::clicked,
+             this,
+             &LevelsModel::/*Swing Slot*/ );
 
     connect(levelsModel, &LevelsModel::ballEnteredHole, levelDisplayForm, &LevelDisplayForm::onBallEnteredHole);
+
+    connect( ui->mathObjectInputs,
+             &VectorGolfInputWidgets::swingVectorChanged,
+             levelsModel,
+             &LevelsModel::/*Set Swing Vector Slot*/ );
+    connect( ui->mathObjectInputs,
+             &VectorGolfInputWidgets::gravityVectorChanged,
+             levelsModel,
+             &LevelsModel::/*Set Gravity Vector Slot*/ );
+    connect( ui->mathObjectInputs,
+             &VectorGolfInputWidgets::windVectorChanged,
+             levelsModel,
+             &LevelsModel::/*Set Wind Vector Slot*/ );
+    connect( ui->mathObjectInputs,
+             &VectorGolfInputWidgets::globalTransformMatrixChanged,
+             levelsModel,
+             &LevelsModel::/*Set Transform Matrix Slot*/ );
 
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
-}
-
-void MainWindow::onVectorChanged() {
-    emit sendCurrentVector( ui->mathObjectInputs->getSwingVector() );
-}
-
-void MainWindow::onSwingButtonClicked() {
-    emit vectorComputed( ui->mathObjectInputs->getSwingVector() );
 }
 
 void MainWindow::onResetButtonClicked() {
