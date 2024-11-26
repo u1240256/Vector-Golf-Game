@@ -52,7 +52,7 @@ void LevelsModel::resetBallPosition() {
     levels[0]->resetGolfBallPosition();
 }
 
-void LevelsModel::setGravityOfLevel( Vector2 gravityVector ) {
+void LevelsModel::setGravityOfCurrentLevel( Vector2 gravityVector ) {
     levels[ currentLevelIndex ]->setGravity( gravityVector );
 }
 

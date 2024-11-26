@@ -27,7 +27,7 @@ public slots:
 
     void hitBall( Vector2 golfBallVelocity );
 
-    void setGravityOfLevel( Vector2 gravityVector );
+    void setGravityOfCurrentLevel( Vector2 gravityVector );
 
     void setWindOfCurrentLevel( Vector2 windVector );
 

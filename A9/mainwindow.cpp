@@ -34,15 +34,15 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     connect( ui->mathObjectInputs,
              &VectorGolfInputWidgets::gravityVectorChanged,
              levelsModel,
-             &LevelsModel::/*Set Gravity Vector Slot*/ );
+             &LevelsModel::setGravityOfCurrentLevel );
     connect( ui->mathObjectInputs,
              &VectorGolfInputWidgets::windVectorChanged,
              levelsModel,
-             &LevelsModel::/*Set Wind Vector Slot*/ );
+             &LevelsModel::setWindOfCurrentLevel );
     connect( ui->mathObjectInputs,
              &VectorGolfInputWidgets::globalTransformMatrixChanged,
              levelsModel,
-             &LevelsModel::/*Set Transform Matrix Slot*/ );
+             &LevelsModel::setGlobalTransformMatrixOfCurrentLevel );
 
 }
 
