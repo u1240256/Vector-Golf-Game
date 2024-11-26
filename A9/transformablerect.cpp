@@ -83,7 +83,7 @@ void TransformableRect::applyTransformation( Matrix2x2 transformation ){
 }
 
 QPair<Vector2, Vector2> TransformableRect::getPosition(){
-    return QPair( bottomLeftCorner, topRightCorner );
+    return QPair<Vector2, Vector2>( bottomLeftCorner, topRightCorner );
 }
 
 TransformableRect::~TransformableRect(){
