@@ -60,6 +60,7 @@ SOURCES += \
     GolfMath/Vector2.cpp \
     abstractvectorinput.cpp \
     contactlistener.cpp \
+    customlineedit.cpp \
     directionmagnitudedisplay.cpp \
     invalidexpressionexception.cpp \
     level.cpp \
@@ -130,6 +131,7 @@ HEADERS += \
     GolfMath/Vector2.h \
     abstractvectorinput.h \
     contactlistener.h \
+    customlineedit.h \
     directionmagnitudedisplay.h \
     invalidexpressionexception.h \
     level.h \
