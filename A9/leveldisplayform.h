@@ -13,6 +13,7 @@
 #include <QWidget>
 #include <QTimer>
 #include "GolfMath/Vector2.h"
+#include "particle.h"
 
 namespace Ui {
 class LevelDisplayForm;
@@ -31,11 +32,17 @@ public:
 public slots:
     void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition, QVector<QPair<Vector2,Vector2>> obstaclePositions );
 
-    void updateVectorVelocityDisplay( Vector2 golfBallVelocity );
+    void updateVectorVelocityDisplay( Vector2 golfBallVelocity, Vector2 windVelocity );
 
     void updateCurrentVector( Vector2 currentVector );
 
     void levelCompleted();
+
+    void onBallEnteredHole();
+
+    void updateParticles(float deltaTime);
+
+    void emitParticle();
 
 signals:
     void updateWorld( int levelIndex );
@@ -51,6 +58,7 @@ private:
     Vector2 goalPosition;
     Vector2 ballVelocity;
     QVector<QPair<Vector2, Vector2>> obstaclePositions;
+    Vector2 windVelocity;
 
     Vector2 currentlyEnteredVector;
 
@@ -65,6 +73,23 @@ private:
     float waveOffset = 0.0f;
     float waveAmplitude = 0.5f;
     float waveFrequency = 1.0f;
+
+    bool ballInHole = false;
+
+    float ballSinkProgress = 0.0f;  // Progress of the ball sinking animation
+
+    // Normal wave parameters
+    const float normalWaveAmplitude = 0.2f;
+    const float normalWaveFrequency = 0.1f;
+
+    // Dynamic wave parameters (after ball enters hole)
+    const float dynamicWaveAmplitude = 0.5f;
+    const float dynamicWaveFrequency = 0.3f;
+
+    QList<Particle> particles;
+    bool emitParticles = false;
+    int particlesEmitted = 0;
+    const int maxParticlesToEmit = 200;
 };
 
 #endif // LEVELDISPLAYFORM_H

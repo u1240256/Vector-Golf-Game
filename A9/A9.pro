@@ -60,6 +60,7 @@ SOURCES += \
     GolfMath/Vector2.cpp \
     abstractvectorinput.cpp \
     contactlistener.cpp \
+    customlineedit.cpp \
     directionmagnitudedisplay.cpp \
     invalidexpressionexception.cpp \
     level.cpp \
@@ -68,6 +69,7 @@ SOURCES += \
     main.cpp \
     mainwindow.cpp \
     matrix2x2input.cpp \
+    particle.cpp \
     tinyexpr/tinyexpr.c \
     transformablerect.cpp \
     transformablesquare.cpp \
@@ -130,6 +132,7 @@ HEADERS += \
     GolfMath/Vector2.h \
     abstractvectorinput.h \
     contactlistener.h \
+    customlineedit.h \
     directionmagnitudedisplay.h \
     invalidexpressionexception.h \
     level.h \
@@ -137,6 +140,7 @@ HEADERS += \
     levelsmodel.h \
     mainwindow.h \
     matrix2x2input.h \
+    particle.h \
     tinyexpr/tinyexpr.h \
     transformablerect.h \
     transformablesquare.h \

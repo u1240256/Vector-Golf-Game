@@ -17,15 +17,18 @@ LevelsModel::LevelsModel(QWidget *parent)
     levels.push_back( new Level() );
     levels[0]->addObstacle( Vector2( 10,0 ), Vector2( 15,20 ) );
     //levels[0]->setGravity( Vector2 ( -1, 0 ) );
+    levels[0]->setWind( Vector2 ( 5, 5 ) );
 }
 
 void LevelsModel::updateWorld( int levelIndex ) {
     levels[levelIndex]->updateWorld();
-    emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition(), levels[levelIndex]->getObstaclePositions() );
-    emit updateBallVelocity( levels[0]->getGolfBallVelocity() );
+
+    emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition() );
+    emit updateVelocities( levels[0]->getGolfBallVelocity(), levels[0]->getWindVelocity() );
 
     if( levels[levelIndex]->getContactListener().checkLevelCompleted() ) {
         emit levelCompleted();
+        emit ballEnteredHole();
     }
 }
 

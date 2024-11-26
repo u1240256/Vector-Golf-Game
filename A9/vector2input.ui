@@ -11,8 +11,8 @@
    </rect>
   </property>
   <property name="sizePolicy">
-   <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-    <horstretch>0</horstretch>
+   <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+    <horstretch>1</horstretch>
     <verstretch>0</verstretch>
    </sizepolicy>
   </property>
@@ -23,21 +23,36 @@
    <string notr="true">QFrame {
 border-style: solid;
 border-color: black;
-border-width: 4px;
+border-width: 3px;
 }</string>
   </property>
   <layout class="QHBoxLayout" name="horizontalLayout">
+   <property name="sizeConstraint">
+    <enum>QLayout::SizeConstraint::SetNoConstraint</enum>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
    <item>
     <widget class="QFrame" name="leftWallFrame">
      <property name="minimumSize">
       <size>
-       <width>12</width>
+       <width>10</width>
        <height>0</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
-       <width>15</width>
+       <width>10</width>
        <height>16777215</height>
       </size>
      </property>
@@ -55,7 +70,10 @@ border-right-width: 0px;
     </widget>
    </item>
    <item>
-    <layout class="QVBoxLayout" name="verticalLayout">
+    <layout class="QVBoxLayout" name="verticalLayout" stretch="0,1,0,1,0">
+     <property name="sizeConstraint">
+      <enum>QLayout::SizeConstraint::SetNoConstraint</enum>
+     </property>
      <item>
       <spacer name="verticalSpacer">
        <property name="orientation">
@@ -73,9 +91,9 @@ border-right-width: 0px;
       </spacer>
      </item>
      <item>
-      <widget class="QLineEdit" name="entry1Input">
+      <widget class="CustomLineEdit" name="entry1Input">
        <property name="sizePolicy">
-        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+        <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
@@ -92,11 +110,14 @@ border-right-width: 0px;
          <bold>true</bold>
         </font>
        </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
        <property name="text">
         <string/>
        </property>
        <property name="maxLength">
-        <number>30</number>
+        <number>40</number>
        </property>
        <property name="frame">
         <bool>false</bool>
@@ -123,9 +144,9 @@ border-right-width: 0px;
       </spacer>
      </item>
      <item>
-      <widget class="QLineEdit" name="entry2Input">
+      <widget class="CustomLineEdit" name="entry2Input">
        <property name="sizePolicy">
-        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+        <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
@@ -178,13 +199,13 @@ border-right-width: 0px;
     <widget class="QFrame" name="rightWallFrame">
      <property name="minimumSize">
       <size>
-       <width>12</width>
+       <width>10</width>
        <height>0</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
-       <width>15</width>
+       <width>10</width>
        <height>16777215</height>
       </size>
      </property>
@@ -203,6 +224,13 @@ border-left-width: 0px;
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>CustomLineEdit</class>
+   <extends>QLineEdit</extends>
+   <header>customlineedit.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

@@ -36,11 +36,15 @@ public:
     QVector<QPair<Vector2,Vector2>> getObstaclePositions();
     void setGravity( Vector2 newGravity );
     void setWind( Vector2 newWind );
+    Vector2 getWindVelocity();
     void setGolfBallVelocity( Vector2 velocity );
     void resetGolfBallPosition();
     Vector2 getGolfBallVelocity();
     void resetBallPosition( Vector2& position );
     void addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition );
+
+private:
+    bool levelCompleted = false;
 };
 
 #endif // LEVEL_H
