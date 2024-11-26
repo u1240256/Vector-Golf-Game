@@ -18,6 +18,7 @@ LevelsModel::LevelsModel(QWidget *parent)
     levels[0]->addObstacle( Vector2( 10,0 ), Vector2( 15,20 ) );
     //levels[0]->setGravity( Vector2 ( -1, 0 ) );
     levels[0]->setWind( Vector2 ( 5, 5 ) );
+    currentLevelIndex = 0;
 }
 
 void LevelsModel::updateWorld( int levelIndex ) {
@@ -49,4 +50,16 @@ Level* LevelsModel::getLevel(int index) const {
 
 void LevelsModel::resetBallPosition() {
     levels[0]->resetGolfBallPosition();
+}
+
+void LevelsModel::setGravityOfLevel( Vector2 gravityVector ) {
+    levels[ currentLevelIndex ]->setGravity( gravityVector );
+}
+
+void LevelsModel::setWindOfCurrentLevel( Vector2 windVector ) {
+    levels[ currentLevelIndex ]->setWind( windVector )
+}
+
+void LevelsModel::setGlobalTransformMatrixOfCurrentLevel( Matrix2x2 globalTransform ) {
+    levels[ currentLevelIndex ]->setGlobalTransform( globalTransform );
 }

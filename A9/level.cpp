@@ -9,6 +9,8 @@
  */
 #include "level.h"
 #include "contactlistener.h"
+#include "GolfMath/Matrix2x2.h"
+#include "transformablerect.h"
 
 Level::Level(Vector2 golfBallStartPos) : world( b2Vec2( 0.0f, -9.8f ) ) {
     golfBallStartPosition = golfBallStartPos;
@@ -201,6 +203,12 @@ void Level::setGravity( Vector2 newGravity ) {
 
 void Level::setWind( Vector2 newWind ) {
     this->wind = newWind;
+}
+
+void Level::setGlobalTransform( Matrix2x2 globalTransform ) {
+    for(TransformableRect* obstacle : obstacles ) {
+        obstacle->applyTransformation( globalTransform );
+    }
 }
 
 Vector2 Level::getWindVelocity() {

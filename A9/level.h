@@ -41,6 +41,7 @@ public:
     Vector2 getGolfBallVelocity();
     void resetBallPosition( Vector2& position );
     void addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition );
+    void setGlobalTransform( Matrix2x2 globalTransform );
 
 private:
     bool levelCompleted = false;
