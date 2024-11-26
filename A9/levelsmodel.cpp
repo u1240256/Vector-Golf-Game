@@ -14,7 +14,7 @@ LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
 {
     levels.push_back( new Level() );
-    levels[0]->setWind( Vector2 ( -5, 5 ) );
+    levels[0]->setWind( Vector2 ( 5, 5 ) );
 }
 
 void LevelsModel::updateWorld( int levelIndex ) {

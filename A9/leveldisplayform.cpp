@@ -179,8 +179,8 @@ void LevelDisplayForm::drawVelocity( QPainter& painter ) {
     drawArrow( painter, velocityStartPoint, velocityEndPoint, pen, brush );
 
     // Draw wind velocity.
-    velocityStartPoint = Vector2( goalPosition.x() * gridSize, (15 + 19.9 * gridSize) - goalPosition.y() * gridSize );
-    velocityEndPoint = Vector2( ( goalPosition.x() + windVelocity.x()) * gridSize, (15 + 19.9 * gridSize) - ( goalPosition.y() + windVelocity.y() ) * gridSize );
+    velocityStartPoint = Vector2( goalPosition.x() * gridSize + 15, (15 + 19.9 * gridSize) - goalPosition.y() * gridSize );
+    velocityEndPoint = Vector2( ( goalPosition.x() + windVelocity.x()) * gridSize + 20, (15 + 19.9 * gridSize) - ( goalPosition.y() + windVelocity.y() ) * gridSize );
 
     pen = QPen( Qt::red, 2, Qt::DashLine);
     brush = QBrush( Qt::red );
