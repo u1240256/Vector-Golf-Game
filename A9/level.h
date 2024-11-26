@@ -22,8 +22,7 @@ class Level
     b2Body* golfBall;
     b2Body* goal;
     ContactListener* contactListener;
-    QVector<QPair<Vector2, Vector2>> obstaclePositions;
-
+    QVector<TransformableRect*> obstacles;
     b2Body* flag; // The golf goal
 
 public:

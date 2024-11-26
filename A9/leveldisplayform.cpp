@@ -289,12 +289,14 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
     this->ballPosition = golfBallPosition;
     this->goalPosition = goalHolePosition;
     this->obstaclePositions = obstacles;
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
     if (!ballInHole) {
         this->ballPosition = golfBallPosition;
     }
     this->goalPosition = goalHolePosition;
-
 
     QString positionText = "Ball Position: ("
                            + QString::number( (int) golfBallPosition.x() ) + ", "

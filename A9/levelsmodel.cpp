@@ -23,7 +23,10 @@ LevelsModel::LevelsModel(QWidget *parent)
 void LevelsModel::updateWorld( int levelIndex ) {
     levels[levelIndex]->updateWorld();
 
+<<<<<<< Updated upstream
     emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition(), emit levels[levelIndex]->getObstaclePositions() );
+    emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition(), levels[levelIndex]->getObstaclePositions() );
+>>>>>>> Stashed changes
     emit updateVelocities( levels[0]->getGolfBallVelocity(), levels[0]->getWindVelocity() );
 
     if( levels[levelIndex]->getContactListener().checkLevelCompleted() ) {
