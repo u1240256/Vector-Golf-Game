@@ -18,12 +18,9 @@
     <item>
      <layout class="QVBoxLayout" name="verticalLayout" stretch="1,2">
       <item>
-       <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="3,1">
         <item>
-         <widget class="Vector2Input" name="vectorInput" native="true"/>
-        </item>
-        <item>
-         <widget class="Matrix2x2Input" name="widget" native="true"/>
+         <widget class="VectorGolfInputWidgets" name="mathObjectInputs" native="true"/>
         </item>
         <item>
          <layout class="QVBoxLayout" name="verticalLayout_2">
@@ -79,15 +76,9 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>Matrix2x2Input</class>
+   <class>VectorGolfInputWidgets</class>
    <extends>QWidget</extends>
-   <header>matrix2x2input.h</header>
-   <container>1</container>
-  </customwidget>
-  <customwidget>
-   <class>Vector2Input</class>
-   <extends>QWidget</extends>
-   <header>vector2input.h</header>
+   <header>vectorgolfinputwidgets.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>
