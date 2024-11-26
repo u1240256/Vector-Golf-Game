@@ -7,6 +7,8 @@ class CoordinateGridConverter
 {
     int gridSize;
     int windowOffset;
+    int gridWidth;
+    int gridHeight;
 
 public:
     CoordinateGridConverter( int gridWidth, int gridHeight, int windowWidth, int windowheight, int windowMargin );
