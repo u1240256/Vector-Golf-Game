@@ -33,9 +33,7 @@ public:
 public slots:
     void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition, QVector<QPair<Vector2,Vector2>> obstaclePositions );
 
-    void updateVectorVelocityDisplay( Vector2 golfBallVelocity, Vector2 windVelocity );
-
-    void updateCurrentVector( Vector2 currentVector );
+    void updateVectorVelocityDisplay( bool isPreview, Vector2 golfBallVelocity, Vector2 windVelocity );
 
     void levelCompleted();
 

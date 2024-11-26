@@ -26,7 +26,9 @@ void LevelsModel::updateWorld( int levelIndex ) {
     levels[levelIndex]->updateWorld();
     emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition(), emit levels[levelIndex]->getObstaclePositions() );
 
-    emit updateVelocities( levels[0]->getGolfBallVelocity(), levels[0]->getWindVelocity() );
+    bool isPreview;
+    Vector2 golfBallVelocity = levels[0]->getGolfBallVelocity(isPreview);
+    emit updateVelocities( isPreview, golfBallVelocity, levels[0]->getWindVelocity() );
 
     if( levels[levelIndex]->getContactListener().checkLevelCompleted() ) {
         emit levelCompleted();

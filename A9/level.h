@@ -39,7 +39,7 @@ public:
     Vector2 getWindVelocity();
     void swingClub();
     void resetGolfBallPosition();
-    Vector2 getGolfBallVelocity();
+    Vector2 getGolfBallVelocity( bool& isPreview );
     void resetBallPosition( Vector2& position );
     void addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition );
     void setGlobalTransform( Matrix2x2 globalTransform );

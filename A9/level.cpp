@@ -183,8 +183,15 @@ void Level::swingClub() {
     }
 }
 
-Vector2 Level::getGolfBallVelocity() {
-    return Vector2(golfBall->GetLinearVelocity());
+Vector2 Level::getGolfBallVelocity( bool& isPreview ) {
+    if ( golfBall->GetLinearVelocity().Length() == 0 ) {
+        isPreview = true;
+        return swingVector;
+    } else {
+        isPreview = false;
+        return Vector2(golfBall->GetLinearVelocity());
+    }
+
 }
 
 QVector<QPair<Vector2,Vector2>> Level::getObstaclePositions() {

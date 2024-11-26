@@ -316,15 +316,10 @@ void LevelDisplayForm::levelCompleted() {
  //   timer.stop();
 }
 
-void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity, Vector2 windVelocity ) {
+void LevelDisplayForm::updateVectorVelocityDisplay( bool isPreview, Vector2 golfBallVelocity, Vector2 windVelocity ) {
     if (!ballInHole) {
-        if (golfBallVelocity.magnitude() > 0) {
-            isPreviewVector = false;
-            this->ballVelocity = golfBallVelocity;
-        } else {
-            isPreviewVector = true;
-            this->ballVelocity = currentlyEnteredVector;
-        }
+        isPreviewVector = isPreview;
+        this->ballVelocity = golfBallVelocity;
     }
 
     // Increment the wave offset to simulate the waving motion over time
@@ -342,10 +337,6 @@ void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity, Ve
 
     this->windVelocity = Vector2( windVelocity.x() + offsetX, windVelocity.y() + offsetY );
 
-}
-
-void LevelDisplayForm::updateCurrentVector( Vector2 currentVector ) {
-    this->currentlyEnteredVector = currentVector;
 }
 
 void LevelDisplayForm::onBallEnteredHole() {
