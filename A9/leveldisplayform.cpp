@@ -31,7 +31,7 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
 
     waveAmplitude = normalWaveAmplitude;
     waveFrequency = normalWaveFrequency;
-
+    //std::srand(static_cast<unsigned int>(std::time(nullptr)));
     QObject::connect(&timer,
                      &QTimer::timeout,
                      this,
@@ -41,6 +41,9 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
                             ballSinkProgress += 0.05f;
                             //qDebug() << "Updating ballSinkProgress:" << ballSinkProgress;
                         }
+
+                        float deltaTime = timer.interval() / 1000.0f;  // Convert milliseconds to seconds
+                        updateParticles(deltaTime);
                         emit updateWorld( 0 ); update(); emit updateVectors(); });
 
     timer.start( 10 );
@@ -62,6 +65,11 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
     drawBall( painter );
 
     drawGoal( painter );
+
+    // Draw particles
+    for (Particle& particle : particles) {
+        particle.draw(painter, gridSize);
+    }
 }
 
 void LevelDisplayForm::drawGrid( QPainter& painter, int levelHeight, int levelWidth ) {
@@ -124,19 +132,10 @@ void LevelDisplayForm::drawGoal( QPainter& painter ) {
 
     // Increment the wave offset to simulate the waving motion over time
     // To avoid large values and maintain smooth animation
-    // waveOffset += waveFrequency * 0.1f;
-    // if (waveOffset > 2 * M_PI) {
-    //     waveOffset -= 2 * M_PI;
-    // }
-
-    // Update waveOffset
     waveOffset += waveFrequency * 0.1f;
     if (waveOffset > 2 * M_PI) {
         waveOffset -= 2 * M_PI;
     }
-
-    // Calculate waving effect using current wave parameters
-    float wave = waveAmplitude * (sin(waveOffset) + 0.3f * sin(3 * waveOffset + M_PI / 4));
 
     // Define the base coordinates for the flag's position
     // X-coordinate of the flagpole's top
@@ -322,5 +321,37 @@ void LevelDisplayForm::onBallEnteredHole() {
     // Start sinking animation
     ballSinkProgress = 0.0f;
 
+    // Start emitting particles
+    emitParticles = true;
+    particlesEmitted = 0;
+
 }
 
+void LevelDisplayForm::updateParticles(float deltaTime) {
+    // Update existing particles
+    for (int i = particles.size() - 1; i >= 0; --i) {
+        particles[i].update(deltaTime);
+        if (!particles[i].isAlive()) {
+            particles.removeAt(i);
+        }
+    }
+
+    // Emit new particles if needed
+    if (emitParticles) {
+        emitParticle();
+    }
+}
+
+void LevelDisplayForm::emitParticle() {
+    if (particlesEmitted < maxParticlesToEmit) {
+        // Calculate the position at the hole
+        float holeX = goalPosition.x() * gridSize + 15 + gridSize / 2;
+        float holeY = (15 + 20 * gridSize) - (goalPosition.y() * gridSize) + gridSize / 2;
+
+        Particle newParticle(QPointF(holeX, holeY));
+        particles.append(newParticle);
+        particlesEmitted++;
+    } else {
+        emitParticles = false;  // Stop emitting particles
+    }
+}

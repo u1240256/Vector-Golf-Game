@@ -13,6 +13,7 @@
 #include <QWidget>
 #include <QTimer>
 #include "GolfMath/Vector2.h"
+#include "particle.h"
 
 namespace Ui {
 class LevelDisplayForm;
@@ -38,6 +39,10 @@ public slots:
     void levelCompleted();
 
     void onBallEnteredHole();
+
+    void updateParticles(float deltaTime);
+
+    void emitParticle();
 
 signals:
     void updateWorld( int levelIndex );
@@ -78,6 +83,11 @@ private:
     // Dynamic wave parameters (after ball enters hole)
     const float dynamicWaveAmplitude = 0.5f;
     const float dynamicWaveFrequency = 0.3f;
+
+    QList<Particle> particles;
+    bool emitParticles = false;
+    int particlesEmitted = 0;
+    const int maxParticlesToEmit = 200;
 };
 
 #endif // LEVELDISPLAYFORM_H
