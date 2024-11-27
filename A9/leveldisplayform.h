@@ -44,7 +44,7 @@ public slots:
     void emitParticle();
 
 signals:
-    void updateWorld( int levelIndex );
+    void updateWorld();
     void updateVectors();
 
 private:

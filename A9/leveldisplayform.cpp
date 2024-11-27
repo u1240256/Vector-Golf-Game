@@ -48,6 +48,7 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
                         float deltaTime = timer.interval() / 1000.0f;  // Convert milliseconds to seconds
                         updateParticles(deltaTime);
                         emit updateWorld( 0 ); update(); emit updateVectors(); });
+                        emit updateWorld(); update(); emit updateVectors(); });
 
     timer.start( 10 );
 }
