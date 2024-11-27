@@ -311,7 +311,6 @@ void LevelDisplayForm::levelCompleted() {
 
 void LevelDisplayForm::updateSwingLabel( int swingCount ) {
     ui->SwingCountLabel->setText( "Swings: " + QString::number(swingCount));
-
 }
 
 void LevelDisplayForm::updateVectorVelocityDisplay( bool isPreview, Vector2 golfBallVelocity, Vector2 windVelocity ) {
