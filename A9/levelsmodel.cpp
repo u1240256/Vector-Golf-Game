@@ -27,8 +27,8 @@ void LevelsModel::updateWorld( int levelIndex ) {
     emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition(), emit levels[levelIndex]->getObstaclePositions() );
 
     bool isPreview;
-    Vector2 golfBallVelocity = levels[0]->getGolfBallVelocity(isPreview);
-    emit updateVelocities( isPreview, golfBallVelocity, levels[0]->getWindVelocity() );
+    Vector2 golfBallVelocity = levels[ currentLevelIndex ]->getGolfBallVelocity( isPreview );
+    emit updateVelocities( isPreview, golfBallVelocity, levels[ currentLevelIndex ]->getWindVelocity() );
 
     if( levels[levelIndex]->getContactListener().checkLevelCompleted() ) {
         emit levelCompleted();
@@ -41,12 +41,13 @@ void LevelsModel::updateWorld( int levelIndex ) {
 }
 
 void LevelsModel::hitBall() {
-    levels[0]->swingClub();
+    levels[ currentLevelIndex ]->swingClub();
 }
 
-Level* LevelsModel::getLevel(int index) const {
+Level* LevelsModel::getLevel(int index) {
+    currentLevelIndex = index;
     if (index >= 0 && index < levels.size()) {
-        return levels[index];  // Return the level at the given index
+        return levels[ currentLevelIndex ];  // Return the level at the given index
     }
     return nullptr;  // Return nullptr if the index is invalid
 }
