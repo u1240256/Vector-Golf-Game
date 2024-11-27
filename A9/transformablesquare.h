@@ -14,6 +14,7 @@ public:
 
 private:
     b2Body* squareBody;
+    Vector2 position;
 };
 
 #endif // TRANSFORMABLESQUARE_H

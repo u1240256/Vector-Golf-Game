@@ -8,7 +8,9 @@
 #include "iostream"
 
 TransformableRect::TransformableRect( Vector2 bottomLeftCorner, Vector2 topRightCorner, b2World* world )
-    : bottomLeftCorner( bottomLeftCorner )
+    : initialBottomLeftCorner( bottomLeftCorner)
+    , initialTopRightCorner( topRightCorner )
+    , bottomLeftCorner( bottomLeftCorner )
     , topRightCorner( topRightCorner )
 {
     float32 width = topRightCorner[ 0 ] - bottomLeftCorner[ 0 ];
@@ -81,8 +83,8 @@ void TransformableRect::applyTransformation( Matrix2x2 transformation ){
         module->applyTransformation( transformation );
     }
 
-    bottomLeftCorner = transformation * bottomLeftCorner;
-    topRightCorner = transformation * topRightCorner;
+    bottomLeftCorner = transformation * initialBottomLeftCorner;
+    topRightCorner = transformation * initialTopRightCorner;
 
     if(bottomLeftCorner.y() > topRightCorner.y()) {
         topRightCorner.y() = bottomLeftCorner.y();

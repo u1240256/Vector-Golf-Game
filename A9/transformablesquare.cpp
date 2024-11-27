@@ -3,12 +3,13 @@
 #include "GolfMath/Vector2.h"
 #include "GolfMath/Matrix2x2.h"
 #include <Box2D/Box2D.h>
-#include <stdio.h>
 
 TransformableSquare::TransformableSquare( Vector2 position, float32 width, b2World* world ) {
     // Create Square Body
     b2BodyDef squareBodyDef;
-    squareBodyDef.position.Set( position[0], position[1] );
+    this->position = position;
+
+    squareBodyDef.position.Set( position.x(), position.y() );
     squareBody = world->CreateBody( &squareBodyDef );
 
     // Create Square Shape
@@ -23,14 +24,8 @@ TransformableSquare::TransformableSquare( Vector2 position, float32 width, b2Wor
 }
 
 void TransformableSquare::applyTransformation( Matrix2x2 transformation ){
-    b2Vec2 position = squareBody->GetPosition();
-
-    Vector2 positionVector( position.x, position.y );
-    Vector2 transformedPositionVector = transformation * positionVector;
-
-    b2Vec2 transformedPosition = { transformedPositionVector[0],
-                                   transformedPositionVector[1] };
-    squareBody->SetTransform( transformedPosition, 0.0f );
+    Vector2 transformedPositionVector = transformation * position;
+    squareBody->SetTransform( transformedPositionVector.asb2Vec2(), 0.0f );
 }
 
 

@@ -16,6 +16,8 @@ public:
     QPair<Vector2, Vector2> getPosition();
 
 private:
+    Vector2 initialBottomLeftCorner;
+    Vector2 initialTopRightCorner;
     Vector2 bottomLeftCorner;
     Vector2 topRightCorner;
     std::vector<TransformableSquare*> modules;
