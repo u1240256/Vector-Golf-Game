@@ -276,15 +276,15 @@ void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 en
 }
 
 void LevelDisplayForm::drawObstacles( QPainter& painter ) {
-    for( QPair<Vector2, Vector2> obstaclePositionPair : obstaclePositions ) {
-        Vector2 topLeftCoordinate = Vector2( obstaclePositionPair.first.x(), obstaclePositionPair.second.y() );
-        Vector2 rectSize = obstaclePositionPair.second + obstaclePositionPair.first * -1;
+    for( QVector<Vector2> obstacleCornerPositions : obstacleCornerPositions ) {
+        // Vector2 topLeftCoordinate = Vector2( obstaclePositionPair[0].x(), obstaclePositionPair.second.y() );
+        // Vector2 rectSize = obstaclePositionPair.second + obstaclePositionPair.first * -1;
 
-        drawRect( painter,
-                 gridCoordinates.getGridCoordinates( topLeftCoordinate ),
-                 gridCoordinates.getGridSize( rectSize ),
-                 QPen( Qt::white ),
-                 QBrush( Qt::white ));
+        // drawRect( painter,
+        //          gridCoordinates.getGridCoordinates( topLeftCoordinate ),
+        //          gridCoordinates.getGridSize( rectSize ),
+        //          QPen( Qt::white ),
+        //          QBrush( Qt::white ));
     }
 }
 

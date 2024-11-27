@@ -42,7 +42,7 @@ class LevelDisplayForm : public QWidget
     Vector2 ballVelocity;
     Vector2 windVelocity;
 
-    QVector<QPair<Vector2, Vector2>> obstaclePositions;
+    QVector<QVector<Vector2>> obstacleCornerPositions;
 
     float waveOffset = 0.0f;
     float waveAmplitude = 0.5f;
@@ -81,7 +81,7 @@ public slots:
     /// \param goalHolePosition - Position of the goal hole.
     /// \param obstaclePositions - Positions of the obstacles.
     ///
-    void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition, QVector<QPair<Vector2,Vector2>> obstaclePositions );
+    void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition, QVector<QVector<Vector2>> obstacleCornerPositions );
 
     ///
     /// \brief updateVectorVelocityDisplay - Updates the velocities of the golf ball and wind.

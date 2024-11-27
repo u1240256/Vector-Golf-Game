@@ -32,7 +32,7 @@ public:
     Vector2 getGolfBallPosition();
     Vector2 getGoalPosition();
     ContactListener& getContactListener();
-    QVector<QPair<Vector2,Vector2>> getObstaclePositions();
+    QVector<QVector<Vector2>> getObstacleCorners();
     void setGravity( Vector2 newGravity );
     void setWind( Vector2 newWind );
     Vector2 getWindVelocity();
