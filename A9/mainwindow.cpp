@@ -16,9 +16,8 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     ui->levelDisplayLayout->addWidget( levelDisplayForm );
     connectLevelsDisplayFormAndModel( this, levelDisplayForm, levelsModel );
 
-    directionMagnitudeDisplayWidget = new directionmagnitudedisplay(this);
-    //ui->horizontalLayout_2->addWidget(directionMagnitudeDisplayWidget);
-    ui->horizontalLayout_2->insertWidget(0, directionMagnitudeDisplayWidget);
+    // directionMagnitudeDisplayWidget = new directionmagnitudedisplay(this);
+    // ui->horizontalLayout_2->insertWidget(0, directionMagnitudeDisplayWidget);
 
     connect( ui->swingButton,
              &QPushButton::clicked,
