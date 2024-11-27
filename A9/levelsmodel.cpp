@@ -58,7 +58,7 @@ void LevelsModel::setGravityOfLevel( Vector2 gravityVector ) {
 }
 
 void LevelsModel::setWindOfCurrentLevel( Vector2 windVector ) {
-    levels[ currentLevelIndex ]->setWind( windVector )
+    levels[ currentLevelIndex ]->setWind( windVector );
 }
 
 void LevelsModel::setGlobalTransformMatrixOfCurrentLevel( Matrix2x2 globalTransform ) {
