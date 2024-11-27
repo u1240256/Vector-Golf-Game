@@ -225,7 +225,7 @@ Vector2 Level::getWindVelocity() {
 
 void Level::resetGolfBallPosition() {
     golfBall->SetTransform( golfBallStartPosition.asb2Vec2(), 0 );
-    golfBall->SetLinearVelocity( Vector2( 0, 0 ).asb2Vec2() );
+    golfBall->SetLinearVelocity( 0.1 * world.GetGravity() );
 }
 
 void Level::addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition ) {

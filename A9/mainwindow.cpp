@@ -48,7 +48,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              &VectorGolfInputWidgets::globalTransformMatrixChanged,
              levelsModel,
              &LevelsModel::setGlobalTransformMatrixOfCurrentLevel );
-//    connect (ui->resetButton,&QPushButton::clicked, this, &MainWindow::onResetButtonClicked);
+    connect (ui->resetButton,&QPushButton::clicked, this, &MainWindow::onResetButtonClicked);
 
 }
 
@@ -59,6 +59,7 @@ MainWindow::~MainWindow()
 
 void MainWindow::swingIfInputsValid(){
     if( ui->mathObjectInputs->validateAllInputs() ){
+        onSwingButtonClicked();
         emit swing();
     }
 }
@@ -73,27 +74,3 @@ void MainWindow::onSwingButtonClicked() {
         levelDisplayForm->onSwingButtonClicked(); // Update the label
     }
 }
-
-
-// void MainWindow::onResetButtonClicked() {
-//         Level* level = levelsModel->getLevel(0);
-//         if (level == nullptr) {
-//             throw std::runtime_error("Invalid level index.");
-//         }
-
-//         Vector2 resetPosition(0.0f, 1.0f );
-
-//         level->resetBallPosition( resetPosition );
-
-//         level -> setGoal( Vector2( 50, 0 ) );
-
-//         level->updateWorld();
-//         Vector2 goalPosition = level->getGoalPosition();
-//         emit levelsModel->updateLevelDisplay( resetPosition, goalPosition );
-
-//         // ui->widget->setEntries(Matrix2x2(Vector2( 1, 0 ), Vector2( 0, 1 )));
-
-//         // ui->vectorInput->setEntries(Vector2( 0, 0 ));
-
-//         qDebug() << "Reset successful: Ball position and inputs cleared.";
-// }

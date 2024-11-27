@@ -36,4 +36,9 @@ void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm*
                      &LevelsModel::updateVelocities,
                      levelDisplayForm,
                      &LevelDisplayForm::updateVectorVelocityDisplay);
+
+    QObject::connect(mainWindow,
+                     &MainWindow::resetTriggered,
+                     levelDisplayForm,
+                     &LevelDisplayForm::onResetTriggered);
 }
