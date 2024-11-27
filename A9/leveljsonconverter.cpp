@@ -2,6 +2,7 @@
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QJsonArray>
 
 LevelJSONConverter::LevelJSONConverter() {}
 
@@ -14,9 +15,8 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     levelData.open(QIODevice::ReadOnly);
     QJsonDocument dataForLevel = QJsonDocument::fromJson( levelData.readAll() );
     QJsonObject jsonObject = dataForLevel.object();
-    QJsonValue gravityX = jsonObject.value("GravityX");
-    QJsonValue gravityY = jsonObject.value("GravityY");
-    levelToAdd->setGravity(Vector2(gravityX.toDouble(), gravityY.toDouble()));
+    QJsonArray gravityArray = jsonObject["Gravity"].toArray();
+    levelToAdd->setGravity(Vector2(gravityArray[0].toDouble(), gravityArray[1].toDouble()));
 
     return levelToAdd;
 }
