@@ -15,7 +15,7 @@ TransformableRect::TransformableRect( Vector2 bottomLeftCorner, Vector2 topRight
     Vector2 topLeftCorner( bottomLeftCorner.x(), bottomLeftCorner.y() + height );
     Vector2 bottomRightCorner( bottomLeftCorner.x() + width, bottomLeftCorner.y() );
 
-    initialCorners = { topLeftCorner, topRightCorner, bottomLeftCorner, bottomRightCorner };
+    initialCorners = { topLeftCorner, topRightCorner, bottomRightCorner, bottomLeftCorner };
     currentCorners = QVector< Vector2 >( initialCorners );
 
     if( abs( width - height ) < 0.01 ){
