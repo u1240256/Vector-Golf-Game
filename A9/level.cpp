@@ -160,8 +160,6 @@ void Level::setGoal(Vector2 goalLocation) {
     flag->CreateFixture(&flagFixtureDef);
 }
 
-
-
 ContactListener& Level::getContactListener() {
     return *contactListener;
 }
@@ -179,7 +177,7 @@ void Level::resetBallPosition(Vector2& position) {
 
 void Level::swingClub() {
     if ( golfBall->GetLinearVelocity().Length() == 0 ) {
-        golfBall->SetLinearVelocity((swingVector + wind).asb2Vec2());
+        golfBall->SetLinearVelocity((swingVector + wind).asb2Vec2() + 0.1 * world.GetGravity());
     }
 }
 
