@@ -68,10 +68,6 @@ void MainWindow::onResetButtonClicked() {
     emit resetBallPosition();
 }
 
-void MainWindow::onVectorChanged() {
-    emit sendCurrentVector( ui->mathObjectInputs->getSwingVector() );
-}
-
 void MainWindow::onSwingButtonClicked() {
     if (levelDisplayForm) {
         levelDisplayForm->onSwingButtonClicked(); // Update the label
