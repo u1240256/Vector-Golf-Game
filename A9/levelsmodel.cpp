@@ -16,9 +16,10 @@ LevelsModel::LevelsModel(QWidget *parent)
 {
     levels.push_back( new Level( Vector2(50, 20), Vector2(4, 1) ) );
     levels[0]->addObstacle( Vector2( 10,0 ), Vector2( 15,10 ) );
-    //levels[0]->setGravity( Vector2 ( -1, 0 ) );
-    levels[0]->setWind( Vector2 ( -3, 3 ) );
-    currentLevelIndex = 0;
+
+    levels.push_back( new Level( Vector2(0, 10), Vector2(50, 10)));
+    levels[1]->addObstacle( Vector2(48, 0), Vector2( 52, 9));
+    currentLevelIndex = 1;
 }
 
 void LevelsModel::updateWorld() {
