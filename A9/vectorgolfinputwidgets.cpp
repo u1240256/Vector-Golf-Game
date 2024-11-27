@@ -9,6 +9,9 @@ VectorGolfInputWidgets::VectorGolfInputWidgets(QWidget *parent)
 {
     ui->setupUi(this);
     enableBasicSwingVector();
+    enableGravityVector();
+    enableWindVector();
+    enableGlobalTransformMatrix();
 
     connect( ui->gravityVectorInput,
              &Vector2Input::vectorContentsChanged,

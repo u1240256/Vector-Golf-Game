@@ -15,8 +15,8 @@ Matrix2x2Input::Matrix2x2Input( QWidget* parent )
     entryInputs.at( 1 ).at( 0 ) = ui->entry21Input;
     entryInputs.at( 1 ).at( 1 ) = ui->entry22Input;
 
-    entryChangedSinceCached.at( 0 ).fill( false );
-    entryChangedSinceCached.at( 1 ).fill( false );
+    entryChangedSinceCached.at( 0 ).fill( true );
+    entryChangedSinceCached.at( 1 ).fill( true );
     cachedEntries.at( 0 ).fill( 0.0 );
     cachedEntries.at( 1 ).fill( 0.0 );
 

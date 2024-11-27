@@ -54,7 +54,7 @@ public:
     /// \param initialMatrixEntries - The initial entries of the editable matrix input. All entries
     ///        are zero by default.
     ///
-    void enableLinearTransformSwingVector( Vector2 vector, Matrix2x2 initialMatrixEntries = Matrix2x2( Vector2( 0 , 0 ), Vector2( 0, 0 ) ) );
+    void enableLinearTransformSwingVector( Vector2 vector, Matrix2x2 initialMatrixEntries = Matrix2x2( Vector2( 1, 0 ), Vector2( 0, 1 ) ) );
 
     ///
     /// \brief enableGravityVector - Displays a vector input associated with gravity.
@@ -121,7 +121,7 @@ public:
     /// \param initialEntries - The initial entries of the global transform matrix input.
     ///        All entries are zero by default.
     ///
-    void enableGlobalTransformMatrix( bool isEditable = true, Matrix2x2 initialEntries = Matrix2x2( Vector2( 0 , 0 ), Vector2( 0, 0 ) ) );
+    void enableGlobalTransformMatrix( bool isEditable = true, Matrix2x2 initialEntries = Matrix2x2( Vector2( 1, 0 ), Vector2( 0, 1 ) ) );
 
     ///
     /// \brief disableGlobalTransformMatrix - Removes the global transform matrix
