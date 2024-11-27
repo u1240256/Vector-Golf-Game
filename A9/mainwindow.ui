@@ -47,6 +47,13 @@
             </property>
            </widget>
           </item>
+          <item>
+           <widget class="QPushButton" name="selectLevelButton">
+            <property name="text">
+             <string> Select Level</string>
+            </property>
+           </widget>
+          </item>
          </layout>
         </item>
        </layout>
@@ -68,7 +75,7 @@
      <x>0</x>
      <y>0</y>
      <width>839</width>
-     <height>26</height>
+     <height>24</height>
     </rect>
    </property>
   </widget>
