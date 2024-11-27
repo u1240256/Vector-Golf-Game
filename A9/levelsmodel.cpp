@@ -14,28 +14,27 @@
 LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
 {
-    levels.push_back( new Level() );
+    levels.push_back( new Level( Vector2(50, 20), Vector2(4, 1) ) );
     levels[0]->addObstacle( Vector2( 10,0 ), Vector2( 15,10 ) );
     //levels[0]->setGravity( Vector2 ( -1, 0 ) );
     levels[0]->setWind( Vector2 ( -3, 3 ) );
-    levels[0]->setGoal( Vector2 ( 4, 1 ) );
     currentLevelIndex = 0;
 }
 
-void LevelsModel::updateWorld( int levelIndex ) {
-    levels[levelIndex]->updateWorld();
-    emit updateLevelDisplay( levels[levelIndex]->getGolfBallPosition(), levels[levelIndex]->getGoalPosition(), emit levels[levelIndex]->getObstaclePositions() );
+void LevelsModel::updateWorld() {
+    levels[ currentLevelIndex ]->updateWorld();
+    emit updateLevelDisplay( levels[ currentLevelIndex ]->getGolfBallPosition(), levels[ currentLevelIndex ]->getGoalPosition(), emit levels[ currentLevelIndex ]->getObstaclePositions() );
 
     bool isPreview;
     Vector2 golfBallVelocity = levels[ currentLevelIndex ]->getGolfBallVelocity( isPreview );
     emit updateVelocities( isPreview, golfBallVelocity, levels[ currentLevelIndex ]->getWindVelocity() );
 
-    if( levels[levelIndex]->getContactListener().checkLevelCompleted() ) {
+    if( levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
         emit levelCompleted();
         emit ballEnteredHole();
     }
 
-    if(levelIndex == 0) {
+    if(currentLevelIndex == 0) {
         emit onlyEnableInputVector();
     }
 }

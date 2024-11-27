@@ -28,7 +28,6 @@ class Level
 
 public:
     Level( Vector2 golfBallStartPos = Vector2( 50, 20 ), Vector2 goalPos = Vector2( 1, 1 ) );
-    void setGoal( Vector2 goalLocation );
     void updateWorld();
     Vector2 getGolfBallPosition();
     Vector2 getGoalPosition();
@@ -49,6 +48,8 @@ public slots:
 
 private:
     bool levelCompleted = false;
+
+    void setGoal( Vector2 goalLocation );
 };
 
 #endif // LEVEL_H

@@ -23,7 +23,7 @@ public:
     Level* getLevel( int index );
 
 public slots:
-    void updateWorld( int levelIndex );
+    void updateWorld();
 
     void hitBall();
 
