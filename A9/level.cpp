@@ -171,6 +171,7 @@ void Level::resetBallPosition(Vector2& position) {
         golfBall->SetAngularVelocity( 0.0f );
     }
 
+    qDebug() << "Ball position reset to:" << position.x() << "," << position.y();
 
 }
 
