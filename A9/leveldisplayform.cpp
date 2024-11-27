@@ -277,6 +277,11 @@ void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 en
     painter.drawPolygon( arrowTip );
 }
 
+void LevelDisplayForm::levelCompleted() {
+  //  qDebug() << "Level Completed";
+ //   timer.stop();
+}
+
 void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition ) {
     // this->ballPosition = golfBallPosition;
     // this->goalPosition = goalHolePosition;
@@ -292,15 +297,6 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
     ui->BallPositionLabel->setText(positionText);
 }
 
-void LevelDisplayForm::onSwingButtonClicked(){
-    if( !ballInHole ){
-    swingCount += 1;
-    }
-    qDebug()<< "I came here and swing count is:" << swingCount;
-    ui->SwingCountLabel->setText( "Swings: " + QString::number(swingCount));
-
-}
-
 void LevelDisplayForm::onResetTriggered() {
     if( !ballInHole ){
         swingCount = 0;
@@ -310,9 +306,13 @@ void LevelDisplayForm::onResetTriggered() {
 }
 
 
-void LevelDisplayForm::levelCompleted() {
-  //  qDebug() << "Level Completed";
- //   timer.stop();
+void LevelDisplayForm::onSwingButtonClicked(){
+    if( !ballInHole ){
+        swingCount += 1;
+    }
+    qDebug()<< "I came here and swing count is:" << swingCount;
+    ui->SwingCountLabel->setText( "Swings: " + QString::number(swingCount));
+
 }
 
 void LevelDisplayForm::updateVectorVelocityDisplay( Vector2 golfBallVelocity, Vector2 windVelocity ) {
