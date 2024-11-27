@@ -11,40 +11,85 @@
 #define LEVEL_H
 
 #include "GolfMath/Vector2.h"
+#include "GolfMath/Matrix2x2.h"
 #include "contactlistener.h"
 #include "transformablerect.h"
 
+enum class TransformationMode {
+    Basic,
+    Combo,
+    Transform
+};
+
+class WidgetSettings {
+    bool visible = false;
+    bool editable = false;
+
+public:
+    WidgetSettings() {}
+    WidgetSettings( bool visible, bool editable ) : visible(visible), editable(editable) {}
+
+    bool isVisible() { return visible; }
+    bool isEditable() { return editable; }
+};
+
 class Level
 {
-    Vector2 wind;
+    // Information about the level.
+    TransformationMode transformMode;
+    WidgetSettings gravityWidget;
+    WidgetSettings windWidget;
+    WidgetSettings gloablTransformWidget;
+
     Vector2 golfBallStartPosition;
+    Vector2 flagPosition;
+    Vector2 wind;
+    Matrix2x2 globalTransform;
+
+    QVector<TransformableRect*> obstacles;
+
+    QString levelTitle;
+    QString levelDescription;
+
+    // Storage of simulation objects.
     b2World world;
     b2Body* golfBall;
     b2Body* goal;
     ContactListener* contactListener;
-    QVector<TransformableRect*> obstacles;
     b2Body* flag; // The golf goal
     Vector2 swingVector;
 
 public:
     Level( Vector2 golfBallStartPos = Vector2( 50, 20 ), Vector2 goalPos = Vector2( 1, 1 ) );
+
     void updateWorld();
+
     Vector2 getGolfBallPosition();
+    Vector2 getGolfBallVelocity( bool& isPreview );
     Vector2 getGoalPosition();
-    ContactListener& getContactListener();
+    Vector2 getWindVelocity();
+    Vector2 getGravity();
+    Vector2 getGlobalTransformation();
     QVector<QVector<Vector2>> getObstacleCorners();
+    ContactListener& getContactListener();
+
+    WidgetSettings getGravityProperties();
+    WidgetSettings getWindProperties();
+    WidgetSettings getGlobalTransformationProperties();
+
+    void setGolfBallVelocity( Vector2 golfBallVelocity );
     void setGravity( Vector2 newGravity );
     void setWind( Vector2 newWind );
-    Vector2 getWindVelocity();
+    void setGlobalTransform( Matrix2x2 globalTransform );
+    void addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition );
+
+    void setGravityProperties( bool isVisible, bool isEditable );
+    void setWindProperties( bool isVisible, bool isEditable );
+    void setGlobalTransformProperties( bool isVisible, bool isEditable );
+
     void swingClub();
     void resetGolfBallPosition();
-    Vector2 getGolfBallVelocity( bool& isPreview );
-    void resetBallPosition( Vector2& position );
-    void addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition );
-    void setGlobalTransform( Matrix2x2 globalTransform );
 
-public slots:
-    void setGolfBallVelocity( Vector2 golfBallVelocity );
 
 private:
     bool levelCompleted = false;

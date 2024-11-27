@@ -46,12 +46,8 @@ void LevelsModel::hitBall() {
     levels[ currentLevelIndex ]->swingClub();
 }
 
-Level* LevelsModel::getLevel(int index) {
+void LevelsModel::loadLevel(int index) {
     currentLevelIndex = index;
-    if (index >= 0 && index < levels.size()) {
-        return levels[ currentLevelIndex ];  // Return the level at the given index
-    }
-    return nullptr;  // Return nullptr if the index is invalid
 }
 
 void LevelsModel::incrementSwings() {
