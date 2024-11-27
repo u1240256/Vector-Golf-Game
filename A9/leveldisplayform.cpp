@@ -252,6 +252,21 @@ QRectF LevelDisplayForm::drawEllipse( QPainter& painter, Vector2 center, Vector2
     return ellipse;
 }
 
+QPolygonF LevelDisplayForm::drawPolygon( QPainter& painter, QVector<Vector2> points, QPen style, QBrush fill ) {
+    painter.setPen( style );
+    painter.setBrush( fill );
+
+    QPolygonF polygon;
+
+    for( Vector2 point : points ) {
+        polygon << QPointF( point.x(), point.y() );
+    }
+
+    painter.drawPolygon(polygon);
+
+    return polygon;
+}
+
 void LevelDisplayForm::drawText( QPainter& painter, Vector2 point, QString text, QPen style ) {
     painter.setPen( style );
 
@@ -276,22 +291,22 @@ void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 en
 }
 
 void LevelDisplayForm::drawObstacles( QPainter& painter ) {
-    for( QVector<Vector2> obstacleCornerPositions : obstacleCornerPositions ) {
-        // Vector2 topLeftCoordinate = Vector2( obstaclePositionPair[0].x(), obstaclePositionPair.second.y() );
-        // Vector2 rectSize = obstaclePositionPair.second + obstaclePositionPair.first * -1;
-
-        // drawRect( painter,
-        //          gridCoordinates.getGridCoordinates( topLeftCoordinate ),
-        //          gridCoordinates.getGridSize( rectSize ),
-        //          QPen( Qt::white ),
-        //          QBrush( Qt::white ));
+    for( QVector<Vector2> singleObstacleCornerPositions : obstacleCornerPositions ) {
+        QVector<Vector2> scaledObstacleCornerPositions;
+        for ( Vector2 corner : singleObstacleCornerPositions ) {
+            scaledObstacleCornerPositions.push_back( gridCoordinates.getGridCoordinates( corner ) );
+        }
+        drawPolygon( painter,
+                 scaledObstacleCornerPositions,
+                 QPen( Qt::white ),
+                 QBrush( Qt::white ));
     }
 }
 
-void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition, QVector<QPair<Vector2, Vector2>> obstacles ) {
+void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition, QVector<QVector<Vector2>> obstacleCornerPositions ) {
     this->ballPosition = golfBallPosition;
     this->goalPosition = goalHolePosition;
-    this->obstaclePositions = obstacles;
+    this->obstacleCornerPositions = obstacleCornerPositions;
     if (!ballInHole) {
         this->ballPosition = golfBallPosition;
     }

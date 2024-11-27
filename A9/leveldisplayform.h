@@ -201,6 +201,16 @@ private:
     QRectF drawEllipse( QPainter& painter, Vector2 center, Vector2 radii, QPen style, QBrush fill );
 
     ///
+    /// \brief drawPolygon
+    /// \param painter
+    /// \param points
+    /// \param style
+    /// \param fill
+    /// \return
+    ///
+    QPolygonF drawPolygon( QPainter& painter, QVector<Vector2> points, QPen style, QBrush fill );
+
+    ///
     /// \brief drawText - Draw text starting at the given point.
     /// \param painter
     /// \param point - Point to start drawing text.
