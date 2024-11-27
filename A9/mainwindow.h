@@ -30,6 +30,7 @@ private slots:
 signals:
     void resetBallPosition();
     void swing();
+    void resetTriggered();
 
 private:
     Ui::MainWindow *ui;
