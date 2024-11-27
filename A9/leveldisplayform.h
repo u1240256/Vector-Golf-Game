@@ -55,6 +55,7 @@ private:
     Ui::LevelDisplayForm *ui;
     QTimer timer;
     int gridSize;
+    int swingCount;
     bool isPreviewVector;
 
     Vector2 ballPosition;
@@ -63,8 +64,6 @@ private:
     Vector2 windVelocity;
 
     Vector2 currentlyEnteredVector;
-
-    int swingCount;
 
     void drawGoal( QPainter& painter );
     void drawGrid( QPainter& painter, int levelHeight, int levelWidth );
