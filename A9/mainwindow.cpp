@@ -48,6 +48,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              &VectorGolfInputWidgets::globalTransformMatrixChanged,
              levelsModel,
              &LevelsModel::setGlobalTransformMatrixOfCurrentLevel );
+//    connect (ui->resetButton,&QPushButton::clicked, this, &MainWindow::onResetButtonClicked);
 
 }
 
