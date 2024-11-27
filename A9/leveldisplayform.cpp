@@ -34,17 +34,10 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
 
     gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), 30);
 
-    //std::srand(static_cast<unsigned int>(std::time(nullptr)));
     QObject::connect(&timer,
                      &QTimer::timeout,
                      this,
                      [this]{
-                        // if (ballInHole && ballSinkProgress < 1.0f) {
-                        //     // Adjust the increment for desired speed
-                        //     ballSinkProgress += 0.05f;
-                        //     //qDebug() << "Updating ballSinkProgress:" << ballSinkProgress;
-                        // }
-
                         float deltaTime = timer.interval() / 1000.0f;  // Convert milliseconds to seconds
                         updateParticles(deltaTime);
                         emit updateWorld(); update(); });
