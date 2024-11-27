@@ -29,10 +29,10 @@ public:
 
     void paintEvent(QPaintEvent* paintEvent);
 
-    void onSwingButtonClicked();
-
 public slots:
     void onResetTriggered();
+
+    void onSwingButtonClicked();
 
     void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition );
 
