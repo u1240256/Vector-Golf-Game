@@ -269,7 +269,6 @@ QPolygonF LevelDisplayForm::drawPolygon( QPainter& painter, QVector<Vector2> poi
 
 void LevelDisplayForm::drawText( QPainter& painter, Vector2 point, QString text, QPen style ) {
     painter.setPen( style );
-
     painter.drawText( QPoint( point.x(), point.y() ), text );
 }
 
