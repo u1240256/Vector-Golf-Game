@@ -26,7 +26,7 @@ LevelsModel::LevelsModel(QWidget *parent)
 
 void LevelsModel::updateWorld() {
     levels[ currentLevelIndex ]->updateWorld();
-    emit updateLevelDisplay( levels[ currentLevelIndex ]->getGolfBallPosition(), levels[ currentLevelIndex ]->getGoalPosition(), emit levels[ currentLevelIndex ]->getObstaclePositions() );
+    emit updateLevelDisplay( levels[ currentLevelIndex ]->getGolfBallPosition(), levels[ currentLevelIndex ]->getGoalPosition(), emit levels[ currentLevelIndex ]->getObstacleCorners() );
 
     bool isPreview;
     Vector2 golfBallVelocity = levels[ currentLevelIndex ]->getGolfBallVelocity( isPreview );

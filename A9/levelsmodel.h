@@ -45,7 +45,7 @@ public slots:
     void incrementSwings();
 
 signals:
-    void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition, QVector<QPair<Vector2,Vector2>> obstaclePositions );
+    void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition, QVector<QVector<Vector2>> obstacleCornerPositions );
     void levelCompleted();
     void updateVelocities( bool isPreview, Vector2 golfBallVelocity, Vector2 windVelocity );
     void onlyEnableInputVector();
