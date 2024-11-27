@@ -316,6 +316,23 @@ void LevelDisplayForm::levelCompleted() {
  //   timer.stop();
 }
 
+void LevelDisplayForm::onResetTriggered() {
+    if( !ballInHole ){
+        swingCount = 0;
+        ui->SwingCountLabel->setText("Swings: " + QString::number(swingCount));
+        qDebug() << "Swing counter reset.";
+    }
+}
+
+void LevelDisplayForm::onSwingButtonClicked(){
+    if( !ballInHole ){
+        swingCount += 1;
+    }
+    qDebug()<< "I came here and swing count is:" << swingCount;
+    ui->SwingCountLabel->setText( "Swings: " + QString::number(swingCount));
+
+}
+
 void LevelDisplayForm::updateVectorVelocityDisplay( bool isPreview, Vector2 golfBallVelocity, Vector2 windVelocity ) {
     if (!ballInHole) {
         isPreviewVector = isPreview;
