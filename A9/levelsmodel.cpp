@@ -66,7 +66,6 @@ void LevelsModel::resetBallPosition() {
     levels[ currentLevelIndex ]->resetGolfBallPosition();
     }
     emit updateSwingCount( swingCount );
-   // levels[ currentLevelIndex ]->resetGolfBallPosition();
 }
 
 void LevelsModel::setGravityOfCurrentLevel( Vector2 gravityVector ) {
