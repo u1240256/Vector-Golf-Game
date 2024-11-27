@@ -33,6 +33,7 @@ signals:
     void resetBallPosition();
     void swing();
     void resetTriggered();
+    void swingButtonClicked();
 
 private:
     Ui::MainWindow *ui;

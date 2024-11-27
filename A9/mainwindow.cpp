@@ -48,7 +48,9 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              &VectorGolfInputWidgets::globalTransformMatrixChanged,
              levelsModel,
              &LevelsModel::setGlobalTransformMatrixOfCurrentLevel );
-    connect (ui->resetButton,&QPushButton::clicked, this, &MainWindow::onResetButtonClicked);
+    connect (ui->resetButton,&QPushButton::clicked,
+            this,
+            &MainWindow::onResetButtonClicked);
 
 }
 
@@ -65,12 +67,9 @@ void MainWindow::swingIfInputsValid(){
 }
 
 void MainWindow::onResetButtonClicked() {
-    emit resetTriggered();
     emit resetBallPosition();
 }
 
 void MainWindow::onSwingButtonClicked() {
-    if (levelDisplayForm) {
-        levelDisplayForm->onSwingButtonClicked(); // Update the label
-    }
+    emit swingButtonClicked();
 }

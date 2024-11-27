@@ -19,7 +19,9 @@ LevelsModel::LevelsModel(QWidget *parent)
 
     levels.push_back( new Level( Vector2(0, 10), Vector2(50, 10)));
     levels[1]->addObstacle( Vector2(48, 0), Vector2( 52, 9));
-    currentLevelIndex = 1;
+    currentLevelIndex = 0;
+
+    swingCount = 0;
 }
 
 void LevelsModel::updateWorld() {
@@ -52,7 +54,14 @@ Level* LevelsModel::getLevel(int index) {
     return nullptr;  // Return nullptr if the index is invalid
 }
 
+void LevelsModel::incrementSwings() {
+    swingCount++;
+    emit updateSwingCount( swingCount );
+}
+
 void LevelsModel::resetBallPosition() {
+    swingCount = 0;
+    emit updateSwingCount( swingCount );
     levels[ currentLevelIndex ]->resetGolfBallPosition();
 }
 

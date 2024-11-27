@@ -18,6 +18,11 @@
 class LevelsModel : public QWidget
 {
     Q_OBJECT
+
+    QVector<Level*> levels;
+    int currentLevelIndex;
+    int swingCount;
+
 public:
     explicit LevelsModel(QWidget *parent = nullptr);
     Level* getLevel( int index );
@@ -37,16 +42,15 @@ public slots:
 
     void setSwingVector( Vector2 swingVector );
 
+    void incrementSwings();
+
 signals:
     void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition, QVector<QPair<Vector2,Vector2>> obstaclePositions );
     void levelCompleted();
     void updateVelocities( bool isPreview, Vector2 golfBallVelocity, Vector2 windVelocity );
     void onlyEnableInputVector();
     void ballEnteredHole();
-
-private:
-    QVector<Level*> levels;
-    int currentLevelIndex;
+    void updateSwingCount( int swingCount );
 };
 
 #endif // LEVELSMODEL_H

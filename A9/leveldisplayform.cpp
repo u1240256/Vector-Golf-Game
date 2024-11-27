@@ -47,7 +47,7 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
 
                         float deltaTime = timer.interval() / 1000.0f;  // Convert milliseconds to seconds
                         updateParticles(deltaTime);
-                        emit updateWorld(); update(); emit updateVectors(); });
+                        emit updateWorld(); update(); });
 
     timer.start( 10 );
 }
@@ -90,19 +90,21 @@ void LevelDisplayForm::drawGrid( QPainter& painter ) {
     // Horizontal lines
     for ( int i = 0; i <= levelHeight ; i++ ) {
         painter.setOpacity(0.2);
-        if ( i % 4 == 0 && i > 0 ) {
+        if ( i % 4 == 0 ) {
             painter.setOpacity(1);
-            drawText( painter,
-                     gridCoordinates.getGridCoordinates( Vector2( -1, i - 0.5 ) ),
-                     QString::number( i ),
-                     QPen(Qt::white) );
+            if ( i > 0 ) {
+                drawText( painter,
+                         gridCoordinates.getGridCoordinates( Vector2( -1, i - 0.5 ) ),
+                         QString::number( i ),
+                         QPen(Qt::white) );
+            }
+
         }
 
         drawLine( painter,
                  gridCoordinates.getGridCoordinates( Vector2( 0, i ) ),
                  gridCoordinates.getGridCoordinates( Vector2( levelWidth, i ) ),
-                 QPen(Qt::white),
-                 Qt::transparent );
+                 QPen(Qt::white) );
 
 
     }
@@ -121,8 +123,7 @@ void LevelDisplayForm::drawGrid( QPainter& painter ) {
         drawLine( painter,
                  gridCoordinates.getGridCoordinates( Vector2( j, 0 ) ),
                 gridCoordinates.getGridCoordinates( Vector2( j, levelHeight ) ),
-                 QPen(Qt::white),
-                 Qt::transparent );
+                 QPen(Qt::white) );
 
 
     }
@@ -214,9 +215,8 @@ void LevelDisplayForm::drawVelocity( QPainter& painter ) {
 
 }
 
-QLineF LevelDisplayForm::drawLine( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill ) {
+QLineF LevelDisplayForm::drawLine( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style) {
     painter.setPen( style );
-    painter.setBrush( fill );
 
     QLineF line = QLineF( startPt.x(), startPt.y(), endPt.x(), endPt.y() );
 
@@ -266,7 +266,7 @@ void LevelDisplayForm::drawText( QPainter& painter, Vector2 point, QString text,
 }
 
 void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill ) {
-    QLineF arrowLine = drawLine( painter, startPt, endPt, style, fill );
+    QLineF arrowLine = drawLine( painter, startPt, endPt, style );
     QLineF perpendicularLine = arrowLine.normalVector();
     perpendicularLine.setLength( 5 );
 
@@ -316,17 +316,7 @@ void LevelDisplayForm::levelCompleted() {
  //   timer.stop();
 }
 
-void LevelDisplayForm::onResetTriggered() {
-    if( !ballInHole ){
-        swingCount = 0;
-        ui->SwingCountLabel->setText("Swings: " + QString::number(swingCount));
-    }
-}
-
-void LevelDisplayForm::onSwingButtonClicked(){
-    if( !ballInHole ){
-        swingCount += 1;
-    }
+void LevelDisplayForm::updateSwingLabel( int swingCount ) {
     ui->SwingCountLabel->setText( "Swings: " + QString::number(swingCount));
 
 }

@@ -38,7 +38,12 @@ void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm*
                      &LevelDisplayForm::updateVectorVelocityDisplay);
 
     QObject::connect(mainWindow,
-                     &MainWindow::resetTriggered,
+                     &MainWindow::swingButtonClicked,
+                     levelsModel,
+                     &LevelsModel::incrementSwings);
+
+    QObject::connect(levelsModel,
+                     &LevelsModel::updateSwingCount,
                      levelDisplayForm,
-                     &LevelDisplayForm::onResetTriggered);
+                     &LevelDisplayForm::updateSwingLabel);
 }
