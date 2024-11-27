@@ -32,6 +32,8 @@ public:
     void onSwingButtonClicked();
 
 public slots:
+    void onResetTriggered();
+
     void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition );
 
     void updateVectorVelocityDisplay( Vector2 golfBallVelocity, Vector2 windVelocity );
@@ -45,9 +47,6 @@ public slots:
     void updateParticles(float deltaTime);
 
     void emitParticle();
-
-    void onResetTriggered();
-
 signals:
     void updateWorld( int levelIndex );
     void updateVectors();
