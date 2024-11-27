@@ -8,15 +8,17 @@
 #include "iostream"
 
 TransformableRect::TransformableRect( Vector2 bottomLeftCorner, Vector2 topRightCorner, b2World* world )
-    : initialBottomLeftCorner( bottomLeftCorner)
-    , initialTopRightCorner( topRightCorner )
-    , bottomLeftCorner( bottomLeftCorner )
-    , topRightCorner( topRightCorner )
 {
-    float32 width = topRightCorner[ 0 ] - bottomLeftCorner[ 0 ];
-    float32 height = topRightCorner[ 1 ] - bottomLeftCorner[ 1 ];
+    float32 width = topRightCorner.x() - bottomLeftCorner.x();
+    float32 height = topRightCorner.y() - bottomLeftCorner.y();
 
-    if( abs( width - height ) < 0.001 ){
+    Vector2 topLeftCorner( bottomLeftCorner.x(), bottomLeftCorner.y() + height );
+    Vector2 bottomRightCorner( bottomLeftCorner.x() + width, bottomLeftCorner.y() );
+
+    initialCorners = { topLeftCorner, topRightCorner, bottomLeftCorner, bottomRightCorner };
+    currentCorners = QVector< Vector2 >( initialCorners );
+
+    if( abs( width - height ) < 0.01 ){
         // If difference between width and height is negligable, make square
         createSquare( bottomLeftCorner, width, world );
     }
@@ -31,19 +33,19 @@ TransformableRect::TransformableRect( Vector2 bottomLeftCorner, Vector2 topRight
 void TransformableRect::createSquare( Vector2 bottomLeftCorner, float32 width, b2World* world ){
     std::cout << "Creating Square with width: " << width;
     float32 halfWidth = width / 2;
-    float32 squareCenterX = bottomLeftCorner[ 0 ] + halfWidth;
-    float32 squareCenterY = bottomLeftCorner[ 1 ] + halfWidth;
+    float32 squareCenterX = bottomLeftCorner.x() + halfWidth;
+    float32 squareCenterY = bottomLeftCorner.y() + halfWidth;
     createModule( squareCenterX, squareCenterY, width, world );
 }
 
 void TransformableRect::createVerticalRect( Vector2 bottomLeftCorner, Vector2 topRightCorner, b2World* world ){
-    float32 width = topRightCorner[ 0 ] - bottomLeftCorner[ 0 ];
+    float32 width = topRightCorner.x() - bottomLeftCorner.x();
     std::cout << "Creating Vertical Rectangle with width: " << width;
     float32 halfWidth = width / 2;
 
-    float32 rectCenterX = bottomLeftCorner[ 0 ] + halfWidth;
-    float32 lastModuleY = topRightCorner[ 1 ] - halfWidth;
-    float32 currentModuleY = bottomLeftCorner[ 1 ] + halfWidth;
+    float32 rectCenterX = bottomLeftCorner.x() + halfWidth;
+    float32 lastModuleY = topRightCorner.y() - halfWidth;
+    float32 currentModuleY = bottomLeftCorner.y() + halfWidth;
 
     while( currentModuleY < lastModuleY ){
         createModule( rectCenterX, currentModuleY, width, world );
@@ -55,13 +57,13 @@ void TransformableRect::createVerticalRect( Vector2 bottomLeftCorner, Vector2 to
 }
 
 void TransformableRect::createHorizontalRect( Vector2 bottomLeftCorner, Vector2 topRightCorner, b2World* world ){
-    float32 height = topRightCorner[ 1 ] - bottomLeftCorner[ 1 ];
+    float32 height = topRightCorner.y() - bottomLeftCorner.y();
     std::cout << "Creating Horizontal Rectangle with height: " << height;
     float32 halfHeight = height / 2;
 
-    float32 rectCenterY = bottomLeftCorner[ 1 ] + halfHeight;
-    float32 lastModuleX = topRightCorner[ 0 ] - halfHeight;
-    float32 currentModuleX = bottomLeftCorner[ 0 ] + halfHeight;
+    float32 rectCenterY = bottomLeftCorner.y() + halfHeight;
+    float32 lastModuleX = topRightCorner.x() - halfHeight;
+    float32 currentModuleX = bottomLeftCorner.x() + halfHeight;
 
     while( currentModuleX < lastModuleX ){
         createModule( currentModuleX, rectCenterY, height, world );
@@ -83,20 +85,13 @@ void TransformableRect::applyTransformation( Matrix2x2 transformation ){
         module->applyTransformation( transformation );
     }
 
-    bottomLeftCorner = transformation * initialBottomLeftCorner;
-    topRightCorner = transformation * initialTopRightCorner;
-
-    if(bottomLeftCorner.y() > topRightCorner.y()) {
-        topRightCorner.y() = bottomLeftCorner.y();
-    }
-
-    if(bottomLeftCorner.x() > topRightCorner.x()) {
-        topRightCorner.x() = bottomLeftCorner.x();
+    for( int i = 0; i < 4; ++i ){
+        currentCorners[ i ] = transformation * initialCorners[ i ];
     }
 }
 
-QPair<Vector2, Vector2> TransformableRect::getPosition(){
-    return QPair<Vector2, Vector2>( bottomLeftCorner, topRightCorner );
+QVector< Vector2 > TransformableRect::getCorners(){
+    return currentCorners;
 }
 
 TransformableRect::~TransformableRect(){
