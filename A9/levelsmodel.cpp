@@ -60,9 +60,13 @@ void LevelsModel::incrementSwings() {
 }
 
 void LevelsModel::resetBallPosition() {
+    if( !levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
+
     swingCount = 0;
-    emit updateSwingCount( swingCount );
     levels[ currentLevelIndex ]->resetGolfBallPosition();
+    }
+    emit updateSwingCount( swingCount );
+   // levels[ currentLevelIndex ]->resetGolfBallPosition();
 }
 
 void LevelsModel::setGravityOfCurrentLevel( Vector2 gravityVector ) {
