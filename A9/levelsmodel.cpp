@@ -64,7 +64,7 @@ void LevelsModel::setWindOfCurrentLevel( Vector2 windVector ) {
 }
 
 void LevelsModel::setGlobalTransformMatrixOfCurrentLevel( Matrix2x2 globalTransform ) {
-    levels[ currentLevelIndex ]->setGlobalTransform( globalTransform );
+    // levels[ currentLevelIndex ]->setGlobalTransform( globalTransform );
 }
 
 void LevelsModel::setSwingVector( Vector2 swingVector ) {
