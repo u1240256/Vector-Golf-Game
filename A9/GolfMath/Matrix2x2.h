@@ -39,6 +39,12 @@ public:
     Matrix2x2 operator*( Matrix2x2& operand );
 
     ///
+    /// \brief determinant - Returns the determinant of the matrix.
+    /// \return ad - bc
+    ///
+    float determinant();
+
+    ///
     /// \brief operator << - Output matrix to QDebug.
     /// \param debug - QDebug to output to.
     /// \param matrix2x2 - Matrix to output.

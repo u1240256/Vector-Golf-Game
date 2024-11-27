@@ -42,6 +42,10 @@ Matrix2x2 Matrix2x2::transpose() {
     return Matrix2x2( rowOne, rowTwo );
 }
 
+float Matrix2x2::determinant() {
+    return rows[ 0 ][ 0 ] * rows[ 1 ][ 1 ] - rows[ 0 ][ 1 ] * rows[ 1 ][ 0 ];
+}
+
 QDebug operator<<( QDebug debug, Matrix2x2& matrix2x2 ) {
     QDebugStateSaver saver( debug );
     debug.nospace() << '[' << matrix2x2[ 0 ] << ", " << matrix2x2[ 1 ] << ']';
