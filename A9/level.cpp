@@ -193,12 +193,12 @@ Vector2 Level::getGolfBallVelocity( bool& isPreview ) {
 }
 
 QVector<QVector<Vector2>> Level::getObstacleCorners() {
-    QVector<QPair<Vector2,Vector2>> obstaclePositions;
+    QVector<QVector<Vector2>> obstacleCornerPositions;
     for(TransformableRect* obstacle : obstacles ) {
-        obstaclePositions.push_back(obstacle->getPosition() );
+        obstacleCornerPositions.push_back( obstacle->getCorners() );
     }
 
-    return obstaclePositions;
+    return obstacleCornerPositions;
 }
 
 void Level::setGravity( Vector2 newGravity ) {
