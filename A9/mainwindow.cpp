@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "vectoriousgolfconnections.h"
+#include "selectlevel.h"
 
 #include <QMessageBox>
 #include <QLabel>
@@ -11,6 +12,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     , ui(new Ui::MainWindow)
     , levelDisplayForm(levelDisplayForm)
     , levelsModel(levelsModel)
+    , selectLevelDialog(nullptr)
 {
     ui->setupUi(this);
     ui->levelDisplayLayout->addWidget( levelDisplayForm );
@@ -50,6 +52,9 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     connect (ui->resetButton,&QPushButton::clicked,
             this,
             &MainWindow::onResetButtonClicked);
+    connect ( ui-> selectLevelButton,&QPushButton::clicked,
+            this,
+            &MainWindow::onSelectButtonClicked);
 
 }
 
@@ -71,4 +76,14 @@ void MainWindow::onResetButtonClicked() {
 
 void MainWindow::onSwingButtonClicked() {
     emit swingButtonClicked();
+}
+
+void MainWindow::onSelectButtonClicked(){
+    if (!selectLevelDialog) {
+        qDebug() << "Creating SelectLevel dialog";
+        selectLevelDialog = new SelectLevel(this);
+    } else {
+        qDebug() << "SelectLevel dialog already created";
+    }
+    selectLevelDialog->exec();
 }

@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include "leveldisplayform.h"
 #include "levelsmodel.h"
+#include "selectlevel.h"
 #include "directionmagnitudedisplay.h"
 
 #include "vector2input.h"
@@ -26,7 +27,7 @@ public:
 private slots:
     void onResetButtonClicked();
     void swingIfInputsValid();
-
+    void onSelectButtonClicked();
     void onSwingButtonClicked();
 
 signals:
@@ -40,5 +41,6 @@ private:
     directionmagnitudedisplay *directionMagnitudeDisplayWidget;
     LevelDisplayForm* levelDisplayForm;
     LevelsModel* levelsModel;
+    SelectLevel* selectLevelDialog;
 };
 #endif // MAINWINDOW_H
