@@ -31,6 +31,8 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              &LevelsModel::hitBall );
 
     connect(levelsModel, &LevelsModel::ballEnteredHole, levelDisplayForm, &LevelDisplayForm::onBallEnteredHole);
+    connect(ui->resetButton, &QPushButton::clicked, this, &MainWindow::resetTriggered);
+    connect(this, &MainWindow::resetTriggered, levelDisplayForm, &LevelDisplayForm::onResetTriggered);
 
     connect( ui->mathObjectInputs,
              &VectorGolfInputWidgets::swingVectorChanged,
@@ -56,10 +58,22 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
+<<<<<<< HEAD
 void MainWindow::swingIfInputsValid(){
     if( ui->mathObjectInputs->validateAllInputs() ){
         emit swing();
     }
+=======
+void MainWindow::onVectorChanged() {
+    emit sendCurrentVector( ui->mathObjectInputs->getSwingVector() );
+}
+
+void MainWindow::onSwingButtonClicked() {
+    if (levelDisplayForm) {
+        levelDisplayForm->onSwingButtonClicked(); // Update the label
+    }
+    emit vectorComputed( ui->mathObjectInputs->getSwingVector() );
+>>>>>>> JoeEthan
 }
 
 void MainWindow::onResetButtonClicked() {
@@ -83,6 +97,7 @@ void MainWindow::onResetButtonClicked() {
         // // ui->vectorInput->setEntries(Vector2( 0, 0 ));
 
         // qDebug() << "Reset successful: Ball position and inputs cleared.";
+    emit resetTriggered();
     emit resetBallPosition();
 }
 // void MainWindow::onResetButtonClicked() {
