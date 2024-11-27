@@ -66,6 +66,7 @@ SOURCES += \
     invalidexpressionexception.cpp \
     level.cpp \
     leveldisplayform.cpp \
+    leveljsonconverter.cpp \
     levelsmodel.cpp \
     main.cpp \
     mainwindow.cpp \
@@ -139,6 +140,7 @@ HEADERS += \
     invalidexpressionexception.h \
     level.h \
     leveldisplayform.h \
+    leveljsonconverter.h \
     levelsmodel.h \
     mainwindow.h \
     matrix2x2input.h \
