@@ -56,13 +56,13 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
 
     drawGrid( painter );
 
+    drawObstacles( painter );
+
     drawGoal( painter );
 
     drawVelocity( painter );
 
     drawBall( painter );
-
-    drawObstacles( painter );
 
     // Draw particles
     for (Particle& particle : particles) {
