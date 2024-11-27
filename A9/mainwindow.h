@@ -27,6 +27,8 @@ private slots:
     void onResetButtonClicked();
     void swingIfInputsValid();
 
+    void onSwingButtonClicked();
+
 signals:
     void resetBallPosition();
     void swing();

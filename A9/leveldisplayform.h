@@ -35,6 +35,11 @@ public slots:
     void onResetTriggered();
 
     void updateVectorVelocityDisplay( bool isPreview, Vector2 golfBallVelocity, Vector2 windVelocity );
+    void onSwingButtonClicked();
+
+    void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition );
+
+    void updateCurrentVector( Vector2 currentVector );
 
     void levelCompleted();
 
