@@ -90,7 +90,7 @@ void LevelDisplayForm::drawGrid( QPainter& painter ) {
     // Horizontal lines
     for ( int i = 0; i <= levelHeight ; i++ ) {
         painter.setOpacity(0.2);
-        if ( i % 4 == 0 ) {
+        if ( i % 4 == 0 && i > 0 ) {
             painter.setOpacity(1);
             drawText( painter,
                      gridCoordinates.getGridCoordinates( Vector2( -1, i - 0.5 ) ),
