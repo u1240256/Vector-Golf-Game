@@ -64,28 +64,21 @@ void MainWindow::swingIfInputsValid(){
 }
 
 void MainWindow::onResetButtonClicked() {
-        // Level* level = levelsModel->getLevel(0);
-        // if (level == nullptr) {
-        //     throw std::runtime_error("Invalid level index.");
-        // }
-
-        // Vector2 resetPosition(0.0f, 0.1f );
-
-        // level->resetBallPosition( resetPosition );
-
-        // level -> setGoal( Vector2( 50, 0 ) );
-
-        // level->updateWorld();
-        // Vector2 goalPosition = level->getGoalPosition();
-        // emit levelsModel->updateLevelDisplay( resetPosition, goalPosition );
-
-        // // ui->widget->setEntries(Matrix2x2(Vector2( 1, 0 ), Vector2( 0, 1 )));
-
-        // // ui->vectorInput->setEntries(Vector2( 0, 0 ));
-
-        // qDebug() << "Reset successful: Ball position and inputs cleared.";
+    emit resetTriggered();
     emit resetBallPosition();
 }
+
+void MainWindow::onVectorChanged() {
+    emit sendCurrentVector( ui->mathObjectInputs->getSwingVector() );
+}
+
+void MainWindow::onSwingButtonClicked() {
+    if (levelDisplayForm) {
+        levelDisplayForm->onSwingButtonClicked(); // Update the label
+    }
+}
+
+
 // void MainWindow::onResetButtonClicked() {
 //         Level* level = levelsModel->getLevel(0);
 //         if (level == nullptr) {

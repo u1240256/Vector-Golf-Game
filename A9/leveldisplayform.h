@@ -57,6 +57,7 @@ private:
 
     CoordinateGridConverter gridCoordinates;
 
+    int swingCount;
     bool isPreviewVector;
 
     Vector2 ballPosition;
