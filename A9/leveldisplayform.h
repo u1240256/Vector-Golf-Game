@@ -30,6 +30,8 @@ public:
 
     void paintEvent(QPaintEvent* paintEvent);
 
+    void onSwingButtonClicked();
+
 public slots:
     void updateLevelDisplayPositions( Vector2 golfBallPosition, Vector2 goalHolePosition, QVector<QPair<Vector2,Vector2>> obstaclePositions );
 
@@ -42,6 +44,8 @@ public slots:
     void updateParticles(float deltaTime);
 
     void emitParticle();
+
+    void onResetTriggered();
 
 signals:
     void updateWorld( int levelIndex );
@@ -66,6 +70,8 @@ private:
     Vector2 windVelocity;
 
     Vector2 currentlyEnteredVector;
+
+    int swingCount;
 
     void drawGoal( QPainter& painter );
     void drawGrid( QPainter& painter );
