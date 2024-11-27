@@ -80,6 +80,17 @@ void TransformableRect::applyTransformation( Matrix2x2 transformation ){
     for( TransformableSquare* module : modules ){
         module->applyTransformation( transformation );
     }
+
+    bottomLeftCorner = transformation * bottomLeftCorner;
+    topRightCorner = transformation * topRightCorner;
+
+    if(bottomLeftCorner.y() > topRightCorner.y()) {
+        topRightCorner.y() = bottomLeftCorner.y();
+    }
+
+    if(bottomLeftCorner.x() > topRightCorner.x()) {
+        topRightCorner.x() = bottomLeftCorner.x();
+    }
 }
 
 QPair<Vector2, Vector2> TransformableRect::getPosition(){
