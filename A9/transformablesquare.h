@@ -14,7 +14,10 @@ public:
 
 private:
     b2Body* squareBody;
-    Vector2 position;
+    b2Fixture* squareFixture;
+    Vector2 initialPosition;
+    float32 initialWidth;
+    void createSquareFixture( float32 scale = 1.0 );
 };
 
 #endif // TRANSFORMABLESQUARE_H

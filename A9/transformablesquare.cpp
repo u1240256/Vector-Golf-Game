@@ -4,28 +4,38 @@
 #include "GolfMath/Matrix2x2.h"
 #include <Box2D/Box2D.h>
 
-TransformableSquare::TransformableSquare( Vector2 position, float32 width, b2World* world ) {
+TransformableSquare::TransformableSquare( Vector2 position, float32 width, b2World* world )
+    : initialPosition( position )
+    , initialWidth( width )
+{
     // Create Square Body
     b2BodyDef squareBodyDef;
-    this->position = position;
 
     squareBodyDef.position.Set( position.x(), position.y() );
     squareBody = world->CreateBody( &squareBodyDef );
 
+    createSquareFixture();
+}
+
+void TransformableSquare::applyTransformation( Matrix2x2 transformation ){
+    Vector2 transformedPositionVector = transformation * initialPosition;
+    squareBody->SetTransform( transformedPositionVector.asb2Vec2(), 0.0f );
+
+    // Scale Shape Fixture
+    squareBody->DestroyFixture( squareFixture );
+    createSquareFixture( transformation.determinant() );
+}
+
+void TransformableSquare::createSquareFixture( float32 scale ){
     // Create Square Shape
-    float32 halfWidth = width / 2;
+    float32 halfWidth = ( initialWidth * scale ) / 2;
     b2PolygonShape squareShape;
     squareShape.SetAsBox( halfWidth, halfWidth );
 
     // Attach Square Shape to Square Body
     b2FixtureDef fixtureDef;
     fixtureDef.shape = &squareShape;
-    squareBody->CreateFixture( &fixtureDef );
-}
-
-void TransformableSquare::applyTransformation( Matrix2x2 transformation ){
-    Vector2 transformedPositionVector = transformation * position;
-    squareBody->SetTransform( transformedPositionVector.asb2Vec2(), 0.0f );
+    squareFixture = squareBody->CreateFixture( &fixtureDef );
 }
 
 
