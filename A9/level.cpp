@@ -14,6 +14,7 @@
 
 Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f, -9.8f ) ) {
     golfBallStartPosition = golfBallStartPos;
+    flagPosition = goalPos;
 
     // Define the ground body.
     b2BodyDef groundBodyDef;
@@ -164,17 +165,6 @@ ContactListener& Level::getContactListener() {
     return *contactListener;
 }
 
-void Level::resetBallPosition(Vector2& position) {
-    if ( golfBall && !levelCompleted ) {
-        golfBall->SetTransform( b2Vec2 ( position.x(), position.y()), 0.0f );
-        golfBall->SetLinearVelocity( b2Vec2 ( 0.0f, 0.0f ));
-        golfBall->SetAngularVelocity( 0.0f );
-    }
-
-    qDebug() << "Ball position reset to:" << position.x() << "," << position.y();
-
-}
-
 void Level::swingClub() {
     if ( golfBall->GetLinearVelocity().Length() == 0 ) {
         golfBall->SetLinearVelocity((swingVector + wind).asb2Vec2() + 0.1 * world.GetGravity());
@@ -210,6 +200,7 @@ void Level::setWind( Vector2 newWind ) {
 }
 
 void Level::setGlobalTransform( Matrix2x2 globalTransform ) {
+    this->globalTransform = globalTransform;
     for(TransformableRect* obstacle : obstacles ) {
         obstacle->applyTransformation( globalTransform );
     }
@@ -231,4 +222,15 @@ void Level::resetGolfBallPosition() {
 void Level::addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition ) {
     TransformableRect* obstacle = new TransformableRect(bottomLeftPosition, topRightPosition, &world );
     obstacles.push_back( obstacle );
+}
+
+void Level::setGravityProperties( bool isVisible, bool isEditable ) {
+    gravityWidget = WidgetSettings( isVisible, isEditable );
+}
+
+void Level::setWindProperties( bool isVisible, bool isEditable ) {
+    windWidget = WidgetSettings( isVisible, isEditable );
+}
+void Level::setGlobalTransformProperties( bool isVisible, bool isEditable ) {
+    gloablTransformWidget = WidgetSettings( isVisible, isEditable );
 }

@@ -7,6 +7,8 @@ CustomLineEdit::CustomLineEdit( QWidget* parent )
     style.append( DEF_READ_ONLY_STYLE );
     style.append( DEF_FOCUS_STYLE );
     setStyleSheet( style );
+
+    setFocusPolicy( Qt::StrongFocus );
 }
 
 const QString CustomLineEdit::DEF_FOCUS_STYLE = "QLineEdit:focus { background: rgb(240, 240, 240); } \n";

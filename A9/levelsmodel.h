@@ -25,9 +25,9 @@ class LevelsModel : public QWidget
 
 public:
     explicit LevelsModel(QWidget *parent = nullptr);
-    Level* getLevel( int index );
 
 public slots:
+    void loadLevel( int index );
     void updateWorld();
 
     void hitBall();
