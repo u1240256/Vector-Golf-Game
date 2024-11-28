@@ -280,3 +280,18 @@ bool Level::getTransformEditable() {
     return transformEditable;
 }
 
+QString Level::getLevelTitle() {
+    return levelTitle;
+}
+
+QString Level::getLevelDescription() {
+    return levelDescription;
+}
+
+void Level::setLevelTitle( QString title ) {
+    levelTitle = title;
+}
+
+void Level::setLevelDescription( QString description ) {
+    levelDescription = description;
+}

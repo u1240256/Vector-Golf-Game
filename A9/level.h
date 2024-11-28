@@ -84,7 +84,8 @@ public:
     TransformationMode getTransformMode();
     QVector<Vector2> getInitialVectorEntries();
 
-
+    QString getLevelTitle();
+    QString getLevelDescription();
 
     void setGolfBallVelocity( Vector2 golfBallVelocity );
     void setGravity( Vector2 newGravity );
@@ -99,6 +100,9 @@ public:
     void setTransformMode( TransformationMode mode );
     void setInitialVectorEntries( QVector<Vector2> initialEntries );
     void setTranformEditable( bool editable );
+
+    void setLevelTitle( QString title );
+    void setLevelDescription( QString description ) ;
 
     void swingClub();
     void resetGolfBallPosition();
