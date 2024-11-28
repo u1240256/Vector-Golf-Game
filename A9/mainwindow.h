@@ -24,6 +24,12 @@ public:
     MainWindow( LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel, QWidget *parent = nullptr );
     ~MainWindow();
 
+public slots:
+    void setGravityWidget( Vector2 entries, bool visible, bool editable );
+    void setWindWidget( Vector2 entries, bool visible, bool editable );
+    void setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable );
+    void setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable );
+
 private slots:
     void onResetButtonClicked();
     void swingIfInputsValid();

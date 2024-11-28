@@ -28,6 +28,7 @@ public:
 
 public slots:
     void loadLevel( int index );
+
     void updateWorld();
 
     void hitBall();
@@ -48,9 +49,14 @@ signals:
     void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition, QVector<QVector<Vector2>> obstacleCornerPositions );
     void levelCompleted();
     void updateVelocities( bool isPreview, Vector2 golfBallVelocity, Vector2 windVelocity );
-    void onlyEnableInputVector();
+    //void onlyEnableInputVector();
     void ballEnteredHole();
     void updateSwingCount( int swingCount );
+
+    void setGravityWidget( Vector2 entries, bool visible, bool editable );
+    void setWindWidget( Vector2 entries, bool visible, bool editable );
+    void setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable );
+    void setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable );
 };
 
 #endif // LEVELSMODEL_H

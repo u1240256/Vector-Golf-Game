@@ -46,4 +46,24 @@ void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm*
                      &LevelsModel::updateSwingCount,
                      levelDisplayForm,
                      &LevelDisplayForm::updateSwingLabel);
+
+    QObject::connect(levelsModel,
+                     &LevelsModel::setGravityWidget,
+                     mainWindow,
+                     &MainWindow::setGravityWidget);
+
+    QObject::connect(levelsModel,
+                     &LevelsModel::setWindWidget,
+                     mainWindow,
+                     &MainWindow::setWindWidget);
+
+    QObject::connect(levelsModel,
+                     &LevelsModel::setGlobalTransformationWidget,
+                     mainWindow,
+                     &MainWindow::setGlobalTransformationWidget);
+
+    QObject::connect(levelsModel,
+                     &LevelsModel::setTransformationWidget,
+                     mainWindow,
+                     &MainWindow::setTransformationWidget);
 }
