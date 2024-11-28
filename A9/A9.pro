@@ -72,7 +72,7 @@ SOURCES += \
     mainwindow.cpp \
     matrix2x2input.cpp \
     particle.cpp \
-    selectlevel.cpp \
+    selectleveldialog.cpp \
     tinyexpr/tinyexpr.c \
     transformablerect.cpp \
     transformablesquare.cpp \
@@ -146,7 +146,7 @@ HEADERS += \
     mainwindow.h \
     matrix2x2input.h \
     particle.h \
-    selectlevel.h \
+    selectleveldialog.h \
     tinyexpr/tinyexpr.h \
     transformablerect.h \
     transformablesquare.h \
@@ -161,7 +161,7 @@ FORMS += \
     leveldisplayform.ui \
     mainwindow.ui \
     matrix2x2input.ui \
-    selectlevel.ui \
+    selectleveldialog.ui \
     vec2comboinput.ui \
     vec2lineartransforminput.ui \
     vector2input.ui \

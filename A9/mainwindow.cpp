@@ -1,7 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "vectoriousgolfconnections.h"
-#include "selectlevel.h"
+#include "selectleveldialog.h"
 
 #include <QMessageBox>
 #include <QLabel>

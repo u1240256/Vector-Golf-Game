@@ -1,5 +1,5 @@
-#ifndef SELECTLEVEL_H
-#define SELECTLEVEL_H
+#ifndef SELECTLEVELDIALOG_H
+#define SELECTLEVELDIALOG_H
 
 #include <QDialog>
 
@@ -19,4 +19,4 @@ private:
     Ui::SelectLevel *ui;
 };
 
-#endif // SELECTLEVEL_H
+#endif // SELECTLEVELDIALOG_H

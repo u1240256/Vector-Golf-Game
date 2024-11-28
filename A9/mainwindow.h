@@ -4,7 +4,7 @@
 #include <QMainWindow>
 #include "leveldisplayform.h"
 #include "levelsmodel.h"
-#include "selectlevel.h"
+#include "selectleveldialog.h"
 #include "directionmagnitudedisplay.h"
 
 #include "vector2input.h"

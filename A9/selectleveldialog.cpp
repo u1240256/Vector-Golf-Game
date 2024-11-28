@@ -1,5 +1,5 @@
-#include "selectlevel.h"
-#include "ui_selectlevel.h"
+#include "selectleveldialog.h"
+#include "ui_selectleveldialog.h"
 
 SelectLevel::SelectLevel(QWidget *parent)
     : QDialog(parent)
