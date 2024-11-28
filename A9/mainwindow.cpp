@@ -88,6 +88,8 @@ void MainWindow::onSelectButtonClicked(){
         qDebug() << "SelectLevel dialog already created";
     }
     selectLevelDialog->exec();
+}
+
 void MainWindow::setGravityWidget( Vector2 entries, bool visible, bool editable ) {
     if ( visible ) {
         ui->mathObjectInputs->enableGravityVector( editable, entries );
