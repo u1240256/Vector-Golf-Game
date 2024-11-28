@@ -36,10 +36,13 @@ public:
 class Level
 {
     // Information about the level.
-    TransformationMode transformMode;
+    TransformationMode transformMode = TransformationMode::Basic;
     WidgetSettings gravityWidget;
     WidgetSettings windWidget;
-    WidgetSettings gloablTransformWidget;
+    WidgetSettings globalTransformWidget;
+    bool transformEditable;
+
+    QVector<Vector2> initialVectorEntries = QVector<Vector2> { Vector2( 1, 0 ) };
 
     Vector2 golfBallStartPosition;
     Vector2 flagPosition;
@@ -69,13 +72,19 @@ public:
     Vector2 getGoalPosition();
     Vector2 getWindVelocity();
     Vector2 getGravity();
-    Vector2 getGlobalTransformation();
+    Matrix2x2 getGlobalTransformation();
     QVector<QVector<Vector2>> getObstacleCorners();
     ContactListener& getContactListener();
 
     WidgetSettings getGravityProperties();
     WidgetSettings getWindProperties();
     WidgetSettings getGlobalTransformationProperties();
+    bool getTransformEditable();
+
+    TransformationMode getTransformMode();
+    QVector<Vector2> getInitialVectorEntries();
+
+
 
     void setGolfBallVelocity( Vector2 golfBallVelocity );
     void setGravity( Vector2 newGravity );
@@ -86,6 +95,10 @@ public:
     void setGravityProperties( bool isVisible, bool isEditable );
     void setWindProperties( bool isVisible, bool isEditable );
     void setGlobalTransformProperties( bool isVisible, bool isEditable );
+
+    void setTransformMode( TransformationMode mode );
+    void setInitialVectorEntries( QVector<Vector2> initialEntries );
+    void setTranformEditable( bool editable );
 
     void swingClub();
     void resetGolfBallPosition();

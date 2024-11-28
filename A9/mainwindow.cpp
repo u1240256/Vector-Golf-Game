@@ -51,6 +51,8 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
             this,
             &MainWindow::onResetButtonClicked);
 
+    levelsModel->loadLevel( 0 );
+
 }
 
 MainWindow::~MainWindow()
@@ -71,4 +73,41 @@ void MainWindow::onResetButtonClicked() {
 
 void MainWindow::onSwingButtonClicked() {
     emit swingButtonClicked();
+}
+
+void MainWindow::setGravityWidget( Vector2 entries, bool visible, bool editable ) {
+    if ( visible ) {
+        ui->mathObjectInputs->enableGravityVector( editable, entries );
+    } else {
+        ui->mathObjectInputs->disableGravityVector();
+    }
+
+}
+
+void MainWindow::setWindWidget( Vector2 entries, bool visible, bool editable ) {
+    if ( visible ) {
+        ui->mathObjectInputs->enableWindVector( editable, entries );
+    } else {
+        ui->mathObjectInputs->disableWindVector();
+    }
+
+}
+
+void MainWindow::setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable ) {
+    if ( visible ) {
+        ui->mathObjectInputs->enableGlobalTransformMatrix( editable, entries );
+    } else {
+        ui->mathObjectInputs->disableGlobalTransformMatrix();
+    }
+
+}
+
+void MainWindow::setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable ) {
+    if ( mode == TransformationMode::Basic ) {
+        ui->mathObjectInputs->enableBasicSwingVector( entries[ 0 ] );
+    } else if ( mode == TransformationMode::Combo ) {
+        ui->mathObjectInputs->enableLinearComboSwingVector( entries[ 0 ], entries[ 1 ] );
+    } else if ( mode == TransformationMode::Transform ) {
+        ui->mathObjectInputs->enableLinearTransformSwingVector( entries[ 0 ], Matrix2x2( entries[1], entries [ 2 ] ) );
+    }
 }
