@@ -23,6 +23,8 @@ private:
 private slots:
     void onValueChanged( int level );
     void loadLevel();
+signals:
+    void loadLevelSignal(int gameLevel);
 };
 
 #endif // SELECTLEVELDIALOG_H
