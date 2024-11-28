@@ -48,7 +48,6 @@ public slots:
 
 private:
     bool levelCompleted = false;
-
     void setGoal( Vector2 goalLocation );
 };
 

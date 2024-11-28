@@ -14,9 +14,15 @@ class SelectLevel : public QDialog
 public:
     explicit SelectLevel(QWidget *parent = nullptr);
     ~SelectLevel();
+    void showLevelIntro( int level );
 
 private:
     Ui::SelectLevel *ui;
+    int gameLevel;
+
+private slots:
+    void onValueChanged( int level );
+    void loadLevel();
 };
 
 #endif // SELECTLEVELDIALOG_H
