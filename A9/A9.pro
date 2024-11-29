@@ -63,6 +63,7 @@ SOURCES += \
     contactlistener.cpp \
     customlineedit.cpp \
     directionmagnitudedisplay.cpp \
+    infodialog.cpp \
     invalidexpressionexception.cpp \
     level.cpp \
     leveldisplayform.cpp \
@@ -137,6 +138,7 @@ HEADERS += \
     contactlistener.h \
     customlineedit.h \
     directionmagnitudedisplay.h \
+    infodialog.h \
     invalidexpressionexception.h \
     level.h \
     leveldisplayform.h \
@@ -156,6 +158,7 @@ HEADERS += \
 
 FORMS += \
     directionmagnitudedisplay.ui \
+    infodialog.ui \
     leveldisplayform.ui \
     mainwindow.ui \
     matrix2x2input.ui \
