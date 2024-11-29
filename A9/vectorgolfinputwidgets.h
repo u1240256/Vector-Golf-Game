@@ -41,7 +41,7 @@ public:
     /// \param initialEntries - The initial entries of the editable vector input. Both
     ///        entries are zero by default.
     ///
-    void enableBasicSwingVector( Vector2 initialEntries = Vector2( 0, 0 ) );
+    void enableBasicSwingVector( bool isEditable = true, Vector2 initialEntries = Vector2( 0, 0 ) );
 
     ///
     /// \brief enableLinearTransformSwingVector - Sets the vector input mode of the swing

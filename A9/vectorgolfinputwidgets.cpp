@@ -54,12 +54,13 @@ void VectorGolfInputWidgets::enableLinearComboSwingVector( Vector2 leftBaseVecto
     activeSwingVectorInput = ui->linearComboSwingVectorInput;
 }
 
-void VectorGolfInputWidgets::enableBasicSwingVector( Vector2 initialEntries ){
+void VectorGolfInputWidgets::enableBasicSwingVector( bool isEditable, Vector2 initialEntries ){
     ui->linearComboSwingVectorInput->hide();
     ui->linearTransformSwingVectorInput->hide();
     ui->basicSwingVectorInput->show();
 
     ui->basicSwingVectorInput->setEntries( initialEntries );
+    ui->basicSwingVectorInput->setReadOnly( !isEditable );
     activeSwingVectorInput = ui->basicSwingVectorInput;
 }
 
