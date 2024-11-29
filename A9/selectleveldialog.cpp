@@ -16,11 +16,6 @@ SelectLevel::SelectLevel(QWidget *parent)
             &QPushButton::clicked,
             this,
             &SelectLevel::loadLevel);
-
-    connect(this,
-            SelectLevel::loadLevel(),
-            LevelsModel,
-            &LevelsModel::loadLevel);
 }
 
 SelectLevel::~SelectLevel()
@@ -29,15 +24,22 @@ SelectLevel::~SelectLevel()
 }
 
 void SelectLevel::onValueChanged(int level){
+
     gameLevel = level;
-    showLevelIntro(level);
+
+    emit requestLevelIntro( gameLevel );
 }
 
-void SelectLevel::showLevelIntro(int level){
-    qDebug() << level;
+void SelectLevel::showLevelIntro(QString title, QString description){
+
+    ui->levelTitle->setText(title);
+
+    ui->levelDescription->setText(description);
 }
 
 void SelectLevel::loadLevel(){
-    qDebug() << gameLevel;
+
     emit loadLevelSignal(gameLevel);
+
+    accept();
 }

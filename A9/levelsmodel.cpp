@@ -11,6 +11,7 @@
 #include "level.h"
 #include "GolfMath/Vector2.h"
 
+
 LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
 {
@@ -19,6 +20,7 @@ LevelsModel::LevelsModel(QWidget *parent)
 
     levels.push_back( new Level( Vector2(0, 10), Vector2(50, 10)));
     levels[1]->addObstacle( Vector2(48, 0), Vector2( 52, 9));
+    levels[1]->setLevelTitle("Level #1");
 
     currentLevelIndex = 0;
 }
@@ -45,6 +47,14 @@ void LevelsModel::hitBall() {
     levels[ currentLevelIndex ]->swingClub();
 }
 
+Level* LevelsModel::getLevel(int index){
+    currentLevelIndex = index;
+
+    Level* currentLevel = levels[ currentLevelIndex ];
+
+    return currentLevel;
+}
+
 void LevelsModel::loadLevel(int index) {
     swingCount = 0;
 
@@ -63,6 +73,7 @@ void LevelsModel::loadLevel(int index) {
 
     //TODO: currently no way to set whether the swing vector is editable.
     emit setTransformationWidget( currentLevel->getInitialVectorEntries() , currentLevel->getTransformMode(), currentLevel->getTransformEditable() );
+
 }
 
 void LevelsModel::incrementSwings() {

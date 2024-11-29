@@ -82,9 +82,20 @@ void MainWindow::onSwingButtonClicked() {
 
 void MainWindow::onSelectButtonClicked(){
     if (!selectLevelDialog) {
-        qDebug() << "Creating SelectLevel dialog";
         selectLevelDialog = new SelectLevel(this);
-    } else {
+        connect(selectLevelDialog,
+                &SelectLevel::loadLevelSignal,
+                levelsModel,
+                &LevelsModel::loadLevel);
+        connect(selectLevelDialog,
+                &SelectLevel::requestLevelIntro,
+                this,
+                &MainWindow::getLevelIntro);
+        connect (this,
+                &MainWindow::showLevelIntro,
+                selectLevelDialog,
+                &SelectLevel::showLevelIntro);
+    }else {
         qDebug() << "SelectLevel dialog already created";
     }
     selectLevelDialog->exec();
@@ -114,7 +125,6 @@ void MainWindow::setGlobalTransformationWidget( Matrix2x2 entries, bool visible,
     } else {
         ui->mathObjectInputs->disableGlobalTransformMatrix();
     }
-
 }
 
 void MainWindow::setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable ) {
@@ -125,4 +135,15 @@ void MainWindow::setTransformationWidget( QVector<Vector2> entries, Transformati
     } else if ( mode == TransformationMode::Transform ) {
         ui->mathObjectInputs->enableLinearTransformSwingVector( entries[ 0 ], Matrix2x2( entries[1], entries [ 2 ] ) );
     }
+}
+
+void MainWindow::getLevelIntro(int index){
+
+    Level* currentLevel = levelsModel->getLevel(index);
+
+    QString title = currentLevel->getLevelTitle();
+
+    QString description = currentLevel->getLevelDescription();
+
+    emit showLevelIntro( title, description );
 }

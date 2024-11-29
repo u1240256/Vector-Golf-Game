@@ -11,6 +11,7 @@
 #define LEVELSMODEL_H
 
 #include <QWidget>
+#include <QMessageBox>
 #include "level.h"
 #include "GolfMath/Vector2.h"
 #include "GolfMath/Matrix2x2.h"
@@ -25,6 +26,8 @@ class LevelsModel : public QWidget
 
 public:
     explicit LevelsModel(QWidget *parent = nullptr);
+
+    Level* getLevel( int index );
 
 public slots:
     void loadLevel( int index );
@@ -44,6 +47,7 @@ public slots:
     void setSwingVector( Vector2 swingVector );
 
     void incrementSwings();
+
 
 signals:
     void updateLevelDisplay( Vector2 golfBallPosition, Vector2 goalPosition, QVector<QVector<Vector2>> obstacleCornerPositions );
