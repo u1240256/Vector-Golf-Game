@@ -231,6 +231,67 @@ void Level::setGravityProperties( bool isVisible, bool isEditable ) {
 void Level::setWindProperties( bool isVisible, bool isEditable ) {
     windWidget = WidgetSettings( isVisible, isEditable );
 }
+
 void Level::setGlobalTransformProperties( bool isVisible, bool isEditable ) {
-    gloablTransformWidget = WidgetSettings( isVisible, isEditable );
+    globalTransformWidget = WidgetSettings( isVisible, isEditable );
+}
+
+Vector2 Level::getGravity() {
+    return Vector2( world.GetGravity() );
+}
+
+Matrix2x2 Level::getGlobalTransformation() {
+    return globalTransform;
+}
+
+WidgetSettings Level::getGravityProperties() {
+    return gravityWidget;
+}
+
+WidgetSettings Level::getWindProperties() {
+    return windWidget;
+}
+
+WidgetSettings Level::getGlobalTransformationProperties() {
+    return globalTransformWidget;
+}
+
+TransformationMode Level::getTransformMode() {
+    return transformMode;
+}
+
+void Level::setTransformMode( TransformationMode mode ) {
+    transformMode = mode;
+}
+
+QVector<Vector2> Level::getInitialVectorEntries() {
+    return initialVectorEntries;
+}
+
+void Level::setInitialVectorEntries( QVector<Vector2> entries ) {
+    initialVectorEntries = entries;
+}
+
+void Level::setTranformEditable( bool editable ) {
+    transformEditable = editable;
+}
+
+bool Level::getTransformEditable() {
+    return transformEditable;
+}
+
+QString Level::getLevelTitle() {
+    return levelTitle;
+}
+
+QString Level::getLevelDescription() {
+    return levelDescription;
+}
+
+void Level::setLevelTitle( QString title ) {
+    levelTitle = title;
+}
+
+void Level::setLevelDescription( QString description ) {
+    levelDescription = description;
 }

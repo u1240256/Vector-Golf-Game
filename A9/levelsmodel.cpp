@@ -11,6 +11,7 @@
 #include "level.h"
 #include "GolfMath/Vector2.h"
 
+
 LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
 {
@@ -19,9 +20,9 @@ LevelsModel::LevelsModel(QWidget *parent)
 
     levels.push_back( new Level( Vector2(0, 10), Vector2(50, 10)));
     levels[1]->addObstacle( Vector2(48, 0), Vector2( 52, 9));
-    currentLevelIndex = 0;
+    levels[1]->setLevelTitle("Level #1");
 
-    swingCount = 0;
+    currentLevelIndex = 0;
 }
 
 void LevelsModel::updateWorld() {
@@ -37,17 +38,42 @@ void LevelsModel::updateWorld() {
         emit ballEnteredHole();
     }
 
-    if(currentLevelIndex == 0) {
-        emit onlyEnableInputVector();
-    }
+    // if(currentLevelIndex == 0) {
+    //     emit onlyEnableInputVector();
+    // }
 }
 
 void LevelsModel::hitBall() {
     levels[ currentLevelIndex ]->swingClub();
 }
 
-void LevelsModel::loadLevel(int index) {
+Level* LevelsModel::getLevel(int index){
     currentLevelIndex = index;
+
+    Level* currentLevel = levels[ currentLevelIndex ];
+
+    return currentLevel;
+}
+
+void LevelsModel::loadLevel(int index) {
+    swingCount = 0;
+
+    currentLevelIndex = index;
+
+    Level* currentLevel = levels[ currentLevelIndex ];
+
+    WidgetSettings gravityWidget = currentLevel->getGravityProperties();
+    emit setGravityWidget( currentLevel->getGravity(), gravityWidget.isVisible(), gravityWidget.isEditable() );
+
+    WidgetSettings windWidget = currentLevel->getWindProperties();
+    emit setWindWidget( currentLevel->getWindVelocity(), windWidget.isVisible(), windWidget.isEditable() );
+
+    WidgetSettings globalTransformWidget = currentLevel->getGlobalTransformationProperties();
+    emit setGlobalTransformationWidget( currentLevel->getGlobalTransformation(), globalTransformWidget.isVisible(), globalTransformWidget.isEditable() );
+
+    //TODO: currently no way to set whether the swing vector is editable.
+    emit setTransformationWidget( currentLevel->getInitialVectorEntries() , currentLevel->getTransformMode(), currentLevel->getTransformEditable() );
+
 }
 
 void LevelsModel::incrementSwings() {
