@@ -83,6 +83,10 @@ void MainWindow::onSwingButtonClicked() {
 void MainWindow::onSelectButtonClicked(){
     if (!selectLevelDialog) {
         selectLevelDialog = new SelectLevel(this);
+        connect(levelsModel,
+                &LevelsModel::levelsCountUpdated,
+                selectLevelDialog,
+                &SelectLevel::updateLevelCount);
         connect(selectLevelDialog,
                 &SelectLevel::loadLevelSignal,
                 levelsModel,
@@ -95,6 +99,8 @@ void MainWindow::onSelectButtonClicked(){
                 &MainWindow::showLevelIntro,
                 selectLevelDialog,
                 &SelectLevel::showLevelIntro);
+
+        emit levelsModel->levelsCountUpdated(levelsModel->getLevelsCount());
     }else {
         qDebug() << "SelectLevel dialog already created";
     }
