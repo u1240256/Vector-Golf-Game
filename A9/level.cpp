@@ -272,7 +272,7 @@ void Level::setInitialVectorEntries( QVector<Vector2> entries ) {
     initialVectorEntries = entries;
 }
 
-void Level::setTranformEditable( bool editable ) {
+void Level::setTransformEditable( bool editable ) {
     transformEditable = editable;
 }
 

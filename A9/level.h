@@ -40,7 +40,7 @@ class Level
     WidgetSettings gravityWidget;
     WidgetSettings windWidget;
     WidgetSettings globalTransformWidget;
-    bool transformEditable;
+    bool transformEditable = true;
 
     QVector<Vector2> initialVectorEntries = QVector<Vector2> { Vector2( 1, 0 ) };
 
@@ -99,7 +99,7 @@ public:
 
     void setTransformMode( TransformationMode mode );
     void setInitialVectorEntries( QVector<Vector2> initialEntries );
-    void setTranformEditable( bool editable );
+    void setTransformEditable( bool editable );
 
     void setLevelTitle( QString title );
     void setLevelDescription( QString description ) ;

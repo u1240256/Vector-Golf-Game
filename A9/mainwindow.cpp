@@ -129,7 +129,7 @@ void MainWindow::setGlobalTransformationWidget( Matrix2x2 entries, bool visible,
 
 void MainWindow::setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable ) {
     if ( mode == TransformationMode::Basic ) {
-        ui->mathObjectInputs->enableBasicSwingVector( entries[ 0 ] );
+        ui->mathObjectInputs->enableBasicSwingVector( editable, entries[ 0 ] );
     } else if ( mode == TransformationMode::Combo ) {
         ui->mathObjectInputs->enableLinearComboSwingVector( entries[ 0 ], entries[ 1 ] );
     } else if ( mode == TransformationMode::Transform ) {
