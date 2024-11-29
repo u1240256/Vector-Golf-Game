@@ -29,6 +29,8 @@ public:
 
     Level* getLevel( int index );
 
+    int getLevelsCount();
+
 public slots:
     void loadLevel( int index );
 
@@ -61,6 +63,7 @@ signals:
     void setWindWidget( Vector2 entries, bool visible, bool editable );
     void setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable );
     void setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable );
+    void levelsCountUpdated(int count);
 };
 
 #endif // LEVELSMODEL_H

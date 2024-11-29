@@ -21,6 +21,7 @@ private:
 
 public slots:
     void showLevelIntro( QString title, QString description );
+    void updateLevelCount(int count);
 private slots:
     void onValueChanged( int level );
     void loadLevel();

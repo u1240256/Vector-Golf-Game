@@ -23,6 +23,11 @@ SelectLevel::~SelectLevel()
     delete ui;
 }
 
+
+void SelectLevel::updateLevelCount(int count) {
+    ui->spinBox->setMaximum(count - 1);
+}
+
 void SelectLevel::onValueChanged(int level){
 
     gameLevel = level;

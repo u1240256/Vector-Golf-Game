@@ -103,3 +103,7 @@ void LevelsModel::setGlobalTransformMatrixOfCurrentLevel( Matrix2x2 globalTransf
 void LevelsModel::setSwingVector( Vector2 swingVector ) {
     levels[ currentLevelIndex ]->setGolfBallVelocity( swingVector );
 }
+
+int LevelsModel::getLevelsCount(){
+    return levels.size();
+}
