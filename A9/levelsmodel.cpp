@@ -48,11 +48,7 @@ void LevelsModel::hitBall() {
 }
 
 Level* LevelsModel::getLevel(int index){
-    currentLevelIndex = index;
-
-    Level* currentLevel = levels[ currentLevelIndex ];
-
-    return currentLevel;
+    return levels[ index ];
 }
 
 void LevelsModel::loadLevel(int index) {
@@ -74,6 +70,7 @@ void LevelsModel::loadLevel(int index) {
     //TODO: currently no way to set whether the swing vector is editable.
     emit setTransformationWidget( currentLevel->getInitialVectorEntries() , currentLevel->getTransformMode(), currentLevel->getTransformEditable() );
 
+    currentLevel->resetGolfBallPosition();
 }
 
 void LevelsModel::incrementSwings() {
