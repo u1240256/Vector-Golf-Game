@@ -20,8 +20,8 @@ LevelsModel::LevelsModel(QWidget *parent)
     levels[0]->setTransformEditable( true );
 
     levels.push_back( new Level( Vector2(0, 10), Vector2(50, 10)));
-    levels[1]->addObstacle( Vector2(48, 0), Vector2( 52, 9));
-    levels[1]->setLevelTitle("Level #1");
+    levels[1]->addObstacle( Vector2(48, 0), Vector2( 52, 9 ));
+    levels[1]->setLevelTitle( "Level #1" );
 
     currentLevelIndex = 0;
 }
