@@ -272,6 +272,13 @@ void Level::setInitialVectorEntries( QVector<Vector2> entries ) {
     initialVectorEntries = entries;
 }
 
+QVector<QVector<Vector2>> Level::getInitialObstacleCorners() {
+    QVector<QVector<Vector2>> initialObstacleCorners;
+    for( TransformableRect* obstacle : obstacles ) {
+        initialObstacleCorners.push_back( QVector<Vector2> { obstacle->getInitialCorners()[3], obstacle->getInitialCorners()[1] } );
+    }
+    return initialObstacleCorners;
+}
 void Level::setTransformEditable( bool editable ) {
     transformEditable = editable;
 }

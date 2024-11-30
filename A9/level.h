@@ -83,6 +83,7 @@ public:
 
     TransformationMode getTransformMode();
     QVector<Vector2> getInitialVectorEntries();
+    QVector<QVector<Vector2>> getInitialObstacleCorners();
 
     QString getLevelTitle();
     QString getLevelDescription();
@@ -106,7 +107,6 @@ public:
 
     void swingClub();
     void resetGolfBallPosition();
-
 
 private:
     bool levelCompleted = false;
