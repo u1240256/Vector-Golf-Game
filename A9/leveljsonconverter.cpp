@@ -41,6 +41,15 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     }
     levelToAdd->setInitialVectorEntries( initialVectors );
 
+    //Obstacles
+    QJsonArray jsonOfObstacles = data["jsonOfObstacles"].toArray();
+    for( QJsonValueRef obstacle : jsonOfObstacles ) {
+        QJsonArray obstacleBottomLeftCorner = obstacle[0].toArray();
+        QJsonArray obstacleTopRightCorner = obstacle[1].toArray();
+        levelToAdd->addObstacle( Vector2( obstacleBottomLeftCorner[0].toDouble(), obstacleBottomLeftCorner[1].toDouble() ),
+                                 Vector2( obstacleTopRightCorner[0].toDouble(), obstacleTopRightCorner[1].toDouble() ) );
+    }
+
     //Title and Description
     levelToAdd->setLevelTitle( data["title"].toString() );
     levelToAdd->setLevelDescription( data["description"].toString() );
@@ -82,13 +91,21 @@ void LevelJSONConverter::convertLevelToJSON(Level* level, QString fileName, QStr
         initialVectors.append( QJsonArray{ initialVector.x(), initialVector.y() } );
     jsonLevelData.insert( "initialVectors", initialVectors );
 
+    //Insert the obstacle corner positions
+    QJsonArray obstaclePositions;
+    for( QVector<Vector2> obstaclePosition : level->getInitialObstacleCorners() ) {
+        obstaclePositions.append( QJsonArray{ QJsonArray{ obstaclePosition[0].x(), obstaclePosition[0].y() },
+                                              QJsonArray{ obstaclePosition[1].x(), obstaclePosition[1].y() } } );
+    }
+    jsonLevelData.insert( "obstacles", obstaclePositions );
+
     //Title and Description
-    jsonLevelData.insert("title", title);
-    jsonLevelData.insert("description", description);
+    jsonLevelData.insert( "title", title );
+    jsonLevelData.insert( "description", description );
 
     //Insert gravity and wind objects into the level
-    jsonLevelData.insert("gravity", gravity );
-    jsonLevelData.insert("wind", wind );
+    jsonLevelData.insert( "gravity", gravity );
+    jsonLevelData.insert( "wind", wind );
 
     //Turn that json object into a document and make a file.
     QJsonDocument documentForLevelData( jsonLevelData );
