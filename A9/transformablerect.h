@@ -14,6 +14,7 @@ public:
     ~TransformableRect();
     void applyTransformation( Matrix2x2 transformation );
     QVector< Vector2 > getCorners();
+    QVector< Vector2 > getInitialCorners();
 
 private:
     QVector< Vector2 > initialCorners;

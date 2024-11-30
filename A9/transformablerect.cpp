@@ -94,6 +94,10 @@ QVector< Vector2 > TransformableRect::getCorners(){
     return currentCorners;
 }
 
+QVector< Vector2 > TransformableRect::getInitialCorners() {
+    return initialCorners;
+}
+
 TransformableRect::~TransformableRect(){
     for( TransformableSquare* module : modules ){
         delete module;
