@@ -7,21 +7,118 @@
 LevelJSONConverter::LevelJSONConverter() {}
 
 Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
-    fileName = "./" + fileName;
-    Level* levelToAdd = new Level();
+    QString fileDirectory = "C:\\Users\\aller\\OneDrive\\Desktop\\Test\\" + fileName;
 
     //Open JSON to read.
-    QFile levelData( fileName );
-    levelData.open(QIODevice::ReadOnly);
+    QFile levelData( fileDirectory );
+    levelData.open( QIODevice::ReadOnly );
     QJsonDocument dataForLevel = QJsonDocument::fromJson( levelData.readAll() );
-    QJsonObject jsonObject = dataForLevel.object();
-    QJsonArray gravityArray = jsonObject["Gravity"].toArray();
-    levelToAdd->setGravity(Vector2(gravityArray[0].toDouble(), gravityArray[1].toDouble()));
+    QJsonObject data = dataForLevel.object();
+
+    //Set Ball and Goal Location
+    QJsonArray golfBallPosition = data["ball"].toArray();
+    QJsonArray goalPosition = data["flag"].toArray();
+    Level* levelToAdd = new Level( Vector2( golfBallPosition[0].toDouble(), golfBallPosition[1].toDouble() ),
+                                   Vector2( goalPosition[0].toDouble(), goalPosition[1].toDouble() ) );
+
+    //Gravity
+    QJsonObject gravity = data["gravity"].toObject();
+    levelToAdd->setGravityProperties( gravity["visible"].toBool(), gravity["editable"].toBool() );
+    QJsonArray gravityValues = gravity["values"].toArray();
+    levelToAdd->setGravity( Vector2( gravityValues[0].toDouble(), gravityValues[1].toDouble() ) );
+
+    //Wind
+    QJsonObject wind = data["wind"].toObject();
+    levelToAdd->setGravityProperties( wind["visible"].toBool(), wind["editable"].toBool() );
+    QJsonArray windValues = wind["values"].toArray();
+    levelToAdd->setWind(Vector2(windValues[0].toDouble(), windValues[1].toDouble()));
+
+    //Initial Vectors
+    QJsonArray jsonOfInitialVectors = data["initialVectors"].toArray();
+    QVector<Vector2> initialVectors;
+    for( QJsonValueRef vector : jsonOfInitialVectors ) {
+        initialVectors.push_back( Vector2(vector[0].toDouble(), vector[1].toDouble() ) );
+    }
+    levelToAdd->setInitialVectorEntries( initialVectors );
+
+    //Title and Description
+    levelToAdd->setLevelTitle( data["title"].toString() );
+    levelToAdd->setLevelDescription( data["description"].toString() );
+
+    //Input Mode
+    levelToAdd->setTransformMode( LevelJSONConverter::convertTransformModeToEnum(data["transformMode"].toString()) );
+    levelToAdd->setTransformEditable( data["transformEnabled"].toBool() );
 
     return levelToAdd;
 }
 
 void LevelJSONConverter::convertLevelToJSON(Level* level, QString fileName, QString title, QString description ) {
+    QString fileDirectory = "C:\\Users\\aller\\OneDrive\\Desktop\\Test\\" + fileName;
 
+    //Create different JSON objects
+    QJsonObject jsonLevelData;
+    QJsonObject gravity;
+    QJsonObject wind;
+
+    //Insert Editable Properties
+    gravity.insert( "editable", level->getGravityProperties().isEditable() );
+    wind.insert( "editable", level->getWindProperties().isEditable() );
+    gravity.insert( "viewable", level->getGravityProperties().isVisible() );
+    wind.insert( "viewable", level->getWindProperties().isVisible() );
+    jsonLevelData.insert( "transformEnabled", level->getTransformEditable() );
+    jsonLevelData.insert( "transformMode", convertEnumeratedTransformModeToString( level->getTransformMode() ));
+
+    //Insert ball and flag positions
+    jsonLevelData.insert( "ball", QJsonArray { level->getGolfBallPosition().x(), level->getGolfBallPosition().y() } );
+    jsonLevelData.insert( "flag", QJsonArray { level->getGoalPosition().x(), level->getGoalPosition().y() } );
+
+    //Insert gravity and wind vectors
+    gravity.insert( "values", QJsonArray { level->getGravity().x(), level->getGravity().y() } );
+    wind.insert( "values", QJsonArray { level->getWindVelocity().x(), level->getWindVelocity().y() } );
+
+    //Set Initial Vectors
+    QJsonArray initialVectors;
+    for( Vector2 initialVector : level->getInitialVectorEntries() )
+        initialVectors.append( QJsonArray{ initialVector.x(), initialVector.y() } );
+    jsonLevelData.insert( "initialVectors", initialVectors );
+
+    //Title and Description
+    jsonLevelData.insert("title", title);
+    jsonLevelData.insert("description", description);
+
+    //Insert gravity and wind objects into the level
+    jsonLevelData.insert("gravity", gravity );
+    jsonLevelData.insert("wind", wind );
+
+    //Turn that json object into a document and make a file.
+    QJsonDocument documentForLevelData( jsonLevelData );
+    QFile fileForLevelData( fileDirectory );
+
+    //Write to that file with the JSON info.
+    if(fileForLevelData.open(QIODevice::WriteOnly)) {
+        QTextStream stream( &fileForLevelData );
+        stream << documentForLevelData.toJson();
+        fileForLevelData.close();
+    }
+}
+
+TransformationMode LevelJSONConverter::convertTransformModeToEnum( QString stringOfEnum ) {
+    if( stringOfEnum == "Basic" ) {
+        return TransformationMode::Basic;
+    } else if( stringOfEnum == "Combo" ) {
+        return TransformationMode::Combo;
+    } else {
+        return TransformationMode::Transform;
+    }
+}
+
+QString LevelJSONConverter::convertEnumeratedTransformModeToString( TransformationMode mode ) {
+    if( mode == TransformationMode::Basic ) {
+        return "Basic";
+    } else if( mode == TransformationMode::Combo ) {
+        return "Combo";
+    } else {
+        return "Transform";
+    }
 }
 
