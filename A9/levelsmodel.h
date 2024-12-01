@@ -31,7 +31,10 @@ public:
 
     int getLevelsCount();
 
+    void readJSON();
+
 public slots:
+
     void loadLevel( int index );
 
     void updateWorld();

@@ -3,14 +3,23 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
-
+#include <QDir>
+#include <QApplication>
 LevelJSONConverter::LevelJSONConverter() {}
 
 Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
-    QString fileDirectory = "C:\\Users\\aller\\OneDrive\\Desktop\\Test\\" + fileName;
 
     //Open JSON to read.
-    QFile levelData( fileDirectory );
+    QDir projectDir(QCoreApplication::applicationDirPath());
+    for(int i = 0 ; i < 3 ; i++){
+        projectDir.cdUp();
+    }
+    QString fileDirectory = projectDir.filePath("Levels\\" + fileName);
+
+    QFile levelData(fileDirectory);
+    if (!levelData.exists()) {
+        return nullptr;
+    }
     levelData.open( QIODevice::ReadOnly );
     QJsonDocument dataForLevel = QJsonDocument::fromJson( levelData.readAll() );
     QJsonObject data = dataForLevel.object();

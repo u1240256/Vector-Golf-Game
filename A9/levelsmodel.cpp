@@ -10,6 +10,7 @@
 #include "levelsmodel.h"
 #include "level.h"
 #include "GolfMath/Vector2.h"
+#include "leveljsonconverter.h"
 
 
 LevelsModel::LevelsModel(QWidget *parent)
@@ -24,6 +25,21 @@ LevelsModel::LevelsModel(QWidget *parent)
     levels[1]->setLevelTitle( "Level #1" );
 
     currentLevelIndex = 0;
+    readJSON();
+}
+
+void LevelsModel::readJSON(){
+    int i = 1;
+    while(true){
+        QString fileName = "Level" + QString::number(i) + ".json";
+        Level* newLevel = LevelJSONConverter::convertJSONToLevel(fileName);
+        if (!newLevel) {
+            break;
+        }else{
+            levels.append(newLevel);
+        }
+        i++;
+    }
 }
 
 void LevelsModel::updateWorld() {

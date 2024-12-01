@@ -101,8 +101,6 @@ void MainWindow::onSelectButtonClicked(){
                 &SelectLevel::showLevelIntro);
 
         emit levelsModel->levelsCountUpdated(levelsModel->getLevelsCount());
-    }else {
-        qDebug() << "SelectLevel dialog already created";
     }
     selectLevelDialog->exec();
 }
