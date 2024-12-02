@@ -15,7 +15,7 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
         projectDir.cdUp();
     }
     QString fileDirectory = projectDir.filePath("Levels\\" + fileName);
-
+    qDebug() << fileDirectory;
     QFile levelData(fileDirectory);
     if (!levelData.exists()) {
         return nullptr;
