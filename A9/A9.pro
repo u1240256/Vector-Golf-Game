@@ -81,7 +81,8 @@ SOURCES += \
     vec2lineartransforminput.cpp \
     vector2input.cpp \
     vectorgolfinputwidgets.cpp \
-    vectoriousgolfconnections.cpp
+    vectoriousgolfconnections.cpp \
+    windialog.cpp
 
 HEADERS += \
     Box2D/Box2D.h \
@@ -156,7 +157,8 @@ HEADERS += \
     vec2lineartransforminput.h \
     vector2input.h \
     vectorgolfinputwidgets.h \
-    vectoriousgolfconnections.h
+    vectoriousgolfconnections.h \
+    windialog.h
 
 FORMS += \
     directionmagnitudedisplay.ui \
@@ -168,7 +170,8 @@ FORMS += \
     vec2comboinput.ui \
     vec2lineartransforminput.ui \
     vector2input.ui \
-    vectorgolfinputwidgets.ui
+    vectorgolfinputwidgets.ui \
+    windialog.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

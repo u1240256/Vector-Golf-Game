@@ -92,6 +92,9 @@ border-right-width: 0px;
          <bold>true</bold>
         </font>
        </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(255, 255, 255);</string>
+       </property>
        <property name="text">
         <string/>
        </property>
@@ -199,6 +202,9 @@ border-right-width: 0px;
          <pointsize>10</pointsize>
          <bold>true</bold>
         </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(255, 255, 255);</string>
        </property>
        <property name="text">
         <string/>

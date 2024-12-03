@@ -20,18 +20,18 @@
 #include <QApplication>
 
 Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
-
     //Open JSON to read.
-    QDir projectDir(QCoreApplication::applicationDirPath());
-    for(int i = 0 ; i < 3 ; i++){
+    QDir projectDir( QCoreApplication::applicationDirPath() );
+    for( int i = 0 ; i < 3 ; i++ ) {
         projectDir.cdUp();
     }
     QString fileDirectory = projectDir.filePath("Levels\\" + fileName);
-    qDebug() << fileDirectory;
+
     QFile levelData(fileDirectory);
     if (!levelData.exists()) {
         return nullptr;
     }
+
     levelData.open( QIODevice::ReadOnly );
     QJsonDocument dataForLevel = QJsonDocument::fromJson( levelData.readAll() );
     QJsonObject data = dataForLevel.object();
@@ -52,13 +52,13 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     QJsonObject wind = data["wind"].toObject();
     levelToAdd->setWindProperties(wind["viewable"].toBool(), wind["editable"].toBool() );
     QJsonArray windValues = wind["values"].toArray();
-    levelToAdd->setWind(Vector2(windValues[0].toDouble(), windValues[1].toDouble()));
+    levelToAdd->setWind( Vector2( windValues[0].toDouble(), windValues[1].toDouble() ) );
 
     //Initial Vectors
     QJsonArray jsonOfInitialVectors = data["initialVectors"].toArray();
     QVector<Vector2> initialVectors;
     for( QJsonValueRef vector : jsonOfInitialVectors ) {
-        initialVectors.push_back( Vector2(vector[0].toDouble(), vector[1].toDouble() ) );
+        initialVectors.push_back( Vector2( vector[0].toDouble(), vector[1].toDouble() ) );
     }
     levelToAdd->setInitialVectorEntries( initialVectors );
 
@@ -72,10 +72,9 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
                                  Vector2( obstacleTopRightCorner[0].toDouble(), obstacleTopRightCorner[1].toDouble() ) );
     }
 
-    //Title and Description
+    //Title, Description, Par, and Tutorial
     levelToAdd->setLevelTitle( data["title"].toString() );
     levelToAdd->setLevelDescription( data["description"].toString() );
-
     //Input Mode
     levelToAdd->setTransformMode( LevelJSONConverter::convertTransformModeToEnum(data["transformMode"].toString()) );
     levelToAdd->setTransformEditable( data["transformEnabled"].toBool() );
@@ -83,12 +82,12 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     return levelToAdd;
 }
 
-void LevelJSONConverter::convertLevelToJSON(Level* level, QString fileName, QString title, QString description ) {
-    QDir projectDir(QCoreApplication::applicationDirPath());
-    for(int i = 0 ; i < 3 ; i++){
+void LevelJSONConverter::convertLevelToJSON( Level* level, QString fileName ) {
+    QDir projectDir( QCoreApplication::applicationDirPath() );
+    for( int i = 0 ; i < 3 ; i++ ) {
         projectDir.cdUp();
     }
-    QString fileDirectory = projectDir.filePath("Levels\\" + fileName);
+    QString fileDirectory = projectDir.filePath( "Levels\\" + fileName );
 
     //Create different JSON objects
     QJsonObject jsonLevelData;
@@ -125,9 +124,11 @@ void LevelJSONConverter::convertLevelToJSON(Level* level, QString fileName, QStr
     }
     jsonLevelData.insert( "obstacles", obstaclePositions );
 
-    //Title and Description
-    jsonLevelData.insert( "title", title );
-    jsonLevelData.insert( "description", description );
+    //Title, Description, Par, and Tutorial
+    jsonLevelData.insert( "title", level->getLevelTitle() );
+    jsonLevelData.insert( "description", level->getLevelDescription() );
+    jsonLevelData.insert( "tutorial", level->getLevelTutorial() );
+    jsonLevelData.insert( "par", level->getLevelPar() );
 
     //Insert gravity and wind objects into the level
     jsonLevelData.insert( "gravity", gravity );
@@ -138,7 +139,7 @@ void LevelJSONConverter::convertLevelToJSON(Level* level, QString fileName, QStr
     QFile fileForLevelData( fileDirectory );
 
     //Write to that file with the JSON info.
-    if(fileForLevelData.open(QIODevice::WriteOnly)) {
+    if( fileForLevelData.open( QIODevice::WriteOnly ) ) {
         QTextStream stream( &fileForLevelData );
         stream << documentForLevelData.toJson();
         fileForLevelData.close();
@@ -162,6 +163,51 @@ QString LevelJSONConverter::convertEnumeratedTransformModeToString( Transformati
         return "Combo";
     } else {
         return "Transform";
+    }
+}
+
+void LevelJSONConverter::saveLevelProgress( QVector<Level*> levels ) {
+    QDir projectDir( QCoreApplication::applicationDirPath() );
+    for( int i = 0 ; i < 3 ; i++ ) {
+        projectDir.cdUp();
+    }
+    QString fileDirectory = projectDir.filePath( "Levels\\LevelProgress" );
+
+    QJsonObject levelProgression;
+    for( Level* level : levels ) {
+        QJsonObject levelCompletionData;
+        levelCompletionData.insert( "levelCompletion", 3);
+        levelCompletionData.insert( "bestScore", level->getBestScore() );
+        levelProgression.insert( level->getLevelTitle(), levelCompletionData );
+    }
+
+    //Turn that json object into a document and make a file.
+    QJsonDocument documentForLevelProgression( levelProgression );
+    QFile fileForLevelProgression( fileDirectory );
+
+    //Write to that file with the JSON info.
+    if(fileForLevelProgression.open(QIODevice::WriteOnly)) {
+        QTextStream stream( &fileForLevelProgression );
+        stream << documentForLevelProgression.toJson();
+        fileForLevelProgression.close();
+    }
+}
+
+void LevelJSONConverter::loadLevelProgress( QVector<Level*> levels ) {
+    QDir projectDir(QCoreApplication::applicationDirPath());
+    for( int i = 0 ; i < 3 ; i++ ) {
+        projectDir.cdUp();
+    }
+    QString fileDirectory = projectDir.filePath( "Levels\\LevelProgress" );
+    QFile levelProgression( fileDirectory );
+
+    levelProgression.open( QIODevice::ReadOnly );
+    QJsonDocument progressionForLevels = QJsonDocument::fromJson( levelProgression.readAll() );
+    QJsonObject progressionData = progressionForLevels.object();
+    for( Level* level : levels ) {
+        QJsonObject progressionOfLevel = progressionData[level->getLevelTitle()].toObject();
+        level->setLevelCompleted( progressionOfLevel["levelCompleted"].toBool() );
+        level->setBestScore( progressionOfLevel["bestScore"].toInt() );
     }
 }
 

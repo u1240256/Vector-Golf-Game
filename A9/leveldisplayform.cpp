@@ -79,7 +79,7 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
 
 void LevelDisplayForm::drawGrid( QPainter& painter ) {
     // Update coordinates if grid is resized.
-    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), 30);
+    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), this->width() / 20 );
 
     drawRect(painter,
              gridCoordinates.getGridCoordinates( Vector2( 0, levelHeight ) ),
@@ -297,11 +297,13 @@ void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 en
 }
 
 void LevelDisplayForm::drawObstacles( QPainter& painter ) {
-    for( QVector<Vector2> singleObstacleCornerPositions : obstacleCornerPositions ) {
+    for( const auto &singleObstacleCornerPositions : obstacleCornerPositions ) {
         QVector<Vector2> scaledObstacleCornerPositions;
+
         for ( Vector2 corner : singleObstacleCornerPositions ) {
             scaledObstacleCornerPositions.push_back( gridCoordinates.getGridCoordinates( corner ) );
         }
+
         drawPolygon( painter,
                  scaledObstacleCornerPositions,
                  QPen( Qt::white ),

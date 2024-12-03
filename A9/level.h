@@ -47,6 +47,8 @@ class Level
 {
     // Information about the level.
 
+    bool levelCompleted = false;
+
     // Current transformation mode.
     TransformationMode transformMode = TransformationMode::Basic;
 
@@ -85,6 +87,15 @@ class Level
 
     // Description of the level.
     QString levelDescription;
+
+    // Tutorial text for the level.
+    QString levelTutorial;
+
+    // Par for the level.
+    int levelPar;
+
+    // Best score that player has achieved on the level.
+    int bestScore;
 
     // Storage of simulation objects.
     b2World world;
@@ -225,10 +236,33 @@ public:
     ///
     QString getLevelDescription();
 
+    /// \brief Gets a longer tutorial-style text about the level.
+    /// \return A `QString` representing the level tutorial.
     ///
-    /// \brief setGolfBallVelocity Sets the velocity of the golf ball.
-    /// \param golfBallVelocity A `Vector2` representing the new velocity.
+    QString getLevelTutorial();
+
     ///
+    /// \brief Gets the goal for the number of shots in the level.
+    /// \return An int representing the goal number of shots.
+    ///
+    int getLevelPar();
+
+    ///
+    /// \brief Gets the users lowest score on the level.
+    /// \return An int representing the lowest score by the user on the level.
+    ///
+    int getBestScore();
+
+    ///
+    /// \brief Gets whether the level has been completed.
+    /// \return A bool representing whether the level has been completed.
+    ///
+    bool getLevelCompleted();
+
+    /**
+     * @brief Sets the velocity of the golf ball.
+     * @param golfBallVelocity A `Vector2` representing the new velocity.
+     */
     void setGolfBallVelocity( Vector2 golfBallVelocity );
 
     ///
@@ -308,10 +342,33 @@ public:
     ///
     void setLevelDescription( QString description ) ;
 
+    /// \brief Sets the tutorial for the level.
+    /// \param tutorial - A tutorial teaching the level's mechanics.
     ///
-    /// \brief swingClub Simulates a swing of the golf club.
-    /// Updates the golf ball's velocity based on the swing vector.
+    void setLevelTutorial( QString tutorial );
+
     ///
+    /// \brief Sets the par for a level.
+    /// \param par - An int representing the par of the level.
+    ///
+    void setLevelPar( int par );
+
+    ///
+    /// \brief Sets the lowest score on the level.
+    /// \param score - New lowest score for the level.
+    ///
+    void setBestScore( int score );
+
+    ///
+    /// \brief Sets whether the level has been completed before.
+    /// \param completed - Whether the level has been completed before.
+    ///
+    void setLevelCompleted( bool completed );
+
+    /**
+     * @brief Simulates a swing of the golf club.
+     * Updates the golf ball's velocity based on the swing vector.
+     */
     void swingClub();
 
     ///
@@ -320,13 +377,10 @@ public:
     void resetGolfBallPosition();
 
 private:
-    // Boolean flag indicates whether the level is completed.
-    bool levelCompleted = false;
-
-    ///
-    /// \brief setGoal Sets the position of the goal.
-    /// \param goalLocation The new position of the goal.
-    ///
+    /**
+     * @brief Sets the position of the goal.
+     * @param goalLocation The new position of the goal.
+     */
     void setGoal( Vector2 goalLocation );
 };
 
