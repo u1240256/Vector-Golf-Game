@@ -79,7 +79,7 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     return levelToAdd;
 }
 
-void LevelJSONConverter::convertLevelToJSON(Level* level, QString fileName, QString title, QString description ) {
+void LevelJSONConverter::convertLevelToJSON(Level* level, QString fileName ) {
     QDir projectDir(QCoreApplication::applicationDirPath());
     for(int i = 0 ; i < 3 ; i++){
         projectDir.cdUp();
@@ -122,8 +122,8 @@ void LevelJSONConverter::convertLevelToJSON(Level* level, QString fileName, QStr
     jsonLevelData.insert( "obstacles", obstaclePositions );
 
     //Title and Description
-    jsonLevelData.insert( "title", title );
-    jsonLevelData.insert( "description", description );
+    jsonLevelData.insert( "title", level->getLevelTitle() );
+    jsonLevelData.insert( "description", level->getLevelDescription() );
 
     //Insert gravity and wind objects into the level
     jsonLevelData.insert( "gravity", gravity );
@@ -161,11 +161,21 @@ QString LevelJSONConverter::convertEnumeratedTransformModeToString( Transformati
     }
 }
 
-void LevelJSONConverter::saveLevelProgress( QVector<Level*> levels, QString fileName ) {
+void LevelJSONConverter::saveLevelProgress( QVector<Level*> levels ) {
+    QDir projectDir(QCoreApplication::applicationDirPath());
+    for(int i = 0 ; i < 3 ; i++){
+        projectDir.cdUp();
+    }
+    QString fileDirectory = projectDir.filePath( "Levels\\LevelProgress" );
+
 
 }
 
-void LevelJSONConverter::loadLevelProgress( QVector<Level*> levels, QString fileName ) {
-
+void LevelJSONConverter::loadLevelProgress( QVector<Level*> levels ) {
+    QDir projectDir(QCoreApplication::applicationDirPath());
+    for(int i = 0 ; i < 3 ; i++){
+        projectDir.cdUp();
+    }
+    QString fileDirectory = projectDir.filePath( "Levels\\LevelProgress" );
 }
 

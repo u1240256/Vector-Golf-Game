@@ -23,7 +23,7 @@ public:
     /// \param title - Title of the level
     /// \param description - Description of the level
     ///
-    static void convertLevelToJSON( Level* level, QString fileName, QString title, QString description );
+    static void convertLevelToJSON( Level* level, QString fileName );
 
     ///
     /// \brief convertJSONToLevel - Converts a JSON file back into a Level and returns a pointer to that level
