@@ -379,9 +379,6 @@ public:
     void resetGolfBallPosition();
 
 private:
-    // Boolean flag indicates whether the level is completed.
-    bool levelCompleted = false;
-
     /**
      * @brief Sets the position of the goal.
      * @param goalLocation The new position of the goal.
