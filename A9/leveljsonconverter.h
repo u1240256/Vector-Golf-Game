@@ -23,7 +23,7 @@ public:
     /// \param title - Title of the level
     /// \param description - Description of the level
     ///
-    static void convertLevelToJSON( Level* level, QString fileName, QString title, QString description );
+    static void convertLevelToJSON( Level* level, QString fileName );
 
     ///
     /// \brief convertJSONToLevel - Converts a JSON file back into a Level and returns a pointer to that level
@@ -31,6 +31,20 @@ public:
     /// \return
     ///
     static Level* convertJSONToLevel( QString fileName );
+
+    ///
+    /// \brief saveLevelProgress - Saves the progression of the levels
+    /// \param levels - A QVector of the levels so we can save their completion and certain data
+    /// \param fileName - Name of the file to save as
+    ///
+    static void saveLevelProgress( QVector<Level*> levels );
+
+    ///
+    /// \brief loadLevelProgress - Loads the progression of levels
+    /// \param levels - The levels to update progress in
+    /// \param fileName - Name of the file to load from
+    ///
+    static void loadLevelProgress( QVector<Level*> levels );
 
 private:
     ///

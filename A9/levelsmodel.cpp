@@ -16,14 +16,6 @@
 LevelsModel::LevelsModel(QWidget *parent)
     : QWidget{parent}
 {
-    levels.push_back( new Level( Vector2(50, 20), Vector2(4, 1) ) );
-    levels[0]->addObstacle( Vector2( 10,0 ), Vector2( 15,10 ) );
-    levels[0]->setTransformEditable( true );
-
-    levels.push_back( new Level( Vector2(0, 10), Vector2(50, 10)));
-    levels[1]->addObstacle( Vector2(48, 0), Vector2( 52, 9 ));
-    levels[1]->setLevelTitle( "Level #1" );
-
     currentLevelIndex = 0;
     readJSON();
 }
@@ -31,12 +23,12 @@ LevelsModel::LevelsModel(QWidget *parent)
 void LevelsModel::readJSON(){
     int i = 1;
     while(true){
-        QString fileName = "Level" + QString::number(i) + ".json";
-        Level* newLevel = LevelJSONConverter::convertJSONToLevel(fileName);
+        QString fileName = "Level" + QString::number( i ) + ".json";
+        Level* newLevel = LevelJSONConverter::convertJSONToLevel( fileName );
         if (!newLevel) {
             break;
         }else{
-            levels.append(newLevel);
+            levels.append( newLevel );
         }
         i++;
     }
@@ -51,6 +43,11 @@ void LevelsModel::updateWorld() {
     emit updateVelocities( isPreview, golfBallVelocity, levels[ currentLevelIndex ]->getWindVelocity() );
 
     if( levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
+        if ( levels[ currentLevelIndex ]->getBestScore() > swingCount ) {
+            levels[ currentLevelIndex ]->setBestScore( swingCount );
+        }
+
+        levels[ currentLevelIndex ]->setLevelCompleted( true );
         emit levelCompleted();
         emit ballEnteredHole();
     }
@@ -64,11 +61,11 @@ void LevelsModel::hitBall() {
     levels[ currentLevelIndex ]->swingClub();
 }
 
-Level* LevelsModel::getLevel(int index){
+Level* LevelsModel::getLevel( int index ) {
     return levels[ index ];
 }
 
-void LevelsModel::loadLevel(int index) {
+void LevelsModel::loadLevel( int index ) {
     swingCount = 0;
 
     currentLevelIndex = index;
@@ -97,9 +94,8 @@ void LevelsModel::incrementSwings() {
 
 void LevelsModel::resetBallPosition() {
     if( !levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
-
-    swingCount = 0;
-    levels[ currentLevelIndex ]->resetGolfBallPosition();
+        swingCount = 0;
+        levels[ currentLevelIndex ]->resetGolfBallPosition();
     }
     emit updateSwingCount( swingCount );
 }
