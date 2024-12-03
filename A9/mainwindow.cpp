@@ -22,13 +22,16 @@
 #include <QLabel>
 #include <QDebug>
 
+const QString MainWindow::PROGRAM_TITLE = "Vectorious Golf";
+const QString MainWindow::WELCOME_MESSAGE = "Welcome to Vectorious Golf! ";
+
 MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
     , levelDisplayForm(levelDisplayForm)
     , levelsModel(levelsModel)
     , selectLevelDialog(nullptr)
-    , levelInfoDialog( InfoDialog( this ) )
+    , infoDialog( InfoDialog( this ) )
 {
     ui->setupUi(this);
     ui->levelDisplayLayout->addWidget( levelDisplayForm );
@@ -36,6 +39,8 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
 
     // directionMagnitudeDisplayWidget = new directionmagnitudedisplay(this);
     // ui->horizontalLayout_2->insertWidget(0, directionMagnitudeDisplayWidget);
+    this->setWindowTitle( PROGRAM_TITLE );
+    displayInfo( PROGRAM_TITLE, WELCOME_MESSAGE );
 
     connect( ui->swingButton,
              &QPushButton::clicked,
@@ -74,10 +79,9 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     connect( ui->viewTutorialButton,
              &QPushButton::clicked,
              this,
-             qOverload<>( &MainWindow::displayLevelInfo ) );
+             qOverload<>( &MainWindow::displayInfo ) );
 
     levelsModel->loadLevel( 0 );
-
 }
 
 MainWindow::~MainWindow()
@@ -172,25 +176,25 @@ void MainWindow::getLevelIntro(int index){
     emit showLevelIntro( title, description );
 }
 
-void MainWindow::displayLevelInfo( QString title, QString tutorial ){
-    levelInfoDialog.setTitleAndDescription( title, tutorial );
-    displayLevelInfo();
+void MainWindow::displayInfo( QString title, QString description ){
+    infoDialog.setTitleAndDescription( title, description );
+    displayInfo();
 }
 
-void MainWindow::displayLevelInfo(){
-    if( levelInfoDialog.isVisible() ){
-        levelInfoDialog.move( this->pos().x(), this->pos().y() );
-        levelInfoDialog.resize( this->width(), this->height() );
+void MainWindow::displayInfo(){
+    if( infoDialog.isVisible() ){
+        infoDialog.move( this->pos().x(), this->pos().y() );
+        infoDialog.resize( this->width(), this->height() );
     }
     else {
-        levelInfoDialog.show();
+        infoDialog.show();
     }
 }
 
 void MainWindow::resizeEvent( QResizeEvent* ){
-    levelInfoDialog.resize( this->width(), this->height() );
+    infoDialog.resize( this->width(), this->height() );
 }
 
 void MainWindow::moveEvent( QMoveEvent* ){
-    levelInfoDialog.move( this->pos().x(), this->pos().y() );
+    infoDialog.move( this->pos().x(), this->pos().y() );
 }

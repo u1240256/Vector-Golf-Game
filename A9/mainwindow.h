@@ -48,8 +48,8 @@ public slots:
     void setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable );
     void setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable );
     void getLevelIntro( int index );
-    void displayLevelInfo( QString title, QString tutorial );
-    void displayLevelInfo();
+    void displayInfo( QString title, QString description );
+    void displayInfo();
 
 private slots:
     void onResetButtonClicked();
@@ -71,8 +71,10 @@ private:
     LevelDisplayForm* levelDisplayForm;
     LevelsModel* levelsModel;
     SelectLevel* selectLevelDialog;
-    InfoDialog levelInfoDialog;
+    InfoDialog infoDialog;
     void resizeEvent( QResizeEvent* );
     void moveEvent( QMoveEvent* );
+    static const QString PROGRAM_TITLE;
+    static const QString WELCOME_MESSAGE;
 };
 #endif // MAINWINDOW_H
