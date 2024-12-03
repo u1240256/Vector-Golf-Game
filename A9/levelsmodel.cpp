@@ -31,12 +31,12 @@ LevelsModel::LevelsModel(QWidget *parent)
 void LevelsModel::readJSON(){
     int i = 1;
     while(true){
-        QString fileName = "Level" + QString::number(i) + ".json";
-        Level* newLevel = LevelJSONConverter::convertJSONToLevel(fileName);
+        QString fileName = "Level" + QString::number( i ) + ".json";
+        Level* newLevel = LevelJSONConverter::convertJSONToLevel( fileName );
         if (!newLevel) {
             break;
         }else{
-            levels.append(newLevel);
+            levels.append( newLevel );
         }
         i++;
     }
@@ -51,7 +51,7 @@ void LevelsModel::updateWorld() {
     emit updateVelocities( isPreview, golfBallVelocity, levels[ currentLevelIndex ]->getWindVelocity() );
 
     if( levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
-        if ( levels[currentLevelIndex ]->getBestScore() > swingCount ) {
+        if ( levels[ currentLevelIndex ]->getBestScore() > swingCount ) {
             levels[ currentLevelIndex ]->setBestScore( swingCount );
         }
 
