@@ -290,11 +290,13 @@ void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 en
 }
 
 void LevelDisplayForm::drawObstacles( QPainter& painter ) {
-    for( QVector<Vector2> singleObstacleCornerPositions : obstacleCornerPositions ) {
+    for( const auto &singleObstacleCornerPositions : obstacleCornerPositions ) {
         QVector<Vector2> scaledObstacleCornerPositions;
+
         for ( Vector2 corner : singleObstacleCornerPositions ) {
             scaledObstacleCornerPositions.push_back( gridCoordinates.getGridCoordinates( corner ) );
         }
+
         drawPolygon( painter,
                  scaledObstacleCornerPositions,
                  QPen( Qt::white ),
