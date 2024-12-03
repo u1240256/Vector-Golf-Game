@@ -1,3 +1,18 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * selectleveldialog.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: ...
+ *
+ * This source file defines the `SelectLevel` class, which provides a dialog
+ * interface for users to select and load different game levels. The class
+ * includes functionality to display level intros, update the available level
+ * count, and signal level selection to other components.
+ */
+
 #include "selectleveldialog.h"
 #include "ui_selectleveldialog.h"
 

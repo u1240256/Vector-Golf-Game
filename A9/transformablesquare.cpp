@@ -1,3 +1,18 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * transformablesquare.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: ...
+ *
+ * This source file defines the `TransformableSquare` class, which represents
+ * a square that can undergo matrix-based transformations, such as scaling,
+ * rotation, and translation. The square is represented in a Box2D physics
+ * world and includes functionality to create and update its physical properties.
+ */
+
 #include "transformablesquare.h"
 
 #include "GolfMath/Vector2.h"

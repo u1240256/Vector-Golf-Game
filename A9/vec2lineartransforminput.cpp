@@ -1,3 +1,19 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * vec2lineartransforminput.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: ...
+ *
+ * This source file defines the `Vec2LinearTransformInput` class, which allows
+ * users to interact with a vector and apply a linear transformation to it using
+ * a 2x2 matrix. The class extends `AbstractVectorInput` and provides methods
+ * for setting and retrieving the pre-transformed vector and transformation
+ * matrix entries, as well as handling user input updates and validations.
+ */
+
 #include "vec2lineartransforminput.h"
 #include "ui_vec2lineartransforminput.h"
 #include "invalidexpressionexception.h"

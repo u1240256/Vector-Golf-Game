@@ -1,3 +1,18 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * transformablerect.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: ...
+ *
+ * This source file defines the `TransformableRect` class, which represents a
+ * rectangle that can undergo transformations such as scaling, rotation, and
+ * translation. The class provides methods to retrieve the rectangle's
+ * corners and apply matrix-based transformations.
+ */
+
 #include "transformablerect.h"
 #include "transformablesquare.h"
 #include "GolfMath/Vector2.h"

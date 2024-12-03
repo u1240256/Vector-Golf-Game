@@ -1,3 +1,19 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * mainwindow.h
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: ...
+ *
+ * This header file defines the `MainWindow` class, which serves as the primary
+ * user interface for the educational app. It integrates multiple components.
+ * The class also manages signals and slots to coordinate
+ * between UI elements and application logic.
+ */
+
+
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 

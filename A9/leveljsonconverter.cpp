@@ -1,11 +1,15 @@
 /* Assignment 9: Educational App
  * CS 3505
- * leveljsonconverter.cpp
+ * leveljsonconverter.h
  * Authors:
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
  * End Date: 12/3/24
+ * This source file defines the `LevelJSONConverter` class, which provides
+ * static methods to serialize and deserialize `Level` objects to and from
+ * JSON files. The class also includes helper methods to handle the conversion
+ * of `TransformationMode` enums to and from QString for JSON storage.
  */
 #include "leveljsonconverter.h"
 #include <QFile>

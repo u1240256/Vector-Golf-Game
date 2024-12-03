@@ -1,12 +1,16 @@
 /* Assignment 9: Educational App
  * CS 3505
- * levelsmodel.cpp
+ * levelsmodel.h
  * Authors:
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
  * End Date: ...
+ *
+ * This source file defines the `LevelsModel` class, which manages the logic
+ * and data for multiple levels in the educational app.
  */
+
 #include "levelsmodel.h"
 #include "level.h"
 #include "GolfMath/Vector2.h"

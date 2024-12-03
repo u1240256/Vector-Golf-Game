@@ -6,6 +6,9 @@
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
  * End Date: ...
+ *
+ * This header file defines the `LevelsModel` class, which manages the logic
+ * and data for multiple levels in the educational app.
  */
 #ifndef LEVELSMODEL_H
 #define LEVELSMODEL_H

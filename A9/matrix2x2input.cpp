@@ -1,3 +1,19 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * matrix2x2input.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: ...
+ *
+ * This source file defines the `Matrix2x2Input` class, which provides a user
+ * interface for inputting and interacting with 2x2 matrices. It supports
+ * functionalities like setting individual or complete matrix entries,
+ * caching user inputs, and handling read-only states. The class emits signals
+ * to notify changes in matrix inputs.
+ */
+
 #include "matrix2x2input.h"
 #include "ui_matrix2x2input.h"
 #include "GolfMath/Matrix2x2.h"

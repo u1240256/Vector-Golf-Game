@@ -1,3 +1,17 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * customlineedit.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: ...
+ *
+ * This source file defines the `CustomLineEdit` class, which extends the functionality
+ * of the standard QLineEdit widget in Qt. It provides additional features, such as
+ * setting custom styles for focus and read-only states.
+ */
+
 #include "customlineedit.h"
 
 CustomLineEdit::CustomLineEdit( QWidget* parent )

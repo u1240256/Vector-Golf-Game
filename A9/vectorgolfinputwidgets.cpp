@@ -1,3 +1,21 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * vectorgolfinputwidgets.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: ...
+ *
+ * This source file defines the `VectorGolfInputWidgets` class, which provides
+ * a flexible UI for managing vector and matrix inputs associated with gameplay
+ * mechanics such as swing vectors, gravity, wind, and global transformations.
+ * It supports different modes for vector input, including linear combination
+ * and matrix transformations, and offers validation functionality for user inputs.
+ * The class handles user interaction, signal emissions for input changes, and
+ * input validation with error feedback.
+ */
+
 #include "vectorgolfinputwidgets.h"
 #include "ui_vectorgolfinputwidgets.h"
 #include "abstractvectorinput.h"

@@ -1,3 +1,17 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * vec2comboinput.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: ...
+ *
+ * This source file defines the `Vec2ComboInput` class, which allows users to
+ * input and interact with two vectors, combining them into a single resultant
+ * vector.
+ */
+
 #include "GolfMath/Vector2.h"
 #include "vec2comboinput.h"
 #include "ui_vec2comboinput.h"

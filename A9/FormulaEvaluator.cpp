@@ -1,3 +1,17 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * formulaevaluator.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: ...
+ *
+ * This source file declares utility functions for evaluating mathematical formulas
+ * and handling numerical errors. It includes functions to evaluate a formula
+ * represented as a QString and to round numbers within a specified error range.
+ */
+
 #include "FormulaEvaluator.h"
 #include "tinyexpr/tinyexpr.h"
 #include "invalidexpressionexception.h"
