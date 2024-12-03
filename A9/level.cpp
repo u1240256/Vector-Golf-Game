@@ -6,12 +6,18 @@
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
  * End Date: ...
+ * This source file implements the `Level` class, which encapsulates
+ * the properties and behaviors of a golf simulation level. It uses
+ * Box2D for physics simulation and provides functionalities for
+ * handling obstacles, transformations, and ball interactions.
  */
 #include "level.h"
 #include "contactlistener.h"
 #include "GolfMath/Matrix2x2.h"
 #include "transformablerect.h"
 
+
+// Constructor for the `Level` class.
 Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f, -9.8f ) ) {
     golfBallStartPosition = golfBallStartPos;
     flagPosition = goalPos;
@@ -106,16 +112,9 @@ Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f,
     world.SetContactListener( contactListener );
 }
 
-
+// Updates the Box2D world.
 void Level::updateWorld() {
     world.Step(1.0/60.0, 6, 2);
-
-    // if (contactListener->checkLevelCompleted()) {
-    //     golfBall->SetLinearVelocity(b2Vec2(0.0f, 0.0f));
-    //     golfBall->SetAngularVelocity(0.0f);
-    //     // Optionally, set the ball to be inactive:
-    //     golfBall->SetType(b2_staticBody);
-    // }
 
     if (contactListener->checkLevelCompleted() && !levelCompleted) {
         // Deactivate the ball to remove it from the simulation
@@ -125,14 +124,17 @@ void Level::updateWorld() {
     }
 }
 
+// Gets the position of the goal.
 Vector2 Level::getGoalPosition() {
     return Vector2(goal->GetPosition().x, goal->GetPosition().y);
 }
 
+// Gets the position of the golf ball.
 Vector2 Level::getGolfBallPosition() {
     return Vector2(golfBall->GetPosition().x, golfBall->GetPosition().y );
 }
 
+// Sets the goal position and creates the flag.
 void Level::setGoal(Vector2 goalLocation) {
     b2BodyDef goalDef;
     goalDef.type = b2_staticBody;
@@ -146,6 +148,7 @@ void Level::setGoal(Vector2 goalLocation) {
     fixtureDef.shape = &goalShape;
     goal->CreateFixture(&fixtureDef);
 
+    // Flag setup
     b2BodyDef flagDef;
     flagDef.type = b2_staticBody;
     flagDef.position.Set(goalLocation.x(), goalLocation.y() + 1.5f);
@@ -161,16 +164,20 @@ void Level::setGoal(Vector2 goalLocation) {
     flag->CreateFixture(&flagFixtureDef);
 }
 
+// Gets the contact listener for the level.
 ContactListener& Level::getContactListener() {
     return *contactListener;
 }
 
+// Simulates a swing of the golf club.
 void Level::swingClub() {
+    // Applies velocity to the golf ball based on the swing vector and environment forces.
     if ( golfBall->GetLinearVelocity().Length() == 0 ) {
         golfBall->SetLinearVelocity((swingVector + wind).asb2Vec2() + 0.1 * world.GetGravity());
     }
 }
 
+// Gets the golf ball's velocity.
 Vector2 Level::getGolfBallVelocity( bool& isPreview ) {
     if ( golfBall->GetLinearVelocity().Length() == 0 ) {
         isPreview = true;
@@ -182,6 +189,7 @@ Vector2 Level::getGolfBallVelocity( bool& isPreview ) {
 
 }
 
+// Gets the corners of all obstacles in the level.
 QVector<QVector<Vector2>> Level::getObstacleCorners() {
     QVector<QVector<Vector2>> obstacleCornerPositions;
     for(TransformableRect* obstacle : obstacles ) {
@@ -191,14 +199,17 @@ QVector<QVector<Vector2>> Level::getObstacleCorners() {
     return obstacleCornerPositions;
 }
 
+// Sets the gravity vector.
 void Level::setGravity( Vector2 newGravity ) {
     world.SetGravity( newGravity.asb2Vec2() );
 }
 
+// Sets the new wind vector.
 void Level::setWind( Vector2 newWind ) {
     this->wind = newWind;
 }
 
+// Sets the global transform 2X2 matrix
 void Level::setGlobalTransform( Matrix2x2 globalTransform ) {
     this->globalTransform = globalTransform;
     for(TransformableRect* obstacle : obstacles ) {
@@ -206,72 +217,89 @@ void Level::setGlobalTransform( Matrix2x2 globalTransform ) {
     }
 }
 
+// Sets the golf ball velocity vector.
 void Level::setGolfBallVelocity( Vector2 golfBallVelocity ) {
     swingVector = golfBallVelocity;
 }
 
+// Sets the wind velocity vector.
 Vector2 Level::getWindVelocity() {
     return wind;
 }
 
+// Resets the golf ball's position.
 void Level::resetGolfBallPosition() {
     golfBall->SetTransform( golfBallStartPosition.asb2Vec2(), 0 );
     golfBall->SetLinearVelocity( 0.1 * world.GetGravity() );
 }
 
+// Adds a new obstacle to the level.
 void Level::addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition ) {
     TransformableRect* obstacle = new TransformableRect(bottomLeftPosition, topRightPosition, &world );
     obstacles.push_back( obstacle );
 }
 
+// Sets the visibility and editability of the gravity widget.
 void Level::setGravityProperties( bool isVisible, bool isEditable ) {
     gravityWidget = WidgetSettings( isVisible, isEditable );
 }
 
+// Sets the visibility and editability of the wind widget.
 void Level::setWindProperties( bool isVisible, bool isEditable ) {
     windWidget = WidgetSettings( isVisible, isEditable );
 }
 
+// Sets the visibility and editability of the global transformation widget.
 void Level::setGlobalTransformProperties( bool isVisible, bool isEditable ) {
     globalTransformWidget = WidgetSettings( isVisible, isEditable );
 }
 
+// Gets the current gravity vector.
 Vector2 Level::getGravity() {
     return Vector2( world.GetGravity() );
 }
 
+// Gets the global transformation matrix for the level.
 Matrix2x2 Level::getGlobalTransformation() {
     return globalTransform;
 }
 
+// Gets the visibility and editability properties of the gravity widget.
 WidgetSettings Level::getGravityProperties() {
     return gravityWidget;
 }
 
+// Gets the visibility and editability properties of the wind widget.
 WidgetSettings Level::getWindProperties() {
     return windWidget;
 }
 
+// Gets the visibility and editability properties of the global transformation widget.
 WidgetSettings Level::getGlobalTransformationProperties() {
     return globalTransformWidget;
 }
 
+// Gets the current transformation mode for the level.
 TransformationMode Level::getTransformMode() {
     return transformMode;
 }
 
+// Sets the transformation mode for the level.
 void Level::setTransformMode( TransformationMode mode ) {
     transformMode = mode;
 }
 
+// Gets the initial vector entries for the level.
 QVector<Vector2> Level::getInitialVectorEntries() {
     return initialVectorEntries;
 }
 
+// Sets the initial vector entries for the level.
 void Level::setInitialVectorEntries( QVector<Vector2> entries ) {
     initialVectorEntries = entries;
 }
 
+// Gets the initial corners of all obstacles in the level.
 QVector<QVector<Vector2>> Level::getInitialObstacleCorners() {
     QVector<QVector<Vector2>> initialObstacleCorners;
     for( TransformableRect* obstacle : obstacles ) {
@@ -279,26 +307,33 @@ QVector<QVector<Vector2>> Level::getInitialObstacleCorners() {
     }
     return initialObstacleCorners;
 }
+
+// Sets whether transformations are editable in the level.
 void Level::setTransformEditable( bool editable ) {
     transformEditable = editable;
 }
 
+// Checks if transformations are editable in the level.
 bool Level::getTransformEditable() {
     return transformEditable;
 }
 
+// Gets the title of the level.
 QString Level::getLevelTitle() {
     return levelTitle;
 }
 
+// Gets the description of the level.
 QString Level::getLevelDescription() {
     return levelDescription;
 }
 
+// Sets the title of the level.
 void Level::setLevelTitle( QString title ) {
     levelTitle = title;
 }
 
+// Sets the description of the level.
 void Level::setLevelDescription( QString description ) {
     levelDescription = description;
 }
