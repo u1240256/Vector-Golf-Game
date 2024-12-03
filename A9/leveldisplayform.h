@@ -6,6 +6,12 @@
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
  * End Date: ...
+ * This header file defines the `LevelDisplayForm` class, which is responsible
+ * for rendering and managing the visual representation of a level in the educational
+ * app. It handles the drawing of elements like the golf ball, goal, obstacles,
+ * and velocity vectors, as well as animations such as the ball entering the hole
+ * and particles emitted during events. It also provides functionality to update
+ * the positions and velocities of objects in the level.
  */
 #ifndef LEVELDISPLAYFORM_H
 #define LEVELDISPLAYFORM_H
