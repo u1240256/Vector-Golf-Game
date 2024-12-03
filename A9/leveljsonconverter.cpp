@@ -161,3 +161,11 @@ QString LevelJSONConverter::convertEnumeratedTransformModeToString( Transformati
     }
 }
 
+void LevelJSONConverter::saveLevelProgress( QVector<Level*> levels, QString fileName ) {
+
+}
+
+void LevelJSONConverter::loadLevelProgress( QVector<Level*> levels, QString fileName ) {
+
+}
+
