@@ -47,6 +47,8 @@ class Level
 {
     // Information about the level.
 
+    bool levelCompleted = false;
+
     // Current transformation mode.
     TransformationMode transformMode = TransformationMode::Basic;
 
@@ -252,6 +254,12 @@ public:
     ///
     int getBestScore();
 
+    ///
+    /// \brief Gets whether the level has been completed.
+    /// \return A bool representing whether the level has been completed.
+    ///
+    bool getLevelCompleted();
+
     /**
      * @brief Sets the velocity of the golf ball.
      * @param golfBallVelocity A `Vector2` representing the new velocity.
@@ -352,6 +360,12 @@ public:
     /// \param score - New lowest score for the level.
     ///
     void setBestScore( int score );
+
+    ///
+    /// \brief Sets whether the level has been completed before.
+    /// \param completed - Whether the level has been completed before.
+    ///
+    void setLevelCompleted( bool completed );
 
     /**
      * @brief Simulates a swing of the golf club.
