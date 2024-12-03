@@ -55,6 +55,7 @@ void LevelsModel::updateWorld() {
             levels[ currentLevelIndex ]->setBestScore( swingCount );
         }
 
+        levels[ currentLevelIndex ]->setLevelCompleted( true );
         emit levelCompleted();
         emit ballEnteredHole();
     }
@@ -101,9 +102,8 @@ void LevelsModel::incrementSwings() {
 
 void LevelsModel::resetBallPosition() {
     if( !levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
-
-    swingCount = 0;
-    levels[ currentLevelIndex ]->resetGolfBallPosition();
+        swingCount = 0;
+        levels[ currentLevelIndex ]->resetGolfBallPosition();
     }
     emit updateSwingCount( swingCount );
 }
