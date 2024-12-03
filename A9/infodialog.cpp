@@ -6,6 +6,10 @@ InfoDialog::InfoDialog( QWidget* parent )
     , ui( new Ui::InfoDialog )
 {
     ui->setupUi( this );
+    connect( ui->closeButton,
+             &QPushButton::clicked,
+             this,
+             [ this ](){ close(); } );
 }
 
 void InfoDialog::setTitle( QString title ){
