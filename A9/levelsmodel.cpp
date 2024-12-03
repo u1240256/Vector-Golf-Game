@@ -51,6 +51,10 @@ void LevelsModel::updateWorld() {
     emit updateVelocities( isPreview, golfBallVelocity, levels[ currentLevelIndex ]->getWindVelocity() );
 
     if( levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
+        if ( levels[currentLevelIndex ]->getBestScore() > swingCount ) {
+            levels[ currentLevelIndex ]->setBestScore( swingCount );
+        }
+
         emit levelCompleted();
         emit ballEnteredHole();
     }
