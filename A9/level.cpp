@@ -337,3 +337,27 @@ void Level::setLevelTitle( QString title ) {
 void Level::setLevelDescription( QString description ) {
     levelDescription = description;
 }
+
+QString Level::getLevelTutorial() {
+    return levelTutorial;
+}
+
+int Level::getLevelPar() {
+    return levelPar;
+}
+
+int Level::getBestScore() {
+    return bestScore;
+}
+
+void Level::setLevelTutorial( QString tutorial ) {
+    levelTutorial = tutorial;
+}
+
+void Level::setLevelPar( int par ) {
+    levelPar = par;
+}
+
+void Level::setBestScore( int score ) {
+    bestScore = score;
+}
