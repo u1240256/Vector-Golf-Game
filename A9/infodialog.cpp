@@ -9,7 +9,7 @@ InfoDialog::InfoDialog( QWidget* parent )
     connect( ui->closeButton,
              &QPushButton::clicked,
              this,
-             [ this ](){ close(); } );
+             [ this ](){ hide(); } );
 }
 
 void InfoDialog::setTitle( QString title ){
