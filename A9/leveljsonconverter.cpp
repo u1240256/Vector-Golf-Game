@@ -51,7 +51,8 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     levelToAdd->setInitialVectorEntries( initialVectors );
 
     //Obstacles
-    QJsonArray jsonOfObstacles = data["jsonOfObstacles"].toArray();
+    QJsonArray jsonOfObstacles = data["obstacles"].toArray();
+
     for( QJsonValueRef obstacle : jsonOfObstacles ) {
         QJsonArray obstacleBottomLeftCorner = obstacle[0].toArray();
         QJsonArray obstacleTopRightCorner = obstacle[1].toArray();
