@@ -72,7 +72,7 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
 
 void LevelDisplayForm::drawGrid( QPainter& painter ) {
     // Update coordinates if grid is resized.
-    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), 30);
+    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), this->width() / 20 );
 
     drawRect(painter,
              gridCoordinates.getGridCoordinates( Vector2( 0, levelHeight ) ),
