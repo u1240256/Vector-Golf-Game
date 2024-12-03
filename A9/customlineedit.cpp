@@ -12,7 +12,7 @@ CustomLineEdit::CustomLineEdit( QWidget* parent )
 }
 
 const QString CustomLineEdit::DEF_FOCUS_STYLE = "QLineEdit:focus { background: rgb(240, 240, 240); } \n";
-const QString CustomLineEdit::DEF_READ_ONLY_STYLE = "QLineEdit:read-only { background: rgb(220, 220, 220); } \n";
+const QString CustomLineEdit::DEF_READ_ONLY_STYLE = "QLineEdit:read-only { background: rgb(230, 230, 230); } \n";
 
 void CustomLineEdit::setStyleSheet( const QString& styleSheet ){
     QString newStyle( styleSheet );
