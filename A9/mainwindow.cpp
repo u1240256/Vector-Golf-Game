@@ -28,6 +28,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     , levelDisplayForm(levelDisplayForm)
     , levelsModel(levelsModel)
     , selectLevelDialog(nullptr)
+    , levelInfoDialog( InfoDialog( this ) )
 {
     ui->setupUi(this);
     ui->levelDisplayLayout->addWidget( levelDisplayForm );
@@ -70,6 +71,10 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     connect ( ui-> selectLevelButton,&QPushButton::clicked,
             this,
             &MainWindow::onSelectButtonClicked);
+    connect( ui->viewTutorialButton,
+             &QPushButton::clicked,
+             this,
+             qOverload<>( &MainWindow::displayLevelInfo ) );
 
     levelsModel->loadLevel( 0 );
 
@@ -165,4 +170,27 @@ void MainWindow::getLevelIntro(int index){
     QString description = currentLevel->getLevelDescription();
 
     emit showLevelIntro( title, description );
+}
+
+void MainWindow::displayLevelInfo( QString title, QString tutorial ){
+    levelInfoDialog.setTitleAndDescription( title, tutorial );
+    displayLevelInfo();
+}
+
+void MainWindow::displayLevelInfo(){
+    if( levelInfoDialog.isVisible() ){
+        levelInfoDialog.move( this->pos().x(), this->pos().y() );
+        levelInfoDialog.resize( this->width(), this->height() );
+    }
+    else {
+        levelInfoDialog.show();
+    }
+}
+
+void MainWindow::resizeEvent( QResizeEvent* ){
+    levelInfoDialog.resize( this->width(), this->height() );
+}
+
+void MainWindow::moveEvent( QMoveEvent* ){
+    levelInfoDialog.move( this->pos().x(), this->pos().y() );
 }

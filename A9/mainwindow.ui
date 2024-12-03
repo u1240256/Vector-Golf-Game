@@ -66,6 +66,13 @@
             </property>
            </widget>
           </item>
+          <item>
+           <widget class="QPushButton" name="viewTutorialButton">
+            <property name="text">
+             <string>View Tutorial</string>
+            </property>
+           </widget>
+          </item>
          </layout>
         </item>
        </layout>
@@ -100,7 +107,7 @@
      <x>0</x>
      <y>0</y>
      <width>839</width>
-     <height>24</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>

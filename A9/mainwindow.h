@@ -17,14 +17,16 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include <QMainWindow>
 #include "leveldisplayform.h"
 #include "levelsmodel.h"
 #include "selectleveldialog.h"
 #include "directionmagnitudedisplay.h"
+#include "infodialog.h"
 
 #include "vector2input.h"
 #include "matrix2x2input.h"
+
+#include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -46,6 +48,8 @@ public slots:
     void setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable );
     void setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable );
     void getLevelIntro( int index );
+    void displayLevelInfo( QString title, QString tutorial );
+    void displayLevelInfo();
 
 private slots:
     void onResetButtonClicked();
@@ -67,5 +71,8 @@ private:
     LevelDisplayForm* levelDisplayForm;
     LevelsModel* levelsModel;
     SelectLevel* selectLevelDialog;
+    InfoDialog levelInfoDialog;
+    void resizeEvent( QResizeEvent* );
+    void moveEvent( QMoveEvent* );
 };
 #endif // MAINWINDOW_H
