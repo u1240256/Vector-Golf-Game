@@ -24,6 +24,10 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     QString fileDirectory = projectDir.filePath("Levels\\" + fileName);
     QFile levelData( fileDirectory );
 
+    if(!levelData.exists() ) {
+        return nullptr;
+    }
+
     levelData.open( QIODevice::ReadOnly );
     QJsonDocument dataForLevel = QJsonDocument::fromJson( levelData.readAll() );
     QJsonObject data = dataForLevel.object();
