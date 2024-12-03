@@ -6,10 +6,8 @@
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
  * End Date: ...
- * This header file defines the `AbstractVectorInput` class, which encapsulates the properties
- * and functionality of a golf simulation level. It includes settings for gravity,
- * wind, global transformations, and obstacles, as well as methods to manage and
- * simulate the environment.
+ * This header file defines the `AbstractVectorInput` class. which serves as an
+ * abstract base class for handling vector inputs in the application.
  */
 
 #ifndef ABSTRACTVECTORINPUT_H
@@ -20,7 +18,15 @@
 class AbstractVectorInput
 {
 public:
+    ///
+    /// \brief Constructor for AbstractVectorInput class
+    ///
     AbstractVectorInput();
+
+    ///
+    /// \brief getVector Pure virtual function to get a vector.
+    /// \return A `Vector2` object representing the input vector.
+    ///
     virtual Vector2 getVector() = 0;
 };
 

@@ -35,7 +35,7 @@ public:
     explicit directionmagnitudedisplay(QWidget *parent = nullptr);
 
     ///
-    /// brief Destructor for directionmagnitudedisplay.
+    /// \brief Destructor for directionmagnitudedisplay.
     ///
     ~directionmagnitudedisplay();
 
