@@ -69,11 +69,11 @@ void LevelsModel::hitBall() {
     levels[ currentLevelIndex ]->swingClub();
 }
 
-Level* LevelsModel::getLevel(int index){
+Level* LevelsModel::getLevel( int index ) {
     return levels[ index ];
 }
 
-void LevelsModel::loadLevel(int index) {
+void LevelsModel::loadLevel( int index ) {
     swingCount = 0;
 
     currentLevelIndex = index;
