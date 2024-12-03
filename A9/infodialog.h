@@ -15,6 +15,11 @@ public:
     explicit InfoDialog( QWidget* parent = nullptr );
     ~InfoDialog();
 
+public slots:
+    void setTitle( QString title );
+    void setDescription( QString description );
+    void setTitleAndDescription( QString title, QString description );
+
 private:
     Ui::InfoDialog *ui;
 };
