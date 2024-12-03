@@ -1,3 +1,12 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * leveljsonconverter.cpp
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: 12/3/24
+ */
 #include "leveljsonconverter.h"
 #include <QFile>
 #include <QJsonDocument>
@@ -5,7 +14,6 @@
 #include <QJsonArray>
 #include <QDir>
 #include <QApplication>
-LevelJSONConverter::LevelJSONConverter() {}
 
 Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
 
