@@ -361,3 +361,11 @@ void Level::setLevelPar( int par ) {
 void Level::setBestScore( int score ) {
     bestScore = score;
 }
+
+bool Level::getLevelCompleted() {
+    return levelCompleted;
+}
+
+void Level::setLevelCompleted( bool completed ) {
+    levelCompleted = completed;
+}
