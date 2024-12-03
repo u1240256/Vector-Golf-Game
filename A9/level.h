@@ -86,6 +86,15 @@ class Level
     // Description of the level.
     QString levelDescription;
 
+    // Tutorial text for the level.
+    QString levelTutorial;
+
+    // Par for the level.
+    int levelPar;
+
+    // Best score that player has achieved on the level.
+    int bestScore;
+
     // Storage of simulation objects.
     b2World world;
 
@@ -225,6 +234,24 @@ public:
      */
     QString getLevelDescription();
 
+    ///
+    /// \brief Gets a longer tutorial-style text about the level.
+    /// \return A `QString` representing the level tutorial.
+    ///
+    QString getLevelTutorial();
+
+    ///
+    /// \brief Gets the goal for the number of shots in the level.
+    /// \return An int representing the goal number of shots.
+    ///
+    int getLevelPar();
+
+    ///
+    /// \brief Gets the users lowest score on the level.
+    /// \return An int representing the lowest score by the user on the level.
+    ///
+    int getBestScore();
+
     /**
      * @brief Sets the velocity of the golf ball.
      * @param golfBallVelocity A `Vector2` representing the new velocity.
@@ -307,6 +334,24 @@ public:
      * @param description A `QString` representing the new description.
      */
     void setLevelDescription( QString description ) ;
+
+    ///
+    /// \brief Sets the tutorial for the level.
+    /// \param tutorial - A tutorial teaching the level's mechanics.
+    ///
+    void setLevelTutorial( QString tutorial );
+
+    ///
+    /// \brief Sets the par for a level.
+    /// \param par - An int representing the par of the level.
+    ///
+    void setLevelPar( int par );
+
+    ///
+    /// \brief Sets the lowest score on the level.
+    /// \param score - New lowest score for the level.
+    ///
+    void setBestScore( int score );
 
     /**
      * @brief Simulates a swing of the golf club.
