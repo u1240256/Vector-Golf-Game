@@ -6,6 +6,10 @@
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
  * End Date: ...
+ * This header file defines the `Level` class, which encapsulates the properties
+ * and functionality of a golf simulation level. It includes settings for gravity,
+ * wind, global transformations, and obstacles, as well as methods to manage and
+ * simulate the environment.
  */
 #ifndef LEVEL_H
 #define LEVEL_H
@@ -16,17 +20,23 @@
 #include "transformablerect.h"
 
 enum class TransformationMode {
-    Basic,
-    Combo,
-    Transform
+    Basic, ///< Basic transformation.
+    Combo, ///< Combination of transformations.
+    Transform ///< Advanced transformation.
 };
 
 class WidgetSettings {
+    // Boolean flag to determine if the widget is visible
     bool visible = false;
+
+    // Boolean flag to determine if the widget is editable
     bool editable = false;
 
 public:
+    // Default constructor.
     WidgetSettings() {}
+
+    // Self-defined constructo.
     WidgetSettings( bool visible, bool editable ) : visible(visible), editable(editable) {}
 
     bool isVisible() { return visible; }
@@ -36,80 +46,287 @@ public:
 class Level
 {
     // Information about the level.
+
+    // Current transformation mode.
     TransformationMode transformMode = TransformationMode::Basic;
+
+    // Settings for the gravity widget.
     WidgetSettings gravityWidget;
+
+    // Settings for the wind widget.
     WidgetSettings windWidget;
+
+    // Settings for the global transformation widget.
     WidgetSettings globalTransformWidget;
+
+    // Boolean flag to determine whether transformations are editable.
     bool transformEditable = true;
 
+    // Initial vector entries.
     QVector<Vector2> initialVectorEntries = QVector<Vector2> { Vector2( 1, 0 ) };
 
+    // Starting position of the golf ball.
     Vector2 golfBallStartPosition;
+
+    // Position of the flag.
     Vector2 flagPosition;
+
+    // Wind velocity.
     Vector2 wind;
+
+    // Global transformation matrix.
     Matrix2x2 globalTransform;
 
+    // List of obstacles in the level.
     QVector<TransformableRect*> obstacles;
 
+    // Title of the level.
     QString levelTitle;
+
+    // Description of the level.
     QString levelDescription;
 
     // Storage of simulation objects.
     b2World world;
+
+    // Pointer to the golf ball body.
     b2Body* golfBall;
+
+    // Pointer to the goal body.
     b2Body* goal;
+
+    // Listener for collision events.
     ContactListener* contactListener;
-    b2Body* flag; // The golf goal
+
+    // The golf goal
+    b2Body* flag;
+
+    // Vector representing the golf ball's swing direction.
     Vector2 swingVector;
 
 public:
+    /**
+     * @brief Constructor for the `Level` class.
+     * @param golfBallStartPos Starting position of the golf ball.
+     * @param goalPos Position of the goal.
+     */
     Level( Vector2 golfBallStartPos = Vector2( 50, 20 ), Vector2 goalPos = Vector2( 1, 1 ) );
 
+    /**
+     * @brief Updates the physics world.
+     */
     void updateWorld();
 
+    /**
+     * @brief Gets the current position of the golf ball.
+     * @return A `Vector2` representing the golf ball's position.
+     */
     Vector2 getGolfBallPosition();
+
+    /**
+     * @brief Gets the current velocity of the golf ball.
+     * @param isPreview A reference to a boolean indicating if the velocity is a preview.
+     * @return A `Vector2` representing the golf ball's velocity.
+     */
     Vector2 getGolfBallVelocity( bool& isPreview );
+
+    /**
+     * @brief Gets the position of the goal.
+     * @return A `Vector2` representing the goal's position.
+     */
     Vector2 getGoalPosition();
+
+    /**
+     * @brief Gets the current wind velocity.
+     * @return A `Vector2` representing the wind velocity.
+     */
     Vector2 getWindVelocity();
+
+    /**
+     * @brief Gets current gravity vector.
+     * @return A `Vector2` representing the gravity.
+     */
     Vector2 getGravity();
+
+    /**
+     * @brief Gets the global transformation matrix.
+     * @return A `Matrix2x2` representing the global transformation.
+     */
     Matrix2x2 getGlobalTransformation();
+
+    /**
+     * @brief Gets the corners of all obstacles in the level.
+     * @return A `QVector` of obstacle corners, each represented as a `Vector2`.
+     */
     QVector<QVector<Vector2>> getObstacleCorners();
+
+    /**
+     * @brief Gets the contact listener for the level.
+     * @return A reference to the `ContactListener` used for collision detection.
+     */
     ContactListener& getContactListener();
 
+    /**
+     * @brief Gets the properties of the gravity widget.
+     * @return A `WidgetSettings` object representing
+     * the gravity widget's visibility and editability.
+     */
     WidgetSettings getGravityProperties();
+
+    /**
+     * @brief Gets the properties of the wind widget.
+     * @return A `WidgetSettings` object representing the
+     *  wind widget's visibility and editability.
+     */
     WidgetSettings getWindProperties();
+
+    /**
+     * @brief Gets the properties of the global transformation widget.
+     * @return A `WidgetSettings` object representing the global
+     * transformation widget's visibility and editability.
+     */
     WidgetSettings getGlobalTransformationProperties();
+
+    /**
+     * @brief Checks if transformations are editable.
+     * @return `true` if transformations are editable, otherwise `false`.
+     */
     bool getTransformEditable();
 
+    /**
+     * @brief Gets the current transformation mode.
+     * @return The `TransformationMode` of the level.
+     */
     TransformationMode getTransformMode();
+
+    /**
+     * @brief Gets the initial vector entries for the level.
+     * @return A `QVector` of `Vector2` objects
+     * representing the initial vector entries.
+     */
     QVector<Vector2> getInitialVectorEntries();
+
+    /**
+     * @brief Gets the initial obstacle corners.
+     * @return A `QVector` of obstacle corners,
+     * each represented as a `Vector2`.
+     */
     QVector<QVector<Vector2>> getInitialObstacleCorners();
 
+    /**
+     * @brief Gets the title of the level.
+     * @return A `QString` representing the level title.
+     */
     QString getLevelTitle();
+
+    /**
+     * @brief Gets the description of the level.
+     * @return A `QString` representing the level description.
+     */
     QString getLevelDescription();
 
+    /**
+     * @brief Sets the velocity of the golf ball.
+     * @param golfBallVelocity A `Vector2` representing the new velocity.
+     */
     void setGolfBallVelocity( Vector2 golfBallVelocity );
+
+    /**
+     * @brief Sets the gravity vector.
+     * @param newGravity A `Vector2` representing the new gravity vector.
+     */
     void setGravity( Vector2 newGravity );
+
+    /**
+     * @brief Sets the wind velocity.
+     * @param newWind A `Vector2` representing the new wind velocity.
+     */
     void setWind( Vector2 newWind );
+
+    /**
+     * @brief Sets the global transformation matrix.
+     * @param globalTransform A `Matrix2x2` representing the new transformation matrix.
+     */
     void setGlobalTransform( Matrix2x2 globalTransform );
+
+    /**
+     * @brief Adds a new obstacle to the level.
+     * @param bottomLeftPosition The bottom-left corner of the obstacle.
+     * @param topRightPosition The top-right corner of the obstacle.
+     */
     void addObstacle( Vector2 bottomLeftPosition, Vector2 topRightPosition );
 
+    /**
+     * @brief Sets the properties of the gravity widget.
+     * @param isVisible Whether the widget is visible.
+     * @param isEditable Whether the widget is editable.
+     */
     void setGravityProperties( bool isVisible, bool isEditable );
+
+    /**
+     * @brief Sets the properties of the wind widget.
+     * @param isVisible Whether the widget is visible.
+     * @param isEditable Whether the widget is editable.
+     */
     void setWindProperties( bool isVisible, bool isEditable );
+
+    /**
+     * @brief Sets the properties of the global transformation widget.
+     * @param isVisible Whether the widget is visible.
+     * @param isEditable Whether the widget is editable.
+     */
     void setGlobalTransformProperties( bool isVisible, bool isEditable );
 
+    /**
+     * @brief Sets the transformation mode for the level.
+     * @param mode The new `TransformationMode`.
+     */
     void setTransformMode( TransformationMode mode );
+
+    /**
+     * @brief Sets the initial vector entries for the level.
+     * @param initialEntries A `QVector` of `Vector2`
+     * representing the new initial entries.
+     */
     void setInitialVectorEntries( QVector<Vector2> initialEntries );
+
+    /**
+     * @brief Sets whether transformations are editable.
+     * @param editable `true` if transformations are editable, otherwise `false`.
+     */
     void setTransformEditable( bool editable );
 
+    /**
+     * @brief Sets the title of the level.
+     * @param title A `QString` representing the new title.
+     */
     void setLevelTitle( QString title );
+
+    /**
+     * @brief Sets the description of the level.
+     * @param description A `QString` representing the new description.
+     */
     void setLevelDescription( QString description ) ;
 
+    /**
+     * @brief Simulates a swing of the golf club.
+     * Updates the golf ball's velocity based on the swing vector.
+     */
     void swingClub();
+
+    /**
+     * @brief Resets the golf ball to its starting position.
+     */
     void resetGolfBallPosition();
 
 private:
+    // Boolean flag indicates whether the level is completed.
     bool levelCompleted = false;
+
+    /**
+     * @brief Sets the position of the goal.
+     * @param goalLocation The new position of the goal.
+     */
     void setGoal( Vector2 goalLocation );
 };
 
