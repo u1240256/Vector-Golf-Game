@@ -1,3 +1,17 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * directionmagnitudedisplay.h
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: ...
+ * This header file defines the `directionmagnitudedisplay` class, which is a
+ * custom QDialog responsible for displaying the direction and magnitude
+ * of a vector. The class provides functionality to update the displayed
+ * values based on a given velocity vector.
+ */
+
 #ifndef DIRECTIONMAGNITUDEDISPLAY_H
 #define DIRECTIONMAGNITUDEDISPLAY_H
 
