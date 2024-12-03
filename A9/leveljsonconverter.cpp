@@ -80,7 +80,11 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
 }
 
 void LevelJSONConverter::convertLevelToJSON(Level* level, QString fileName, QString title, QString description ) {
-    QString fileDirectory = "C:\\Users\\aller\\OneDrive\\Desktop\\Test\\" + fileName;
+    QDir projectDir(QCoreApplication::applicationDirPath());
+    for(int i = 0 ; i < 3 ; i++){
+        projectDir.cdUp();
+    }
+    QString fileDirectory = projectDir.filePath("Levels\\" + fileName);
 
     //Create different JSON objects
     QJsonObject jsonLevelData;
