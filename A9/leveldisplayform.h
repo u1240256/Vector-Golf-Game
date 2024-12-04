@@ -35,6 +35,8 @@ class LevelDisplayForm : public QWidget
     int gridSize;
     int levelWidth;
     int levelHeight;
+    int levelOffsetX;
+    int levelOffsetY;
     bool isPreviewVector;
 
     CoordinateGridConverter gridCoordinates;
