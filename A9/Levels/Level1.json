@@ -5,8 +5,8 @@
     ],
     "description": "Let's play Golf! Our golf course is on earth.\nEarth gravity constant is -9.8m/s^2.\nWind speed is 0 m/s.",
     "flag": [
-        4,
-        1
+        -50,
+        -19
     ],
     "gravity": {
         "editable": false,
@@ -25,12 +25,12 @@
     "obstacles": [
         [
             [
-                10,
-                0
+                -40,
+                -20
             ],
             [
-                15,
-                10
+                -35,
+                -10
             ]
         ]
     ],
