@@ -3,7 +3,7 @@
         50,
         20
     ],
-    "description": "This is the second test level",
+    "description": "Let's play golf on Mount Everest base camp 1.\nMount Everest's height is 8,849m\nand base camp 1 height is 5,364m.\nThe average speed of wind\non base camp is 4.5m/s.",
     "flag": [
         4,
         1
@@ -12,7 +12,7 @@
         "editable": false,
         "values": [
             0,
-            -9.800000190734863
+            -9.773 
         ],
         "viewable": false
     },
@@ -29,18 +29,48 @@
                 0
             ],
             [
-                15,
-                10
+                17,
+                8
+            ]
+        ],
+        [
+            [
+                17,
+                0
+            ],
+            [
+                24,
+                14
+            ]
+        ],
+        [
+            [
+                24,
+                0
+            ],
+            [
+                31,
+                11
+            ]
+        ],
+        [
+            [
+                31,
+                0
+            ],
+            [
+                38,
+                4
             ]
         ]
     ],
-    "title": "Level_Test_Two",
+    "title": "Level #2: Mount Everest",
     "transformEnabled": true,
     "transformMode": "Basic",
     "wind": {
         "editable": false,
         "values": [
-            0,
+            -4.5,
             0
         ],
         "viewable": false

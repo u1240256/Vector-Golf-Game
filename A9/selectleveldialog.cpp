@@ -55,7 +55,6 @@ void SelectLevel::updateLevelCount(int count) {
 void SelectLevel::onValueChanged(int level){
 
     gameLevel = level;
-    qDebug()<< level;
     emit requestLevelIntro( gameLevel );
 }
 
@@ -67,8 +66,6 @@ void SelectLevel::showLevelIntro(QString title, QString description){
 }
 
 void SelectLevel::loadLevel(){
-
-    emit loadLevelSignal(gameLevel);
-
+    emit loadLevelSignal(gameLevel - 1);
     accept();
 }
