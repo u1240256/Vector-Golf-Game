@@ -25,8 +25,8 @@ CustomLineEdit::CustomLineEdit( QWidget* parent )
     setFocusPolicy( Qt::StrongFocus );
 }
 
-const QString CustomLineEdit::DEF_FOCUS_STYLE = "QLineEdit:focus { background: rgb(240, 240, 240); } \n";
-const QString CustomLineEdit::DEF_READ_ONLY_STYLE = "QLineEdit:read-only { background: rgb(230, 230, 230); } \n";
+const QString CustomLineEdit::DEF_FOCUS_STYLE = "QLineEdit:focus { background: rgb(240, 240, 240); color: black; } \n";
+const QString CustomLineEdit::DEF_READ_ONLY_STYLE = "QLineEdit:read-only { background: rgb(230, 230, 230); color: black; } \n";
 
 void CustomLineEdit::setStyleSheet( const QString& styleSheet ){
     QString newStyle( styleSheet );
