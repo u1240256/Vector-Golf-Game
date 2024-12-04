@@ -46,7 +46,7 @@ public:
 public slots:
     void setGravityWidget( Vector2 entries, bool visible, bool editable );
     void setWindWidget( Vector2 entries, bool visible, bool editable );
-    void setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable );
+    void setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable, double minDet, double maxDet );
     void setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable );
     void getLevelIntro( int index );
     void displayInfo( QString title, QString description );

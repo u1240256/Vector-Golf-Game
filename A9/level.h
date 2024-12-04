@@ -61,6 +61,9 @@ class Level
     // Settings for the global transformation widget.
     WidgetSettings globalTransformWidget;
 
+    double minDet = 0;
+    double maxDet = 1;
+
     // Boolean flag to determine whether transformations are editable.
     bool transformEditable = true;
 

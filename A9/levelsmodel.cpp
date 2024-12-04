@@ -29,7 +29,6 @@ void LevelsModel::readJSON(){
     while(true){
         QString fileName = "Level" + QString::number( i ) + ".json";
         Level* newLevel = LevelJSONConverter::convertJSONToLevel( fileName );
-        qDebug()<< fileName;
         if (!newLevel) {
             break;
         }else{
@@ -104,7 +103,8 @@ void LevelsModel::loadLevel( int index ) {
     emit setWindWidget( currentLevel->getWindVelocity(), windWidget.isVisible(), windWidget.isEditable() );
 
     WidgetSettings globalTransformWidget = currentLevel->getGlobalTransformationProperties();
-    emit setGlobalTransformationWidget( currentLevel->getGlobalTransformation(), globalTransformWidget.isVisible(), globalTransformWidget.isEditable() );
+    //TODO: implement getters and setters for global transformation widget min/max dets.
+    emit setGlobalTransformationWidget( currentLevel->getGlobalTransformation(), globalTransformWidget.isVisible(), globalTransformWidget.isEditable(), 0, 1 );
 
     emit setTransformationWidget( currentLevel->getInitialVectorEntries() , currentLevel->getTransformMode(), currentLevel->getTransformEditable() );
 

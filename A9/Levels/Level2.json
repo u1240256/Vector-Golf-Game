@@ -1,48 +1,78 @@
-{
-    "ball": [
-        50,
-        20
-    ],
-    "description": "This is the second test level",
-    "flag": [
-        4,
-        1
-    ],
-    "gravity": {
-        "editable": false,
-        "values": [
-            0,
-            -9.800000190734863
+    {
+        "ball": [
+            50,
+            20
         ],
-        "viewable": false
-    },
-    "initialVectors": [
-        [
-            1,
-            0
-        ]
-    ],
-    "obstacles": [
-        [
+        "description": "Let's play golf on Mount Everest base camp 1.\nMount Everest's height is 8,849m\nand base camp 1 height is 5,364m.\nThe average speed of wind\non base camp is 4.5m/s.",
+        "flag": [
+            -50,
+            -19
+        ],
+        "gravity": {
+            "editable": false,
+            "values": [
+                0,
+                -9.773 
+            ],
+            "viewable": false
+        },
+        "initialVectors": [
             [
-                10,
+                1,
                 0
+            ]
+        ],
+        "obstacles": [
+            [
+                [
+                    -40,
+                    -20
+                ],
+                [
+                    -25,
+                    -10
+                ]
             ],
             [
-                15,
-                10
+                [
+                    -25,
+                    -20
+                ],
+                [
+                    -10,
+                    0
+                ]
+            ],
+            [
+                [
+                    -10,
+                    -20
+                ],
+                [
+                    5,
+                    5
+                ]
+            ],
+            [
+                [
+                    5,
+                    -20
+                ],
+                [
+                    20,
+                    -5
+                ]
             ]
-        ]
-    ],
-    "title": "Level_Test_Two",
-    "transformEnabled": true,
-    "transformMode": "Basic",
-    "wind": {
-        "editable": false,
-        "values": [
-            0,
-            0
         ],
-        "viewable": false
+        "title": "Level #2: Mount Everest",
+        "transformEnabled": true,
+        "transformMode": "Basic",
+        "wind": {
+            "editable": false,
+            "values": [
+                -4.5,
+                0
+            ],
+            "viewable": false
+        }
     }
-}

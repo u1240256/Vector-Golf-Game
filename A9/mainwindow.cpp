@@ -158,12 +158,13 @@ void MainWindow::setWindWidget( Vector2 entries, bool visible, bool editable ) {
 
 }
 
-void MainWindow::setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable ) {
+void MainWindow::setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable, double minDet, double maxDet ) {
     if ( visible ) {
-        ui->mathObjectInputs->enableGlobalTransformMatrix( editable, entries );
+        ui->mathObjectInputs->enableGlobalTransformMatrix( editable, entries, minDet, maxDet );
     } else {
         ui->mathObjectInputs->disableGlobalTransformMatrix();
     }
+
 }
 
 void MainWindow::setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable ) {
