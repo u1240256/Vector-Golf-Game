@@ -19,12 +19,17 @@
 #include "GolfMath/Matrix2x2.h"
 #include "GolfMath/Vector2.h"
 #include "FormulaEvaluator.h"
+#include "invalidexpressionexception.h"
+
+#include <string>
 
 Matrix2x2Input::Matrix2x2Input( QWidget* parent )
     : QWidget( parent )
     , ui( new Ui::Matrix2x2Input )
 {
     ui->setupUi( this );
+
+    detMagnitudeRange = Vector2( 0, -1 );
 
     entryInputs.at( 0 ).at( 0 ) = ui->entry11Input;
     entryInputs.at( 0 ).at( 1 ) = ui->entry12Input;
@@ -59,7 +64,10 @@ Matrix2x2 Matrix2x2Input::getMatrix(){
     Vector2 row1( entry11, entry12 );
     Vector2 row2( entry21, entry22 );
 
-    return Matrix2x2( row1, row2 );
+    Matrix2x2 matrix( row1, row2 );
+    validateMatrix( matrix );
+
+    return matrix;
 }
 
 void Matrix2x2Input::cacheEntries(){
@@ -105,6 +113,30 @@ void Matrix2x2Input::setReadOnly( bool isReadOnly ){
         for( QLineEdit* entryInput : entryInputRow ){
             entryInput->setReadOnly( isReadOnly );
         }
+    }
+}
+
+void Matrix2x2Input::setValidDeterminantMagnitudeRange( Vector2 detMagnitudeRange ){
+    this->detMagnitudeRange = detMagnitudeRange;
+}
+
+void Matrix2x2Input::validateMatrix( Matrix2x2 matrix ){
+    float matrixDetMagnitude = abs( matrix.determinant() );
+    bool maxDetMagnitudeIsSet = detMagnitudeRange[ 1 ] >= detMagnitudeRange[ 0 ];
+    std::string errorMessage;
+
+    if( matrixDetMagnitude < detMagnitudeRange[ 0 ] ){
+        errorMessage += "Determinant magnitude must be greater than or equal to ";
+        errorMessage += std::to_string( detMagnitudeRange[ 0 ] );
+    }
+    else if( maxDetMagnitudeIsSet && matrixDetMagnitude > detMagnitudeRange[ 1 ] ){
+        std::string errorMessage = "Determinant magnitude must be smaller than or equal to ";
+        errorMessage += std::to_string( detMagnitudeRange[ 1 ] );
+    }
+
+    if( !errorMessage.empty() ){
+        errorMessage += "\nCurrent magnitude is " + std::to_string( matrixDetMagnitude );
+        throw InvalidExpressionException( errorMessage );
     }
 }
 
