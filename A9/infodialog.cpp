@@ -21,6 +21,10 @@ InfoDialog::InfoDialog( QWidget* parent )
     , ui( new Ui::InfoDialog )
 {
     ui->setupUi( this );
+
+    defaultPosition = QPoint( this->pos().x(), this->pos().y() );
+    defaultSize = QSize( this->width(), this->height() );
+
     connect( ui->closeButton,
              &QPushButton::clicked,
              this,
@@ -33,6 +37,29 @@ void InfoDialog::setTitle( QString title ){
 
 void InfoDialog::setDescription( QString description ){
     ui->descriptionLabel->setText( description );
+}
+
+void InfoDialog::setDefaultPosition( int xPosition, int yPosition ){
+    defaultPosition.setX( xPosition );
+    defaultPosition.setY( yPosition );
+}
+
+void InfoDialog::setDefaultSize( int width, int height ){
+    defaultSize.setWidth( width );
+    defaultSize.setHeight( height );
+}
+
+void InfoDialog::moveToDefaultPosition(){
+    move( defaultPosition );
+}
+
+void InfoDialog::scaleToDefaultSize(){
+    resize( defaultSize );
+}
+
+void InfoDialog::returnToDefaultPositionAndSize(){
+    moveToDefaultPosition();
+    scaleToDefaultSize();
 }
 
 void InfoDialog::setTitleAndDescription( QString title, QString description ){

@@ -23,7 +23,8 @@
 #include <QDebug>
 
 const QString MainWindow::PROGRAM_TITLE = "Vectorious Golf";
-const QString MainWindow::WELCOME_MESSAGE = "Welcome to Vectorious Golf! ";
+const QString MainWindow::WELCOME_MESSAGE = "Welcome to Vectorious Golf!";
+const float MainWindow::INFO_DIALOG_RATIO = 0.75;
 
 MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel, QWidget *parent)
     : QMainWindow(parent)
@@ -40,6 +41,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     // directionMagnitudeDisplayWidget = new directionmagnitudedisplay(this);
     // ui->horizontalLayout_2->insertWidget(0, directionMagnitudeDisplayWidget);
     this->setWindowTitle( PROGRAM_TITLE );
+    infoDialog.setWindowTitle( PROGRAM_TITLE + " | Info" );
     displayInfo( PROGRAM_TITLE, WELCOME_MESSAGE );
 
     connect( ui->swingButton,
@@ -182,19 +184,23 @@ void MainWindow::displayInfo( QString title, QString description ){
 }
 
 void MainWindow::displayInfo(){
-    if( infoDialog.isVisible() ){
-        infoDialog.move( this->pos().x(), this->pos().y() );
-        infoDialog.resize( this->width(), this->height() );
-    }
-    else {
-        infoDialog.show();
-    }
+    infoDialog.show();
+    infoDialog.returnToDefaultPositionAndSize();
 }
 
 void MainWindow::resizeEvent( QResizeEvent* ){
-    infoDialog.resize( this->width(), this->height() );
+    int infoDialogWidth = this->width() * INFO_DIALOG_RATIO;
+    int infoDialogHeight = this->height() * INFO_DIALOG_RATIO;
+
+    infoDialog.setDefaultSize( infoDialogWidth, infoDialogHeight );
+    infoDialog.scaleToDefaultSize();
 }
 
 void MainWindow::moveEvent( QMoveEvent* ){
-    infoDialog.move( this->pos().x(), this->pos().y() );
+    float marginRatio = (1 - INFO_DIALOG_RATIO) / 2;
+    int infoDialogXPos = this->pos().x() + marginRatio * this->width();
+    int infoDialogYPos = this->pos().y() + marginRatio * this->height();
+
+    infoDialog.setDefaultPosition( infoDialogXPos, infoDialogYPos );
+    infoDialog.moveToDefaultPosition();
 }

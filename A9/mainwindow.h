@@ -76,5 +76,6 @@ private:
     void moveEvent( QMoveEvent* );
     static const QString PROGRAM_TITLE;
     static const QString WELCOME_MESSAGE;
+    static const float INFO_DIALOG_RATIO;
 };
 #endif // MAINWINDOW_H

@@ -34,9 +34,16 @@ public slots:
     void setTitle( QString title );
     void setDescription( QString description );
     void setTitleAndDescription( QString title, QString description );
+    void setDefaultPosition( int xPosition, int yPosition );
+    void setDefaultSize( int width, int height );
+    void moveToDefaultPosition();
+    void scaleToDefaultSize();
+    void returnToDefaultPositionAndSize();
 
 private:
     Ui::InfoDialog *ui;
+    QPoint defaultPosition;
+    QSize defaultSize;
 };
 
 #endif // INFODIALOG_H
