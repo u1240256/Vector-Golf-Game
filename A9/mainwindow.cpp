@@ -167,9 +167,9 @@ void MainWindow::setTransformationWidget( QVector<Vector2> entries, Transformati
     }
 }
 
-void MainWindow::getLevelIntro(int index){
+void MainWindow::getLevelIntro(int level){
 
-    Level* currentLevel = levelsModel->getLevel(index);
+    Level* currentLevel = levelsModel->getLevel(level - 1);
 
     QString title = currentLevel->getLevelTitle();
 

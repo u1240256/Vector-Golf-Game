@@ -29,6 +29,7 @@ void LevelsModel::readJSON(){
     while(true){
         QString fileName = "Level" + QString::number( i ) + ".json";
         Level* newLevel = LevelJSONConverter::convertJSONToLevel( fileName );
+        qDebug()<< fileName;
         if (!newLevel) {
             break;
         }else{

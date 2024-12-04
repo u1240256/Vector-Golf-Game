@@ -31,6 +31,8 @@ SelectLevel::SelectLevel(QWidget *parent)
             &QPushButton::clicked,
             this,
             &SelectLevel::loadLevel);
+
+    gameLevel = ui->spinBox->value();
 }
 
 SelectLevel::~SelectLevel()
@@ -38,15 +40,22 @@ SelectLevel::~SelectLevel()
     delete ui;
 }
 
+void SelectLevel::showEvent(QShowEvent* event) {
+    QDialog::showEvent(event);
+    gameLevel = ui->spinBox->value();
+    emit requestLevelIntro(gameLevel);
+}
+
 
 void SelectLevel::updateLevelCount(int count) {
-    ui->spinBox->setMaximum(count - 1);
+
+    ui->spinBox->setMaximum(count);
 }
 
 void SelectLevel::onValueChanged(int level){
 
     gameLevel = level;
-
+    qDebug()<< level;
     emit requestLevelIntro( gameLevel );
 }
 

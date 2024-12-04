@@ -29,6 +29,7 @@ class SelectLevel : public QDialog
 public:
     explicit SelectLevel(QWidget *parent = nullptr);
     ~SelectLevel();
+    void showEvent(QShowEvent* event);
 
 private:
     Ui::SelectLevel *ui;
