@@ -24,7 +24,7 @@ Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f,
 
     // Define the ground body.
     b2BodyDef groundBodyDef;
-    groundBodyDef.position.Set(0.0f, 0.0f);
+    groundBodyDef.position.Set(0.0f, -20.0f);
 
     // Call the body factory which allocates memory for the ground body
     // from a pool and creates the ground box shape (also from a pool).
@@ -35,14 +35,14 @@ Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f,
     b2PolygonShape groundBox;
 
     // The extents are the half-widths of the box.
-    groundBox.SetAsBox(53.0f, 0.1f);
+    groundBox.SetAsBox(60.0f, 0.1f);
 
     // Add the ground fixture to the ground body.
     groundBody->CreateFixture(&groundBox, 0.0f);
 
     // Define the right barrier.
     b2BodyDef rightBarrierDef;
-    rightBarrierDef.position.Set(52.0f, 0.0f);
+    rightBarrierDef.position.Set(60.0f, 0.0f);
     b2Body* rightBarrier = world.CreateBody(&rightBarrierDef);
 
     // Define the ground box shape.
@@ -56,7 +56,7 @@ Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f,
 
     // Define the right barrier.
     b2BodyDef leftBarrierDef;
-    leftBarrierDef.position.Set(0.0f, 0.0f);
+    leftBarrierDef.position.Set(-60.0f, 0.0f);
     b2Body* leftBarrier = world.CreateBody(&leftBarrierDef);
 
     // Define the ground box shape.
@@ -81,17 +81,17 @@ Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f,
 
 
     // Add the support box below the ball
-    b2BodyDef supportBlockDef;
-    supportBlockDef.type = b2_staticBody;
-    supportBlockDef.position.Set(50.0f, 0.05f);
-    b2Body* supportBlock = world.CreateBody(&supportBlockDef);
+    // b2BodyDef supportBlockDef;
+    // supportBlockDef.type = b2_staticBody;
+    // supportBlockDef.position.Set(0.0f, -60.05f);
+    // b2Body* supportBlock = world.CreateBody(&supportBlockDef);
 
-    b2PolygonShape supportBlockShape;
-    supportBlockShape.SetAsBox(0.5f, 0.5f);
+    // b2PolygonShape supportBlockShape;
+    // supportBlockShape.SetAsBox(0.5f, 0.5f);
 
-    b2FixtureDef supportFixtureDef;
-    supportFixtureDef.shape = &supportBlockShape;
-    supportBlock->CreateFixture(&supportFixtureDef);
+    // b2FixtureDef supportFixtureDef;
+    // supportFixtureDef.shape = &supportBlockShape;
+    // supportBlock->CreateFixture(&supportFixtureDef);
 
     // Define the dynamic body fixture.
     b2FixtureDef fixtureDef;
