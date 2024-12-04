@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>winDialog</class>
- <widget class="QDialog" name="winDialog">
+ <class>WinDialog</class>
+ <widget class="QDialog" name="WinDialog">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -26,23 +26,52 @@
     <enum>Qt::Orientation::Horizontal</enum>
    </property>
    <property name="standardButtons">
-    <set>QDialogButtonBox::StandardButton::Ok</set>
+    <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Ok</set>
    </property>
    <property name="centerButtons">
     <bool>false</bool>
    </property>
   </widget>
-  <widget class="QLabel" name="label">
+  <widget class="QLabel" name="levelCompleteLabel">
    <property name="geometry">
     <rect>
-     <x>140</x>
-     <y>60</y>
-     <width>111</width>
+     <x>0</x>
+     <y>40</y>
+     <width>401</width>
      <height>20</height>
     </rect>
    </property>
    <property name="text">
     <string>Level Complete!</string>
+   </property>
+   <property name="alignment">
+    <set>Qt::AlignmentFlag::AlignCenter</set>
+   </property>
+  </widget>
+  <widget class="QLabel" name="scoreLabel">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>90</y>
+     <width>351</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Score: 0</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="bestScoreLabel">
+   <property name="geometry">
+    <rect>
+     <x>30</x>
+     <y>120</y>
+     <width>341</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Best Score: 0</string>
    </property>
   </widget>
  </widget>
@@ -51,7 +80,7 @@
   <connection>
    <sender>buttonBox</sender>
    <signal>accepted()</signal>
-   <receiver>winDialog</receiver>
+   <receiver>WinDialog</receiver>
    <slot>accept()</slot>
    <hints>
     <hint type="sourcelabel">
@@ -67,7 +96,7 @@
   <connection>
    <sender>buttonBox</sender>
    <signal>rejected()</signal>
-   <receiver>winDialog</receiver>
+   <receiver>WinDialog</receiver>
    <slot>reject()</slot>
    <hints>
     <hint type="sourcelabel">

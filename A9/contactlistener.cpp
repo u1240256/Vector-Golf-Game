@@ -32,3 +32,7 @@ void ContactListener::BeginContact(b2Contact* contact) {
 bool ContactListener::checkLevelCompleted() {
     return levelCompleted;
 }
+
+void ContactListener::resetLevelCompleted() {
+    levelCompleted = false;
+}

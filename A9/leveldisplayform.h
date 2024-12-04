@@ -113,6 +113,8 @@ public slots:
     ///
     void onBallEnteredHole();
 
+    void onLoadLevel();
+
     ///
     /// \brief updateParticles - Simulate one step of particles.
     /// \param deltaTime - Time that's passed.

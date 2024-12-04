@@ -116,11 +116,9 @@ Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f,
 void Level::updateWorld() {
     world.Step(1.0/60.0, 6, 2);
 
-    if (contactListener->checkLevelCompleted() && !levelCompleted) {
+    if (contactListener->checkLevelCompleted()) {
         // Deactivate the ball to remove it from the simulation
         golfBall->SetActive(false);
-
-        levelCompleted = true;
     }
 }
 
@@ -230,6 +228,8 @@ Vector2 Level::getWindVelocity() {
 // Resets the golf ball's position.
 void Level::resetGolfBallPosition() {
     golfBall->SetTransform( golfBallStartPosition.asb2Vec2(), 0 );
+    contactListener->resetLevelCompleted();
+    golfBall->SetActive( true );
     golfBall->SetLinearVelocity( 0.1 * world.GetGravity() );
 }
 
