@@ -70,6 +70,7 @@ SOURCES += \
     leveljsonconverter.cpp \
     levelsmodel.cpp \
     main.cpp \
+    mainmenuform.cpp \
     mainwindow.cpp \
     matrix2x2input.cpp \
     particle.cpp \
@@ -146,6 +147,7 @@ HEADERS += \
     leveldisplayform.h \
     leveljsonconverter.h \
     levelsmodel.h \
+    mainmenuform.h \
     mainwindow.h \
     matrix2x2input.h \
     particle.h \
@@ -164,6 +166,7 @@ FORMS += \
     directionmagnitudedisplay.ui \
     infodialog.ui \
     leveldisplayform.ui \
+    mainmenuform.ui \
     mainwindow.ui \
     matrix2x2input.ui \
     selectleveldialog.ui \
