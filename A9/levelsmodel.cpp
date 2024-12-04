@@ -41,24 +41,29 @@ void LevelsModel::readJSON(){
 void LevelsModel::updateWorld() {
     levels[ currentLevelIndex ]->updateWorld();
     emit updateLevelDisplay( levels[ currentLevelIndex ]->getGolfBallPosition(), levels[ currentLevelIndex ]->getGoalPosition(), emit levels[ currentLevelIndex ]->getObstacleCorners() );
-
     bool isPreview;
     Vector2 golfBallVelocity = levels[ currentLevelIndex ]->getGolfBallVelocity( isPreview );
     emit updateVelocities( isPreview, golfBallVelocity, levels[ currentLevelIndex ]->getWindVelocity() );
 
-    if( levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
-        if ( levels[ currentLevelIndex ]->getBestScore() > swingCount ) {
-            levels[ currentLevelIndex ]->setBestScore( swingCount );
+    if ( !levelOver ) {
+
+        if( levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
+            if ( levels[ currentLevelIndex ]->getBestScore() > swingCount ) {
+                levels[ currentLevelIndex ]->setBestScore( swingCount );
+            }
+
+            levels[ currentLevelIndex ]->setLevelCompleted( true );
+
+            emit sendLevelStats( levels[ currentLevelIndex ]->getLevelTitle(),
+                                swingCount,
+                                levels[ currentLevelIndex ]->getBestScore(),
+                                levels [ currentLevelIndex ]->getLevelPar() );
+            emit levelCompleted();
+            emit ballEnteredHole();
+
+            levelOver = true;
         }
-
-        levels[ currentLevelIndex ]->setLevelCompleted( true );
-        emit levelCompleted();
-        emit ballEnteredHole();
     }
-
-    // if(currentLevelIndex == 0) {
-    //     emit onlyEnableInputVector();
-    // }
 }
 
 void LevelsModel::hitBall() {
@@ -69,8 +74,23 @@ Level* LevelsModel::getLevel( int index ) {
     return levels[ index ];
 }
 
+void LevelsModel::reloadLevel() {
+    loadLevel( currentLevelIndex );
+}
+
+void LevelsModel::loadNextLevel() {
+    if ( currentLevelIndex  == levels.size() - 1) {
+        loadLevel( 0 );
+    }
+    else {
+        loadLevel( ++currentLevelIndex );
+    }
+
+}
+
 void LevelsModel::loadLevel( int index ) {
     swingCount = 0;
+    levelOver = false;
 
     currentLevelIndex = index;
 
@@ -83,12 +103,14 @@ void LevelsModel::loadLevel( int index ) {
     emit setWindWidget( currentLevel->getWindVelocity(), windWidget.isVisible(), windWidget.isEditable() );
 
     WidgetSettings globalTransformWidget = currentLevel->getGlobalTransformationProperties();
-    emit setGlobalTransformationWidget( currentLevel->getGlobalTransformation(), globalTransformWidget.isVisible(), globalTransformWidget.isEditable() );
+    //TODO: implement getters and setters for global transformation widget min/max dets.
+    emit setGlobalTransformationWidget( currentLevel->getGlobalTransformation(), globalTransformWidget.isVisible(), globalTransformWidget.isEditable(), 0, 1 );
 
-    //TODO: currently no way to set whether the swing vector is editable.
     emit setTransformationWidget( currentLevel->getInitialVectorEntries() , currentLevel->getTransformMode(), currentLevel->getTransformEditable() );
 
     currentLevel->resetGolfBallPosition();
+
+    emit levelLoaded();
 }
 
 void LevelsModel::incrementSwings() {
@@ -97,10 +119,7 @@ void LevelsModel::incrementSwings() {
 }
 
 void LevelsModel::resetBallPosition() {
-    if( !levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
-        swingCount = 0;
-        levels[ currentLevelIndex ]->resetGolfBallPosition();
-    }
+    loadLevel( currentLevelIndex );
     emit updateSwingCount( swingCount );
 }
 

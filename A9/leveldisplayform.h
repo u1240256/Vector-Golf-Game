@@ -35,6 +35,8 @@ class LevelDisplayForm : public QWidget
     int gridSize;
     int levelWidth;
     int levelHeight;
+    int levelOffsetX;
+    int levelOffsetY;
     bool isPreviewVector;
 
     CoordinateGridConverter gridCoordinates;
@@ -112,6 +114,8 @@ public slots:
     /// \brief onBallEnteredHole - Plays an animation when the ball enters the hole.
     ///
     void onBallEnteredHole();
+
+    void onLoadLevel();
 
     ///
     /// \brief updateParticles - Simulate one step of particles.

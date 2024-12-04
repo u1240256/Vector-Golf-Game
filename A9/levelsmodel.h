@@ -26,6 +26,7 @@ class LevelsModel : public QWidget
     QVector<Level*> levels;
     int currentLevelIndex;
     int swingCount;
+    bool levelOver = false;
 
 public:
     explicit LevelsModel(QWidget *parent = nullptr);
@@ -39,6 +40,10 @@ public:
 public slots:
 
     void loadLevel( int index );
+
+    void reloadLevel();
+
+    void loadNextLevel();
 
     void updateWorld();
 
@@ -67,9 +72,13 @@ signals:
 
     void setGravityWidget( Vector2 entries, bool visible, bool editable );
     void setWindWidget( Vector2 entries, bool visible, bool editable );
-    void setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable );
+    void setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable, double minDet, double maxDet );
     void setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable );
     void levelsCountUpdated(int count);
+
+    void sendLevelStats( QString levelName, int score, int bestScore, int par );
+
+    void levelLoaded();
 };
 
 #endif // LEVELSMODEL_H

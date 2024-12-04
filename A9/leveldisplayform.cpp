@@ -30,8 +30,10 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::LevelDisplayForm)
     , timer(this)
-    , levelWidth(52)
-    , levelHeight(20)
+    , levelWidth(120)
+    , levelHeight(40)
+    , levelOffsetX(-(levelWidth/2))
+    , levelOffsetY(-(levelHeight/2))
     , waveOffset(0.0f)
 {
     ui->setupUi(this);
@@ -39,7 +41,7 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
     waveAmplitude = normalWaveAmplitude;
     waveFrequency = normalWaveFrequency;
 
-    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), 30);
+    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), 70, levelOffsetX, levelOffsetY);
 
     QObject::connect(&timer,
                      &QTimer::timeout,
@@ -79,10 +81,10 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
 
 void LevelDisplayForm::drawGrid( QPainter& painter ) {
     // Update coordinates if grid is resized.
-    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), this->width() / 20 );
+    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), this->width() / 20, levelOffsetX, levelOffsetY);
 
     drawRect(painter,
-             gridCoordinates.getGridCoordinates( Vector2( 0, levelHeight ) ),
+             gridCoordinates.getGridCoordinates( Vector2( levelOffsetX, levelHeight + levelOffsetY ) ),
              gridCoordinates.getGridSize( Vector2( levelWidth, levelHeight ) ),
              QPen(Qt::transparent),
              QBrush( QColor( 91, 138, 91 ) ) );
@@ -92,18 +94,15 @@ void LevelDisplayForm::drawGrid( QPainter& painter ) {
         painter.setOpacity(0.2);
         if ( i % 4 == 0 ) {
             painter.setOpacity(1);
-            if ( i > 0 ) {
-                drawText( painter,
-                         gridCoordinates.getGridCoordinates( Vector2( -1, i - 0.5 ) ),
-                         QString::number( i ),
-                         QPen(Qt::white) );
-            }
-
+            drawText( painter,
+                     gridCoordinates.getGridCoordinates( Vector2( -3 + levelOffsetX, i - 0.5 + levelOffsetY ) ),
+                     QString::number( i + levelOffsetY ),
+                     QPen(Qt::white) );
         }
 
         drawLine( painter,
-                 gridCoordinates.getGridCoordinates( Vector2( 0, i ) ),
-                 gridCoordinates.getGridCoordinates( Vector2( levelWidth, i ) ),
+                 gridCoordinates.getGridCoordinates( Vector2( levelOffsetX, i + levelOffsetY ) ),
+                 gridCoordinates.getGridCoordinates( Vector2( levelWidth + levelOffsetX, i + levelOffsetY ) ),
                  QPen(Qt::white) );
 
 
@@ -115,14 +114,14 @@ void LevelDisplayForm::drawGrid( QPainter& painter ) {
         if ( j % 4 == 0 ) {
             painter.setOpacity(1);
             drawText( painter,
-                     gridCoordinates.getGridCoordinates( Vector2( j - 0.5, -1) ),
-                     QString::number( j ),
+                     gridCoordinates.getGridCoordinates( Vector2( j - 0.5 + levelOffsetX, -2 + levelOffsetY) ),
+                     QString::number( j + levelOffsetX ),
                      QPen(Qt::white) );
         }
 
         drawLine( painter,
-                 gridCoordinates.getGridCoordinates( Vector2( j, 0 ) ),
-                gridCoordinates.getGridCoordinates( Vector2( j, levelHeight ) ),
+                 gridCoordinates.getGridCoordinates( Vector2( j + levelOffsetX , levelOffsetY ) ),
+                gridCoordinates.getGridCoordinates( Vector2( j + levelOffsetX , levelHeight + levelOffsetY ) ),
                  QPen(Qt::white) );
 
 
@@ -168,7 +167,7 @@ void LevelDisplayForm::drawGoal( QPainter& painter ) {
 }
 
 void LevelDisplayForm::drawBall(QPainter& painter) {
-    if (ballInHole) {
+    if ( ballInHole ) {
         // Ball has entered the hole; do not draw it
         return;
     }
@@ -282,7 +281,7 @@ void LevelDisplayForm::drawText( QPainter& painter, Vector2 point, QString text,
 void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 endPt, QPen style, QBrush fill ) {
     QLineF arrowLine = drawLine( painter, startPt, endPt, style );
     QLineF perpendicularLine = arrowLine.normalVector();
-    perpendicularLine.setLength( 5 );
+    perpendicularLine.setLength( 3 );
 
     Vector2 pt1 = Vector2( perpendicularLine.p2().x(), perpendicularLine.p2().y() );
     perpendicularLine.setAngle( perpendicularLine.angle() - 180 );
@@ -290,7 +289,7 @@ void LevelDisplayForm::drawArrow( QPainter& painter, Vector2 startPt, Vector2 en
     Vector2 pt2 = Vector2(perpendicularLine.p2().x(), perpendicularLine.p2().y() );
 
     arrowLine.setAngle( arrowLine.angle() - 180 );
-    arrowLine.setLength( 7 );
+    arrowLine.setLength( 5 );
     Vector2 pt3 = Vector2( arrowLine.p2().x(), arrowLine.p2().y() );
 
     drawTriangle( painter, pt1, pt2, pt3, style, fill );
@@ -315,9 +314,8 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
     this->ballPosition = golfBallPosition;
     this->goalPosition = goalHolePosition;
     this->obstacleCornerPositions = obstacleCornerPositions;
-    if (!ballInHole) {
-        this->ballPosition = golfBallPosition;
-    }
+    this->ballPosition = golfBallPosition;
+
     this->goalPosition = goalHolePosition;
 
     QString positionText = "Ball Position: ("
@@ -374,6 +372,17 @@ void LevelDisplayForm::onBallEnteredHole() {
     emitParticles = true;
     particlesEmitted = 0;
 
+}
+
+void LevelDisplayForm::onLoadLevel() {
+    ballInHole = false;
+
+    // Increase the flag waving amplitude and frequency
+    waveAmplitude = normalWaveAmplitude;
+    waveFrequency = normalWaveFrequency;
+
+    emitParticles = false;
+    particlesEmitted = 0;
 }
 
 void LevelDisplayForm::updateParticles(float deltaTime) {

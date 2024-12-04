@@ -139,8 +139,14 @@ public:
     ///        editted by the user. True by default.
     /// \param initialEntries - The initial entries of the global transform matrix input.
     ///        All entries are zero by default.
+    /// \param minDetMagnitude - The minimum magnitude of this matrix's determinant.
+    ///        This is 1.0 by default.
+    /// \param maxDetMagnitude - The maximum magnitude of this matrix's determinant.
+    ///        If this value is less than minDetMagnitude, no maximum will be enforced. By default,
+    ///        this value is -1.0, meaning no maximum is enforced.
     ///
-    void enableGlobalTransformMatrix( bool isEditable = true, Matrix2x2 initialEntries = Matrix2x2( Vector2( 1, 0 ), Vector2( 0, 1 ) ) );
+    void enableGlobalTransformMatrix( bool isEditable = true, Matrix2x2 initialEntries = Matrix2x2( Vector2( 1, 0 ), Vector2( 0, 1 ) ),
+                                      double minDetMagnitude = 1.0, double maxDetMagnitude = -1.0 );
 
     ///
     /// \brief disableGlobalTransformMatrix - Removes the global transform matrix
@@ -247,7 +253,7 @@ private:
     Ui::VectorGolfInputWidgets* ui;
     AbstractVectorInput* activeSwingVectorInput;
     void enableVectorInput( Vector2Input* input, QLabel* inputLabel, bool isEditable, Vector2 initialEntries );
-    void enableMatrixInput( Matrix2x2Input* input, QLabel* inputLabel, bool isEditable, Matrix2x2 initialEntries );
+    void enableMatrixInput( Matrix2x2Input* input, QLabel* inputLabel, bool isEditable, Matrix2x2 initialEntries, Vector2 validDetMagnitudeRange );
     void disableInput( QWidget* input, QLabel* inputLabel );
     bool validateVectorInput( AbstractVectorInput* vectorInput );
     bool validateMatrixInput( Matrix2x2Input* matrixInput );

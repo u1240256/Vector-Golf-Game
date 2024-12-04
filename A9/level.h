@@ -61,6 +61,9 @@ class Level
     // Settings for the global transformation widget.
     WidgetSettings globalTransformWidget;
 
+    double minDet = 0;
+    double maxDet = 1;
+
     // Boolean flag to determine whether transformations are editable.
     bool transformEditable = true;
 
@@ -95,7 +98,7 @@ class Level
     int levelPar;
 
     // Best score that player has achieved on the level.
-    int bestScore;
+    int bestScore = INT_MAX;
 
     // Storage of simulation objects.
     b2World world;

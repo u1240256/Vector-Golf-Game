@@ -32,6 +32,11 @@ void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm*
                     levelDisplayForm,
                     &LevelDisplayForm::levelCompleted);
 
+    QObject::connect(levelsModel,
+                     &LevelsModel::levelCompleted,
+                     mainWindow,
+                     &MainWindow::onLevelCompleted);
+
     QObject::connect(mainWindow,
                      &MainWindow::resetBallPosition,
                      levelsModel,
@@ -71,4 +76,9 @@ void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm*
                      &LevelsModel::setTransformationWidget,
                      mainWindow,
                      &MainWindow::setTransformationWidget);
+
+    QObject::connect(levelsModel,
+                     &LevelsModel::levelLoaded,
+                     levelDisplayForm,
+                     &LevelDisplayForm::onLoadLevel);
 }

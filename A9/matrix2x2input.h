@@ -39,18 +39,21 @@ public slots:
     void setEntry( int row, int col, double entryValue );
     void setEntryFormula( int row, int col, const QString& formula );
     void setReadOnly( bool isReadOnly );
+    void setValidDeterminantMagnitudeRange( Vector2 detMagnitudeRange );
 
 signals:
     void entryInputEdited();
 
 private:
     Ui::Matrix2x2Input *ui;
+    Vector2 detMagnitudeRange;
     std::array<std::array<QLineEdit*, 2>, 2> entryInputs;
     std::array<std::array<bool, 2>, 2> entryChangedSinceCached;
     std::array<std::array<double, 2>, 2> cachedEntries;
     void cacheEntries();
     void cacheEntry( int row, int col );
     void cacheEntry( int row, int col, double valueToCache );
+    void validateMatrix( Matrix2x2 matrix );
 };
 
 #endif // MATRIX2X2INPUT_H

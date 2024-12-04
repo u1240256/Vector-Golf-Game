@@ -66,6 +66,8 @@ void SelectLevel::showLevelIntro(QString title, QString description){
 }
 
 void SelectLevel::loadLevel(){
+
     emit loadLevelSignal(gameLevel - 1);
+
     accept();
 }

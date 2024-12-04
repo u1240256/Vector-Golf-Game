@@ -124,8 +124,9 @@ void VectorGolfInputWidgets::setWindVectorEntries( Vector2 entries ){
     ui->windVectorInput->setEntries( entries );
 }
 
-void VectorGolfInputWidgets::enableGlobalTransformMatrix( bool isEditable, Matrix2x2 initialEntries ){
-    enableMatrixInput( ui->globalTransformMatrixInput, ui->globalTransformLabel, isEditable, initialEntries );
+void VectorGolfInputWidgets::enableGlobalTransformMatrix( bool isEditable, Matrix2x2 initialEntries, double minDetMagnitude, double maxDetMagnitude ){
+    Vector2 detMagnitudeRange( minDetMagnitude, maxDetMagnitude );
+    enableMatrixInput( ui->globalTransformMatrixInput, ui->globalTransformLabel, isEditable, initialEntries, detMagnitudeRange );
 }
 
 void VectorGolfInputWidgets::disableGlobalTransformMatrix(){
@@ -148,10 +149,12 @@ void VectorGolfInputWidgets::enableVectorInput( Vector2Input* input, QLabel* inp
     inputLabel->show();
 }
 
-void VectorGolfInputWidgets::enableMatrixInput( Matrix2x2Input* input, QLabel* inputLabel, bool isEditable, Matrix2x2 initialEntries ){
+void VectorGolfInputWidgets::enableMatrixInput( Matrix2x2Input* input, QLabel* inputLabel, bool isEditable,
+                                                Matrix2x2 initialEntries, Vector2 validDetMagnitudeRange ){
     input->show();
     input->setReadOnly( !isEditable );
     input->setEntries( initialEntries );
+    input->setValidDeterminantMagnitudeRange( validDetMagnitudeRange );
 
     inputLabel->show();
 }
