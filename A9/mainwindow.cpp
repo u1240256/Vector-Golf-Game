@@ -31,8 +31,9 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     , ui(new Ui::MainWindow)
     , levelDisplayForm(levelDisplayForm)
     , levelsModel(levelsModel)
-    , selectLevelDialog(nullptr)
+    , selectLevelDialog( new SelectLevel( this ) )
     , infoDialog( InfoDialog( this ) )
+    , winDialog( WinDialog( this ) )
 {
     ui->setupUi(this);
     ui->levelDisplayLayout->addWidget( levelDisplayForm );
@@ -82,6 +83,34 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              &QPushButton::clicked,
              this,
              qOverload<>( &MainWindow::displayInfo ) );
+    connect(levelsModel,
+            &LevelsModel::sendLevelStats,
+            &winDialog,
+            &WinDialog::onLevelComplete);
+    connect(levelsModel,
+            &LevelsModel::levelsCountUpdated,
+            selectLevelDialog,
+            &SelectLevel::updateLevelCount);
+    connect(selectLevelDialog,
+            &SelectLevel::loadLevelSignal,
+            levelsModel,
+            &LevelsModel::loadLevel);
+    connect(selectLevelDialog,
+            &SelectLevel::requestLevelIntro,
+            this,
+            &MainWindow::getLevelIntro);
+    connect (this,
+            &MainWindow::showLevelIntro,
+            selectLevelDialog,
+            &SelectLevel::showLevelIntro);
+    connect (&winDialog,
+            &WinDialog::nextLevel,
+            levelsModel,
+            &LevelsModel::loadNextLevel);
+    connect(&winDialog,
+            &WinDialog::retryLevel,
+            levelsModel,
+            &LevelsModel::reloadLevel);
 
     levelsModel->loadLevel( 0 );
 }
@@ -107,27 +136,7 @@ void MainWindow::onSwingButtonClicked() {
 }
 
 void MainWindow::onSelectButtonClicked(){
-    if (!selectLevelDialog) {
-        selectLevelDialog = new SelectLevel(this);
-        connect(levelsModel,
-                &LevelsModel::levelsCountUpdated,
-                selectLevelDialog,
-                &SelectLevel::updateLevelCount);
-        connect(selectLevelDialog,
-                &SelectLevel::loadLevelSignal,
-                levelsModel,
-                &LevelsModel::loadLevel);
-        connect(selectLevelDialog,
-                &SelectLevel::requestLevelIntro,
-                this,
-                &MainWindow::getLevelIntro);
-        connect (this,
-                &MainWindow::showLevelIntro,
-                selectLevelDialog,
-                &SelectLevel::showLevelIntro);
-
-        emit levelsModel->levelsCountUpdated(levelsModel->getLevelsCount());
-    }
+    emit levelsModel->levelsCountUpdated(levelsModel->getLevelsCount());
     selectLevelDialog->exec();
 }
 
@@ -203,4 +212,8 @@ void MainWindow::moveEvent( QMoveEvent* ){
 
     infoDialog.setDefaultPosition( infoDialogXPos, infoDialogYPos );
     infoDialog.moveToDefaultPosition();
+}
+
+void MainWindow::onLevelCompleted() {
+    winDialog.show();
 }

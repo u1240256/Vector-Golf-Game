@@ -95,7 +95,7 @@ class Level
     int levelPar;
 
     // Best score that player has achieved on the level.
-    int bestScore;
+    int bestScore = INT_MAX;
 
     // Storage of simulation objects.
     b2World world;

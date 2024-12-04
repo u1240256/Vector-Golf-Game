@@ -22,6 +22,7 @@
 #include "selectleveldialog.h"
 #include "directionmagnitudedisplay.h"
 #include "infodialog.h"
+#include "windialog.h"
 
 #include "vector2input.h"
 #include "matrix2x2input.h"
@@ -50,6 +51,7 @@ public slots:
     void getLevelIntro( int index );
     void displayInfo( QString title, QString description );
     void displayInfo();
+    void onLevelCompleted();
 
 private slots:
     void onResetButtonClicked();
@@ -72,6 +74,7 @@ private:
     LevelsModel* levelsModel;
     SelectLevel* selectLevelDialog;
     InfoDialog infoDialog;
+    WinDialog winDialog;
     void resizeEvent( QResizeEvent* );
     void moveEvent( QMoveEvent* );
     static const QString PROGRAM_TITLE;

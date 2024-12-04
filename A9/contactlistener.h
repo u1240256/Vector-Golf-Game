@@ -22,6 +22,7 @@ class ContactListener : public b2ContactListener {
 public:
     ContactListener( b2Body* golfBallPosition, b2Body* goalPosition );
     bool checkLevelCompleted();
+    void resetLevelCompleted();
 private:
     b2Body* golfBallPosition;
     b2Body* goalPosition;

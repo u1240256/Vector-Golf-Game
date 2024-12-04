@@ -4,19 +4,28 @@
 #include <QDialog>
 
 namespace Ui {
-class winDialog;
+class WinDialog;
 }
 
-class winDialog : public QDialog
+class WinDialog : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit winDialog(QWidget *parent = nullptr);
-    ~winDialog();
+    explicit WinDialog(QWidget *parent = nullptr);
+    ~WinDialog();
+
+public slots:
+    void onLevelComplete( QString levelName, int score, int bestScore, int par );
+    void requestNextLevel();
+    void requestRetry();
+
+signals:
+    void nextLevel();
+    void retryLevel();
 
 private:
-    Ui::winDialog *ui;
+    Ui::WinDialog *ui;
 };
 
 #endif // WINDIALOG_H

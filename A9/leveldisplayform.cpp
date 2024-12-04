@@ -168,7 +168,7 @@ void LevelDisplayForm::drawGoal( QPainter& painter ) {
 }
 
 void LevelDisplayForm::drawBall(QPainter& painter) {
-    if (ballInHole) {
+    if ( ballInHole ) {
         // Ball has entered the hole; do not draw it
         return;
     }
@@ -315,9 +315,8 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
     this->ballPosition = golfBallPosition;
     this->goalPosition = goalHolePosition;
     this->obstacleCornerPositions = obstacleCornerPositions;
-    if (!ballInHole) {
-        this->ballPosition = golfBallPosition;
-    }
+    this->ballPosition = golfBallPosition;
+
     this->goalPosition = goalHolePosition;
 
     QString positionText = "Ball Position: ("
@@ -374,6 +373,17 @@ void LevelDisplayForm::onBallEnteredHole() {
     emitParticles = true;
     particlesEmitted = 0;
 
+}
+
+void LevelDisplayForm::onLoadLevel() {
+    ballInHole = false;
+
+    // Increase the flag waving amplitude and frequency
+    waveAmplitude = normalWaveAmplitude;
+    waveFrequency = normalWaveFrequency;
+
+    emitParticles = false;
+    particlesEmitted = 0;
 }
 
 void LevelDisplayForm::updateParticles(float deltaTime) {
