@@ -124,8 +124,8 @@ void LevelJSONConverter::convertLevelToJSON( Level* level, QString fileName ) {
     jsonLevelData.insert( "flag", QJsonArray { level->getGoalPosition().x(), level->getGoalPosition().y() } );
 
     //Insert gravity and wind vectors
-    gravity.insert( "values", QJsonArray { level->getGravity().x(), level->getGravity().y() } );
-    wind.insert( "values", QJsonArray { level->getWindVelocity().x(), level->getWindVelocity().y() } );
+    gravity.insert( "value", QJsonArray { level->getGravity().x(), level->getGravity().y() } );
+    wind.insert( "value", QJsonArray { level->getWindVelocity().x(), level->getWindVelocity().y() } );
 
     //Set Initial Vectors
     QJsonArray initialVectors;

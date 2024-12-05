@@ -37,6 +37,8 @@ public:
 
     void readJSON();
 
+    void saveProgress();
+
 public slots:
 
     void loadLevel( int index );
@@ -60,6 +62,7 @@ public slots:
     void setSwingVector( Vector2 swingVector );
 
     void incrementSwings();
+
 
 
 signals:

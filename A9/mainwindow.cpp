@@ -133,9 +133,10 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
                       displayInfo();
                       ui->menuFile->setTitle("Menu"); } );
     connect( &mainMenuForm,
-            &MainMenuForm::exitGame,
-            this,
-            [this] { this->close(); } );
+             &MainMenuForm::exitGame,
+             this,
+             [this, levelsModel] { levelsModel->saveProgress();
+                                   this->close(); } );
 
     levelsModel->loadLevel( 0 );
 

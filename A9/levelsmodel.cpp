@@ -38,6 +38,10 @@ void LevelsModel::readJSON(){
     }
 }
 
+void LevelsModel::saveProgress() {
+    LevelJSONConverter::saveLevelProgress( levels );
+}
+
 void LevelsModel::updateWorld() {
     levels[ currentLevelIndex ]->updateWorld();
     emit updateLevelDisplay( levels[ currentLevelIndex ]->getGolfBallPosition(), levels[ currentLevelIndex ]->getGoalPosition(), emit levels[ currentLevelIndex ]->getObstacleCorners() );
@@ -59,6 +63,7 @@ void LevelsModel::updateWorld() {
                                 levels[ currentLevelIndex ]->getBestScore(),
                                 levels [ currentLevelIndex ]->getLevelPar() );
             emit levelCompleted();
+            saveProgress();
             emit ballEnteredHole();
 
             levelOver = true;
