@@ -380,7 +380,7 @@ public:
      * @brief Simulates a swing of the golf club.
      * Updates the golf ball's velocity based on the swing vector.
      */
-    void swingClub();
+    bool swingClub();
 
     ///
     /// \brief resetGolfBallPosition Resets the golf ball to its starting position.

@@ -72,7 +72,9 @@ void LevelsModel::updateWorld() {
 }
 
 void LevelsModel::hitBall() {
-    levels[ currentLevelIndex ]->swingClub();
+    if ( levels[ currentLevelIndex ]->swingClub() ) {
+        swingCount++;;
+    }
 }
 
 Level* LevelsModel::getLevel( int index ) {
@@ -121,8 +123,8 @@ void LevelsModel::loadLevel( int index ) {
 }
 
 void LevelsModel::incrementSwings() {
-    swingCount++;
-    emit updateSwingCount( swingCount );
+    //swingCount++;
+    emit updateSwingCount( swingCount + 1);
 }
 
 void LevelsModel::resetBallPosition() {
