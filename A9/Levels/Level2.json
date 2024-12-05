@@ -27,7 +27,7 @@
     ],
     "obstacleTransform": [1.0, 0, 0, 1.0],
     "obstacleTransformProperties": {
-        "editable": true,
-        "viewable": true
+        "editable": false,
+        "viewable": false
     }
 }
