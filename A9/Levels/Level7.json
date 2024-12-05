@@ -53,20 +53,10 @@
                 5
             ]
         ],
-        [
-            [
-                40,
-                -20
-            ],
-            [
-                50,
-                0
-            ]
-        ]
     ],
     "title": "Level #7: Mirror Maze",
     "transformEnabled": true,
-    "transformMode": "Transform",
+    "transformMode": "Combo",
     "globalTransform": [1.0, 0.0, 0.0, -1.0],
     "wind": {
         "editable": false,
