@@ -200,12 +200,12 @@ void LevelJSONConverter::saveLevelProgress( QVector<Level*> levels ) {
     for( int i = 0 ; i < 3 ; i++ ) {
         projectDir.cdUp();
     }
-    QString fileDirectory = projectDir.filePath( "Levels\\LevelProgress" );
+    QString fileDirectory = projectDir.filePath( "Levels\\LevelProgress.json" );
 
     QJsonObject levelProgression;
     for( Level* level : levels ) {
         QJsonObject levelCompletionData;
-        levelCompletionData.insert( "levelCompletion", 3);
+        levelCompletionData.insert( "levelCompletion", level->getLevelCompleted() );
         levelCompletionData.insert( "bestScore", level->getBestScore() );
         levelProgression.insert( level->getLevelTitle(), levelCompletionData );
     }
@@ -227,7 +227,7 @@ void LevelJSONConverter::loadLevelProgress( QVector<Level*> levels ) {
     for( int i = 0 ; i < 3 ; i++ ) {
         projectDir.cdUp();
     }
-    QString fileDirectory = projectDir.filePath( "Levels\\LevelProgress" );
+    QString fileDirectory = projectDir.filePath( "Levels\\LevelProgress.json" );
     QFile levelProgression( fileDirectory );
 
     levelProgression.open( QIODevice::ReadOnly );
