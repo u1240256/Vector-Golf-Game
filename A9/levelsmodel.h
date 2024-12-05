@@ -77,6 +77,7 @@ signals:
     void levelsCountUpdated(int count);
 
     void sendLevelStats( QString levelName, int score, int bestScore, int par );
+    void sendLevelInformation( QString levelName, QString levelTutorial );
 
     void levelLoaded();
 };
