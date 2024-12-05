@@ -17,10 +17,8 @@
         "viewable": true
     },
     "initialVectors": [
-        [
-            1,
-            0
-        ]
+        [1, 0],
+        [0, 1]
     ],
     "obstacles": [
         [

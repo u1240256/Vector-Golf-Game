@@ -5,8 +5,8 @@
     ],
     "description": "This is the fifth level and we are playing golf on Mars. \nThe Gravity of Mars is -3.720000028610230 \nabout 38% of the gravity of Earth. \nAverage wind speed on Mars is -7.5m/s^2 and \ndirection is from left to right.",
     "flag": [
-        20,
-        11
+        5,
+        0
     ],
     "gravity": {
         "editable": false,
@@ -29,7 +29,7 @@
                 -20
             ],
             [
-                -40, 
+                -20, 
                 0
             ]
   
