@@ -1,18 +1,18 @@
 {
     "ball": [
-        -20, 
-        0
+        -55,
+        -15
     ],
-    "description": "This level challenges you to guide the golf ball\nto the flag by mastering vector transformations\nand navigating around obstacles.",
+    "description": "This level introduces the concept of reflection.\nYou will use vector transformations to reflect\nand navigate the ball through a mirrored maze.",
     "flag": [
-        30,
-        -20
+        55,
+        15
     ],
     "gravity": {
-        "editable": true,
+        "editable": false,
         "values": [
             0,
-            -9.8 
+            -9.8
         ],
         "viewable": true
     },
@@ -25,45 +25,56 @@
     "obstacles": [
         [
             [
-                20,
+                -50,
                 -20
             ],
             [
-                25,
-                -5
+                -40,
+                0
             ]
         ],
         [
             [
-                25,
+                -30,
                 -10
             ],
             [
-                35,
-                -5
+                -20,
+                10
             ]
         ],
         [
             [
-                35,
+                20,
+                -15
+            ],
+            [
+                30,
+                5
+            ]
+        ],
+        [
+            [
+                40,
                 -20
             ],
             [
-                40,
-                -5
+                50,
+                0
             ]
         ]
     ],
-    "title": "Level #6: Locked Flag",
+    "title": "Level #7: Mirror Maze",
     "transformEnabled": true,
-    "transformMode": "Combo",
-    "globalTransform": [1.0, 0.5, 0.5, 1.0],
+    "transformMode": "Transform",
+    "globalTransform": [1.0, 0.0, 0.0, -1.0],
     "wind": {
-        "editable": true,
+        "editable": false,
         "values": [
-            3, 
-            2 
+            0,
+            0
         ],
         "viewable": true
-    }
+    },
+    "tutorial": "Reflection is a linear transformation that flips objects across a defined axis. In this level, use reflection to navigate the mirrored maze. Adjust your trajectory and reflect vectors to bypass obstacles. Remember, reflection flips the y-coordinate of your vector if across the x-axis."
 }
