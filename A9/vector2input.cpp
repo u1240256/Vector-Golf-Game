@@ -82,6 +82,11 @@ void Vector2Input::setEntryFormula( int entryIndex, const QString& formula ){
     emit vectorContentsChanged();
 }
 
+void Vector2Input::setEntryFormulas( const QString& entry1Formula, const QString& entry2Formula ){
+    setEntryFormula( 0, entry1Formula );
+    setEntryFormula( 1, entry2Formula );
+}
+
 void Vector2Input::setReadOnly( bool isReadOnly ){
     for( QLineEdit* entryInput : entryInputs ){
         entryInput->setReadOnly( isReadOnly );

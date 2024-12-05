@@ -64,8 +64,7 @@ void Vec2LinearTransformInput::updateUserVector(){
         transformation = ui->matrixInput->getMatrix();
     }
     catch( InvalidExpressionException& exception ){
-        ui->userVector->setEntryFormula( 0, "" );
-        ui->userVector->setEntryFormula( 1, "" );
+        ui->userVector->setEntryFormulas( "", "" );
         return;
     }
 

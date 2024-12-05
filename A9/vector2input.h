@@ -40,6 +40,7 @@ public slots:
     void setEntries( Vector2 entryValues );
     void setEntry( int entryIndex, double entryValue );
     void setEntryFormula( int entryIndex, const QString& formula );
+    void setEntryFormulas( const QString& entry1Formula, const QString& entry2Formula );
     void setReadOnly( bool isReadOnly );
 
 signals:

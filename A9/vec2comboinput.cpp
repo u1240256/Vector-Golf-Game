@@ -62,6 +62,7 @@ void Vec2ComboInput::updatePlayerVector(){
         rightVector = ui->rightVector->getVector();
     }
     catch( InvalidExpressionException& ){
+        ui->playerVector->setEntryFormulas( "", "" );
         return;
     }
 
