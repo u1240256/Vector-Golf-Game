@@ -111,6 +111,8 @@ void LevelsModel::loadLevel( int index ) {
     currentLevel->resetGolfBallPosition();
 
     emit levelLoaded();
+    emit sendLevelInformation( currentLevel->getLevelTitle(), currentLevel->getLevelTutorial() );
+    emit updateSwingCount( swingCount );
 }
 
 void LevelsModel::incrementSwings() {
