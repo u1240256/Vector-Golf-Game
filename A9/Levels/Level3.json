@@ -67,6 +67,7 @@
     "title": "Level #3: Mount Everest",
     "transformEnabled": true,
     "transformMode": "Basic",
+    "globalTransform": [1.0, 0, 0, 1.0],
     "wind": {
         "editable": false,
         "values": [

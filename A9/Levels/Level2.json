@@ -37,7 +37,7 @@
     "title": "Level #2: Linear Combinations",
     "transformEnabled": true,
     "transformMode": "Basic",
-    "globalTransform": [1.0, 0.5, 0.5, 1.0],
+    "globalTransform": [1.0, 0, 0, 1.0],
     "wind": {
         "editable": false,
         "values": [

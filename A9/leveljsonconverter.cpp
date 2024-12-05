@@ -82,12 +82,12 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     levelToAdd->setMinDet( data["minimumDeterminant"].toDouble() );
     levelToAdd->setMaxDet( data["maximumDeterminant"].toDouble() );
 
-    if(data["transformMode"].toString() != "Basic"){
-        //Global Transform
-        QJsonArray globalTransformArray = data["globalTransform"].toArray();
-        levelToAdd->setGlobalTransform( Matrix2x2( Vector2(globalTransformArray[0].toDouble(), globalTransformArray[1].toDouble() )
-                                                 , Vector2(globalTransformArray[2].toDouble(), globalTransformArray[3].toDouble() ) ) );
-    }
+    //Global Transform
+    QJsonArray globalTransformArray = data["globalTransform"].toArray();
+    levelToAdd->setGlobalTransform( Matrix2x2( Vector2(globalTransformArray[0].toDouble(), globalTransformArray[1].toDouble() )
+                                             , Vector2(globalTransformArray[2].toDouble(), globalTransformArray[3].toDouble() ) ) );
+    QJsonObject globalTransformProperties = data["globalTransformProperties"].toObject();
+    levelToAdd->setGlobalTransformProperties( globalTransformProperties["viewable"].toBool(), globalTransformProperties["editable"].toBool() );
 
     //Input Mode
     levelToAdd->setTransformMode( LevelJSONConverter::convertTransformModeToEnum(data["transformMode"].toString()) );
@@ -107,6 +107,7 @@ void LevelJSONConverter::convertLevelToJSON( Level* level, QString fileName ) {
     QJsonObject jsonLevelData;
     QJsonObject gravity;
     QJsonObject wind;
+    QJsonObject globalTransformProperties;
 
     //Insert Editable Properties
     gravity.insert( "editable", level->getGravityProperties().isEditable() );
@@ -115,6 +116,8 @@ void LevelJSONConverter::convertLevelToJSON( Level* level, QString fileName ) {
     wind.insert( "viewable", level->getWindProperties().isVisible() );
     jsonLevelData.insert( "transformEnabled", level->getTransformEditable() );
     jsonLevelData.insert( "transformMode", convertEnumeratedTransformModeToString( level->getTransformMode() ));
+    globalTransformProperties.insert("editable", level->getGlobalTransformationProperties().isEditable() );
+    globalTransformProperties.insert("viewable", level->getGlobalTransformationProperties().isVisible() );
 
     //Insert ball and flag positions
     jsonLevelData.insert( "ball", QJsonArray { level->getGolfBallPosition().x(), level->getGolfBallPosition().y() } );
@@ -152,12 +155,13 @@ void LevelJSONConverter::convertLevelToJSON( Level* level, QString fileName ) {
     jsonLevelData.insert( "minimumDeterminant", level->getMinDet() );
     jsonLevelData.insert( "maximumDeterminant", level->getMaxDet() );
 
-    //Insert global transform matrix
+    //Insert obstacle transform matrix
     Matrix2x2 matrixToSave = level->getGlobalTransformation();
     jsonLevelData.insert( "globalTransform", QJsonArray{ matrixToSave[0].x()
                                                        , matrixToSave[0].y()
                                                        , matrixToSave[1].x()
                                                        , matrixToSave[1].y() } );
+    jsonLevelData.insert( "globalTransformProperties", globalTransformProperties );
 
     //Turn that json object into a document and make a file.
     QJsonDocument documentForLevelData( jsonLevelData );
