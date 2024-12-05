@@ -40,6 +40,24 @@ Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f,
     // Add the ground fixture to the ground body.
     groundBody->CreateFixture(&groundBox, 0.0f);
 
+    // Define the ceiling body.
+    b2BodyDef ceilingBodyDef;
+    ceilingBodyDef.position.Set(0.0f, 20.0f);
+
+    // Call the body factory which allocates memory for the ground body
+    // from a pool and creates the ground box shape (also from a pool).
+    // The body is also added to the world.
+    b2Body* ceilingBody = world.CreateBody(&ceilingBodyDef);
+
+    // Define the ground box shape.
+    b2PolygonShape ceilingBox;
+
+    // The extents are the half-widths of the box.
+    ceilingBox.SetAsBox(60.0f, 0.1f);
+
+    // Add the ground fixture to the ground body.
+    ceilingBody->CreateFixture(&ceilingBox, 0.0f);
+
     // Define the right barrier.
     b2BodyDef rightBarrierDef;
     rightBarrierDef.position.Set(60.0f, 0.0f);
