@@ -73,5 +73,6 @@
     "obstacleTransformProperties": {
         "editable": true,
         "viewable": true
-    }
+    },
+    "tutorial": "Background:\nOn this level, the player will face a new challenge\nby navigating dynamic obstacles and factoring in external\n forces like wind and gravity.\nThis scenario tests players understanding of vector transformations,\nlinear combinations, and trajectory adjustments in the presence of multiple influences."
 }

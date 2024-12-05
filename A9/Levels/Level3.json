@@ -49,5 +49,7 @@
     "obstacleTransformProperties": {
         "editable": true,
         "viewable": true
-    }
+    },
+    "tutorial": "Background:\nWelcome to the golf course! This introductory level is designed to familiarize you\nwith the game's core mechanics while keeping the challenges minimal.\nThe environment is simple, with Earth’s gravity influencing the ball, \nno wind interference, and a single obstacle between the ball and the flag.\nObjective:\nGuide the ball to the flag in as few swings as possible. \nThis level is a great opportunity to practice basic swing mechanics and learn to compensate for gravity. Enjoy your game!"
+    
 }
