@@ -1,0 +1,89 @@
+{
+    "ball": [
+        -55,
+        -10
+    ],
+    "description": "Welcome to the Lunar Golf course!\nMoon's gravity is only about 1/6th of Earth's gravity.\nThe wind here is a \n1. 1 m/s blowing from the bottom to the top,\n2. 5m/s blowing from right to left\nmaking your shots trickier.\nWatch out for lunar rocks!",
+    "flag": [
+        45,
+        0
+    ],
+    "gravity": {
+        "editable": false,
+        "values": [
+            0,
+            -1.62500000430269
+        ],
+        "viewable": true
+    },
+    "initialVectors": [
+        [
+            1,
+            0
+        ]
+    ],
+    "obstacles": [
+        [
+            [
+                -60,
+                -20
+            ],
+            [
+                60,
+                -10
+            ]
+  
+        ],
+        [
+            [
+                -10,
+                -5
+            ],
+            [
+                10,
+                0
+            ]
+        ],
+        [
+            [
+                -40,
+                10
+            ],
+            [
+                -30,
+                15
+            ]
+        ],
+        [
+            [
+                30,
+                -10
+            ],
+            [
+                50,
+                0
+            ]
+        ],
+        [
+            [
+                10,
+                15
+            ],
+            [
+                25,
+                18
+            ]
+        ]
+    ],
+    "title": "Level #5: Lunar Golf",
+    "transformEnabled": true,
+    "transformMode": "Basic",
+    "wind": {
+        "editable": false,
+        "values": [
+            -5,
+            1
+        ],
+        "viewable": true
+    }
+}
