@@ -129,9 +129,10 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
                       ui->playViewWidget->show();
                       displayInfo(); } );
     connect( &mainMenuForm,
-            &MainMenuForm::exitGame,
-            this,
-            [this] { this->close(); } );
+             &MainMenuForm::exitGame,
+             this,
+             [this, levelsModel] { levelsModel->saveProgress();
+                                   this->close(); } );
 
     levelsModel->loadLevel( 0 );
 
