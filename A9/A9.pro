@@ -184,4 +184,11 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 DISTFILES += \
     Box2D/Box2DConfig.cmake \
     Box2D/CMakeLists.txt \
+    Levels/Level1.json \
+    Levels/Level2.json \
+    Levels/Level3.json \
+    Levels/Level4.json \
+    Levels/Level5.json \
+    Levels/Level6.json \
+    Levels/Level7.json \
     tinyexpr/LICENSE.txt
