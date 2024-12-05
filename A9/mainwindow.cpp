@@ -70,7 +70,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              levelsModel,
              &LevelsModel::setWindOfCurrentLevel );
     connect( ui->mathObjectInputs,
-             &VectorGolfInputWidgets::globalTransformMatrixChanged,
+             &VectorGolfInputWidgets::obstacleTransformMatrixChanged,
              levelsModel,
              &LevelsModel::setGlobalTransformMatrixOfCurrentLevel );
     connect (ui->resetButton,&QPushButton::clicked,
@@ -160,9 +160,9 @@ void MainWindow::setWindWidget( Vector2 entries, bool visible, bool editable ) {
 
 void MainWindow::setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable, double minDet, double maxDet ) {
     if ( visible ) {
-        ui->mathObjectInputs->enableGlobalTransformMatrix( editable, entries, minDet, maxDet );
+        ui->mathObjectInputs->enableObstacleTransformMatrix( editable, entries, minDet, maxDet );
     } else {
-        ui->mathObjectInputs->disableGlobalTransformMatrix();
+        ui->mathObjectInputs->disableObstacleTransformMatrix();
     }
 
 }

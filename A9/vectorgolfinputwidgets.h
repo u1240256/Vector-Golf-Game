@@ -132,7 +132,7 @@ public:
     void setWindVectorEntries( Vector2 entries );
 
     ///
-    /// \brief enableGlobalTransformMatrix - Displays a matrix input associated with
+    /// \brief enableObstacleTransformMatrix - Displays a matrix input associated with
     ///        a trasnformation on global space. By default, the matrix input can be
     ///        editted by the user, but it can be set to be uneditable.
     /// \param isEditable - Whether or not the global transform matrix input can be
@@ -145,28 +145,28 @@ public:
     ///        If this value is less than minDetMagnitude, no maximum will be enforced. By default,
     ///        this value is -1.0, meaning no maximum is enforced.
     ///
-    void enableGlobalTransformMatrix( bool isEditable = true, Matrix2x2 initialEntries = Matrix2x2( Vector2( 1, 0 ), Vector2( 0, 1 ) ),
+    void enableObstacleTransformMatrix( bool isEditable = true, Matrix2x2 initialEntries = Matrix2x2( Vector2( 1, 0 ), Vector2( 0, 1 ) ),
                                       double minDetMagnitude = 1.0, double maxDetMagnitude = -1.0 );
 
     ///
-    /// \brief disableGlobalTransformMatrix - Removes the global transform matrix
+    /// \brief disableObstacleTransformMatrix - Removes the global transform matrix
     ///        input from the UI.
     ///
-    void disableGlobalTransformMatrix();
+    void disableObstacleTransformMatrix();
 
     ///
-    /// \brief setGlobalTransformMatrixEditable - If the global transform matrix input is
+    /// \brief setObstacleTransformMatrixEditable - If the global transform matrix input is
     ///        enabled, makes it editable or uneditable.
     /// \param isEditable - Whether or not the global transform matrix input can be editted
     ///        by the user.
     ///
-    void setGlobalTransformMatrixEditable( bool isEditable );
+    void setObstacleTransformMatrixEditable( bool isEditable );
 
     ///
-    /// \brief setGlobalTransformMatrixEntries - Sets the entries of the global transfrom matrix input.
+    /// \brief setObstacleTransformMatrixEntries - Sets the entries of the global transfrom matrix input.
     /// \param entries - The new entries of the global transform matrix input.
     ///
-    void setGlobalTransformMatrixEntries( Matrix2x2 entries );
+    void setObstacleTransformMatrixEntries( Matrix2x2 entries );
 
     ///
     /// \brief getSwingVector - Returns the current entries of the swing vector input.
@@ -200,9 +200,9 @@ public:
     /// \return - A Vector2 object containing the current entries of the global transform matrix input.
     /// \throws - An InvalidExpressionException if the matrix vector input contains invalid
     ///           formula entries. Check whether this method will throw an exception with
-    ///           the validateGlobalTransformMatrixInput or validateAllInputs methods.
+    ///           the validateObstacleTransformMatrixInput or validateAllInputs methods.
     ///
-    Matrix2x2 getGlobalTransformMatrix();
+    Matrix2x2 getObstacleTransformMatrix();
 
     ///
     /// \brief validateSwingVectorInput - Checks whether the swing vector input contains
@@ -229,12 +229,12 @@ public:
     bool validateWindVectorInput();
 
     ///
-    /// \brief validateGlobalTransformMatrixInput - Checks whether the global transform matrix
+    /// \brief validateObstacleTransformMatrixInput - Checks whether the global transform matrix
     ///        input contains valid entries. If any entry is invalid, an error message will be
     ///        displayed to the user.
     /// \return True if the global transform matrix input contains valid entries. Otherwise, false.
     ///
-    bool validateGlobalTransformMatrixInput();
+    bool validateObstacleTransformMatrixInput();
 
     ///
     /// \brief validateAllInputs - Checks whether all inputs contain valid entries. If an entry is
@@ -247,7 +247,7 @@ signals:
     void swingVectorChanged( Vector2 swingVector );
     void gravityVectorChanged( Vector2 gravityVector );
     void windVectorChanged( Vector2 windVector );
-    void globalTransformMatrixChanged( Matrix2x2 globalTransformMatrix );
+    void obstacleTransformMatrixChanged( Matrix2x2 obstacleTransformMatrix );
 
 private:
     Ui::VectorGolfInputWidgets* ui;
@@ -260,7 +260,7 @@ private:
     void processSwingVectorChange( AbstractVectorInput* changedSwingVector );
     void notifyGravityVectorChanged();
     void notifyWindVectorChanged();
-    void notifyGlobalTransformMatrixChanged();
+    void notifyObstacleTransformMatrixChanged();
 };
 
 #endif // VECTORGOLFINPUTWIDGETS_H
