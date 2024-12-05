@@ -21,6 +21,7 @@
 #include <QMessageBox>
 #include <QLabel>
 #include <QDebug>
+#include <QFormLayout>
 
 const QString MainWindow::PROGRAM_TITLE = "Vectorious Golf";
 const QString MainWindow::WELCOME_MESSAGE = "Welcome to Vectorious Golf!";
@@ -34,6 +35,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     , selectLevelDialog( new SelectLevel( this ) )
     , infoDialog( InfoDialog( this ) )
     , winDialog( WinDialog( this ) )
+    , mainMenuForm( MainMenuForm() )
 {
     ui->setupUi(this);
     ui->levelDisplayLayout->addWidget( levelDisplayForm );
@@ -115,8 +117,23 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              &LevelsModel::sendLevelInformation,
              this,
              qOverload<QString, QString>( &MainWindow::displayInfo ) );
+    connect( &mainMenuForm,
+             &MainMenuForm::popUpSelectLevels,
+             this,
+             &MainWindow::onSelectButtonClicked );
+    connect( &mainMenuForm,
+             &MainMenuForm::goToPlayingZone,
+             this,
+             [this] { ui->mainMenuWidget->hide();
+                      ui->widget->show(); } );
 
     levelsModel->loadLevel( 0 );
+
+    QFormLayout* mainMenuFormHolder = new QFormLayout();
+    mainMenuFormHolder->addWidget( &mainMenuForm );
+    ui->mainMenuWidget->setLayout( mainMenuFormHolder );
+    ui->mainMenuWidget->showFullScreen();
+    ui->widget->hide();
 }
 
 MainWindow::~MainWindow()
