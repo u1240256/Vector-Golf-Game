@@ -15,6 +15,11 @@ public:
     explicit MainMenuForm(QWidget *parent = nullptr);
     ~MainMenuForm();
 
+signals:
+    void goToPlayingZone();
+    void popUpSelectLevels();
+    void exitGame();
+
 private:
     Ui::MainMenuForm *ui;
 };
