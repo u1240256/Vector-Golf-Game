@@ -36,10 +36,8 @@
     ],
     "title": "Level #2: Linear Combinations",
     "transformEnabled": true,
-    "transformMode": "Combo",
+    "transformMode": "Basic",
     "globalTransform": [1.0, 0.5, 0.5, 1.0],
-    "minimumDeterminant": 0,
-    "maximumDeterminant": 10,
     "wind": {
         "editable": false,
         "values": [
