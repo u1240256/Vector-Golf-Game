@@ -1,12 +1,12 @@
 {
     "swingMode": "Basic",
     "gravity": {
-        "visible": true,
+        "viewable": true,
         "editable": false,
         "value": [0,-5]
     },
     "wind": {
-        "visible": false,
+        "viewable": false,
         "editable": false,
         "value": [0,0]
     },
