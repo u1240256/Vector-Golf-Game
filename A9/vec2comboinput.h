@@ -32,7 +32,7 @@ public:
     explicit Vec2ComboInput( QWidget* parent = nullptr );
     ~Vec2ComboInput();
     Vector2 getVector();
-    void setVectors( Vector2 leftVector, Vector2 rightVector );
+    void setupVectors( Vector2 leftVector, Vector2 rightVector );
 
 private slots:
     void updatePlayerVector();
@@ -43,7 +43,6 @@ signals:
 private:
     Ui::Vec2ComboInput *ui;
     bool vectorsHaveBeenSetup = false;
-    void throwExceptionIfEntriesInvalid();
 
 };
 

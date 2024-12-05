@@ -68,7 +68,7 @@ void VectorGolfInputWidgets::enableLinearComboSwingVector( Vector2 leftBaseVecto
     ui->linearTransformSwingVectorInput->hide();
     ui->linearComboSwingVectorInput->show();
 
-    ui->linearComboSwingVectorInput->setVectors( leftBaseVector, rightBaseVector );
+    ui->linearComboSwingVectorInput->setupVectors( leftBaseVector, rightBaseVector );
     activeSwingVectorInput = ui->linearComboSwingVectorInput;
 }
 

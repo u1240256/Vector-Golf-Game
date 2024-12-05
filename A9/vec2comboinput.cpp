@@ -15,57 +15,46 @@
 #include "GolfMath/Vector2.h"
 #include "vec2comboinput.h"
 #include "ui_vec2comboinput.h"
-#include "invalidexpressionexception.h"
 
-Vec2ComboInput::Vec2ComboInput( QWidget* parent )
+Vec2ComboInput::Vec2ComboInput(QWidget* parent)
     : QWidget( parent )
     , ui( new Ui::Vec2ComboInput )
 {
     ui->setupUi( this );
 
     ui->playerVector->setReadOnly( true );
+    ui->leftVector->setReadOnly( true );
+    ui->rightVector->setReadOnly( true );
 
     connect( ui->leftMultiplierSpinBox,
-             &QDoubleSpinBox::valueChanged,
-             this,
-             &Vec2ComboInput::updatePlayerVector );
+            &QDoubleSpinBox::valueChanged,
+            this,
+            &Vec2ComboInput::updatePlayerVector );
     connect( ui->rightMultiplierSpinBox,
-             &QDoubleSpinBox::valueChanged,
-             this,
-             &Vec2ComboInput::updatePlayerVector );
-    connect( ui->leftVector,
-             &Vector2Input::vectorContentsChanged,
-             this,
-             &Vec2ComboInput::updatePlayerVector );
-    connect( ui->rightVector,
-            &Vector2Input::vectorContentsChanged,
+            &QDoubleSpinBox::valueChanged,
             this,
             &Vec2ComboInput::updatePlayerVector );
 }
 
-void Vec2ComboInput::setVectors( Vector2 leftVector, Vector2 rightVector ){
+void Vec2ComboInput::setupVectors(Vector2 leftVector, Vector2 rightVector){
     ui->leftVector->setEntries( leftVector );
     ui->rightVector->setEntries( rightVector );
+
+    vectorsHaveBeenSetup = true;
+    updatePlayerVector();
 }
 
 Vector2 Vec2ComboInput::getVector(){
-    throwExceptionIfEntriesInvalid();
     return ui->playerVector->getVector();
 }
 
 void Vec2ComboInput::updatePlayerVector(){
-    Vector2 leftVector;
-    Vector2 rightVector;
-
-    try {
-        leftVector = ui->leftVector->getVector();
-        rightVector = ui->rightVector->getVector();
-    }
-    catch( InvalidExpressionException& ){
-        ui->playerVector->setEntryFormulas( "", "" );
+    if( !vectorsHaveBeenSetup ){
         return;
     }
 
+    Vector2 leftVector = ui->leftVector->getVector();
+    Vector2 rightVector = ui->rightVector->getVector();
     double leftScalar = ui->leftMultiplierSpinBox->value();
     double rightScalar = ui->rightMultiplierSpinBox->value();
 
@@ -75,11 +64,6 @@ void Vec2ComboInput::updatePlayerVector(){
 
     ui->playerVector->setEntries( linearCombo );
     emit vectorContentsChanged();
-}
-
-void Vec2ComboInput::throwExceptionIfEntriesInvalid(){
-    ui->leftVector->getVector();
-    ui->rightVector->getVector();
 }
 
 Vec2ComboInput::~Vec2ComboInput()
