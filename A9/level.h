@@ -262,6 +262,10 @@ public:
     ///
     bool getLevelCompleted();
 
+    double getMinDet();
+
+    double getMaxDet();
+
     /**
      * @brief Sets the velocity of the golf ball.
      * @param golfBallVelocity A `Vector2` representing the new velocity.
@@ -367,6 +371,10 @@ public:
     /// \param completed - Whether the level has been completed before.
     ///
     void setLevelCompleted( bool completed );
+
+    void setMinDet( double det );
+
+    void setMaxDet( double det );
 
     /**
      * @brief Simulates a swing of the golf club.

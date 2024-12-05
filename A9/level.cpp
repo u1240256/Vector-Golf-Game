@@ -350,6 +350,14 @@ int Level::getBestScore() {
     return bestScore;
 }
 
+double Level::getMinDet() {
+    return minDet;
+}
+
+double Level::getMaxDet() {
+    return maxDet;
+}
+
 void Level::setLevelTutorial( QString tutorial ) {
     levelTutorial = tutorial;
 }
@@ -368,4 +376,12 @@ bool Level::getLevelCompleted() {
 
 void Level::setLevelCompleted( bool completed ) {
     levelCompleted = completed;
+}
+
+void Level::setMinDet( double det ) {
+    minDet = det;
+}
+
+void Level::setMaxDet( double det ) {
+    maxDet = det;
 }
