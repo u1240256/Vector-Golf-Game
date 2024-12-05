@@ -13,7 +13,7 @@
     "initialVectors": [
         [1,1]
     ],
-    "transformEnabled": false,
+    "swingEditable": true,
     "ball": [-59,-19],
     "flag": [59,-19],
     "title": "Direction & Magnitude",

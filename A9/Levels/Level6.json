@@ -74,7 +74,7 @@
         ]
     ],
     "title": "Level #6: Lunar Golf",
-    "transformEnabled": true,
+    "swingEditable": true,
     "swingMode": "Combo",
     "obstacleTransform": [1.0, 0, 0, 1.0],
     "wind": {

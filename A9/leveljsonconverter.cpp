@@ -91,7 +91,7 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
 
     //Input Mode
     levelToAdd->setTransformMode( LevelJSONConverter::convertTransformModeToEnum(data["swingMode"].toString()) );
-    levelToAdd->setTransformEditable( data["transformEnabled"].toBool() );
+    levelToAdd->setTransformEditable( data["swingEditable"].toBool() );
 
     return levelToAdd;
 }
@@ -114,7 +114,7 @@ void LevelJSONConverter::convertLevelToJSON( Level* level, QString fileName ) {
     wind.insert( "editable", level->getWindProperties().isEditable() );
     gravity.insert( "viewable", level->getGravityProperties().isVisible() );
     wind.insert( "viewable", level->getWindProperties().isVisible() );
-    jsonLevelData.insert( "transformEnabled", level->getTransformEditable() );
+    jsonLevelData.insert( "swingEditable", level->getTransformEditable() );
     jsonLevelData.insert( "swingMode", convertEnumeratedTransformModeToString( level->getTransformMode() ));
     obstacleTransformProperties.insert("editable", level->getGlobalTransformationProperties().isEditable() );
     obstacleTransformProperties.insert("viewable", level->getGlobalTransformationProperties().isVisible() );

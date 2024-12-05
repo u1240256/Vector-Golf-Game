@@ -63,7 +63,7 @@
         ]
     ],
     "title": "Level #8: Mirror Maze",
-    "transformEnabled": true,
+    "swingEditable": true,
     "swingMode": "Transform",
     "obstacleTransform": [1.0, 0.0, 0.0, -1.0],
     "wind": {
