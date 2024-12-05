@@ -75,6 +75,9 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     //Title, Description, Par, and Tutorial
     levelToAdd->setLevelTitle( data["title"].toString() );
     levelToAdd->setLevelDescription( data["description"].toString() );
+    levelToAdd->setLevelTutorial( data["tutorial"].toString() );
+    levelToAdd->setLevelPar( data["par"].toInt() );
+
     //Input Mode
     levelToAdd->setTransformMode( LevelJSONConverter::convertTransformModeToEnum(data["transformMode"].toString()) );
     levelToAdd->setTransformEditable( data["transformEnabled"].toBool() );
