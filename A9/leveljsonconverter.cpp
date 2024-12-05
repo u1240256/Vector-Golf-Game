@@ -78,6 +78,10 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     levelToAdd->setLevelTutorial( data["tutorial"].toString() );
     levelToAdd->setLevelPar( data["par"].toInt() );
 
+    //Min Max Determinants
+    levelToAdd->setMinDet( data["minimumDeterminant"].toDouble() );
+    levelToAdd->setMaxDet( data["maximumDeterminant"].toDouble() );
+
     //Input Mode
     levelToAdd->setTransformMode( LevelJSONConverter::convertTransformModeToEnum(data["transformMode"].toString()) );
     levelToAdd->setTransformEditable( data["transformEnabled"].toBool() );
@@ -136,6 +140,10 @@ void LevelJSONConverter::convertLevelToJSON( Level* level, QString fileName ) {
     //Insert gravity and wind objects into the level
     jsonLevelData.insert( "gravity", gravity );
     jsonLevelData.insert( "wind", wind );
+
+    //Insert min max determinants
+    jsonLevelData.insert( "minimumDeterminant", level->getMinDet() );
+    jsonLevelData.insert( "maximumDeterminant", level->getMaxDet() );
 
     //Turn that json object into a document and make a file.
     QJsonDocument documentForLevelData( jsonLevelData );
