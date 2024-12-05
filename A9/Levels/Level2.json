@@ -1,7 +1,7 @@
 {
     "ball": [
-        60, 
-        -20
+        59, 
+        0
     ],
     "description": "Learn how to add and scale vectors.\nDefine linear combinations to guide your\ngolf ball around obstacles and\ndefy unfamiliar gravity.",
     "flag": [
@@ -37,6 +37,9 @@
     "title": "Level #2: Linear Combinations",
     "transformEnabled": true,
     "transformMode": "Combo",
+    "globalTransform": [1.0, 0.5, 0.5, 1.0],
+    "minimumDeterminant": 0,
+    "maximumDeterminant": 10,
     "wind": {
         "editable": false,
         "values": [

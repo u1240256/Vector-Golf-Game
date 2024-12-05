@@ -82,10 +82,12 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     levelToAdd->setMinDet( data["minimumDeterminant"].toDouble() );
     levelToAdd->setMaxDet( data["maximumDeterminant"].toDouble() );
 
-    //Global Transform
-    QJsonArray globalTransformArray = data["globalTransform"].toArray();
-    levelToAdd->setGlobalTransform( Matrix2x2( Vector2(globalTransformArray[0].toDouble(), globalTransformArray[1].toDouble() )
-                                             , Vector2(globalTransformArray[2].toDouble(), globalTransformArray[3].toDouble() ) ) );
+    if(data["transformMode"].toString() != "Basic"){
+        //Global Transform
+        QJsonArray globalTransformArray = data["globalTransform"].toArray();
+        levelToAdd->setGlobalTransform( Matrix2x2( Vector2(globalTransformArray[0].toDouble(), globalTransformArray[1].toDouble() )
+                                                 , Vector2(globalTransformArray[2].toDouble(), globalTransformArray[3].toDouble() ) ) );
+    }
 
     //Input Mode
     levelToAdd->setTransformMode( LevelJSONConverter::convertTransformModeToEnum(data["transformMode"].toString()) );
