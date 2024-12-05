@@ -72,8 +72,24 @@
                  <verstretch>0</verstretch>
                 </sizepolicy>
                </property>
+               <property name="toolTip">
+                <string>Hit Ball</string>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">QPushButton {background: rgba(255, 255, 255, 0) }</string>
+               </property>
                <property name="text">
-                <string>Swing</string>
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="ButtonIcons.qrc">
+                 <normaloff>:/images/swing.png</normaloff>:/images/swing.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>60</width>
+                 <height>60</height>
+                </size>
                </property>
               </widget>
              </item>
@@ -158,6 +174,8 @@
    <container>1</container>
   </customwidget>
  </customwidgets>
- <resources/>
+ <resources>
+  <include location="ButtonIcons.qrc"/>
+ </resources>
  <connections/>
 </ui>

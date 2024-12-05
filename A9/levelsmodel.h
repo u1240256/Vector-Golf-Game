@@ -71,7 +71,7 @@ signals:
     void updateVelocities( bool isPreview, Vector2 golfBallVelocity, Vector2 windVelocity );
     //void onlyEnableInputVector();
     void ballEnteredHole();
-    void updateSwingCount( int swingCount );
+    void updateSwingCount( int swingCount, int par );
 
     void setGravityWidget( Vector2 entries, bool visible, bool editable );
     void setWindWidget( Vector2 entries, bool visible, bool editable );

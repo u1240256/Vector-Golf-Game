@@ -8,6 +8,8 @@ CONFIG += c++17
 # In order to do so, uncomment the following line.
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
+RC_ICONS = icon.ico
+
 SOURCES += \
     Box2D/Collision/Shapes/b2ChainShape.cpp \
     Box2D/Collision/Shapes/b2CircleShape.cpp \
@@ -192,3 +194,6 @@ DISTFILES += \
     Levels/Level6.json \
     Levels/Level7.json \
     tinyexpr/LICENSE.txt
+
+RESOURCES += \
+    ButtonIcons.qrc

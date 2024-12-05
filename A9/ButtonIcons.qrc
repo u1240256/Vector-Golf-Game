@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>images/swing.png</file>
+        <file>images/swingcount.png</file>
+        <file>images/position.png</file>
+    </qresource>
+</RCC>

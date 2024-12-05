@@ -103,7 +103,7 @@ public slots:
     /// \brief updateSwingLabel - Update the label showing how many swings the player has taken.
     /// \param swingCount - Number of swings the player has taken.
     ///
-    void updateSwingLabel( int swingCount );
+    void updateSwingLabel( int swingCount, int par );
 
     ///
     /// \brief levelCompleted - Tells connections that the level has been completed.

@@ -5,6 +5,7 @@
         "editable": false,
         "value": [0,-5]
     },
+    "par": 1,
     "wind": {
         "viewable": false,
         "editable": false,

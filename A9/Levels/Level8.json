@@ -8,6 +8,7 @@
         55,
         10
     ],
+    "par": 4,
     "gravity": {
         "editable": false,
         "value": [

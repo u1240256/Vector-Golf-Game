@@ -119,17 +119,17 @@ void LevelsModel::loadLevel( int index ) {
 
     emit levelLoaded();
     emit sendLevelInformation( currentLevel->getLevelTitle(), currentLevel->getLevelTutorial() );
-    emit updateSwingCount( swingCount );
+    emit updateSwingCount( swingCount, currentLevel->getLevelPar() );
 }
 
 void LevelsModel::incrementSwings() {
     //swingCount++;
-    emit updateSwingCount( swingCount + 1);
+    emit updateSwingCount( swingCount + 1, levels[ currentLevelIndex ]->getLevelPar() );
 }
 
 void LevelsModel::resetBallPosition() {
     loadLevel( currentLevelIndex );
-    emit updateSwingCount( swingCount );
+    emit updateSwingCount( swingCount, levels[ currentLevelIndex ]->getLevelPar() );
 }
 
 void LevelsModel::setGravityOfCurrentLevel( Vector2 gravityVector ) {

@@ -41,7 +41,7 @@ LevelDisplayForm::LevelDisplayForm(QWidget *parent)
     waveAmplitude = normalWaveAmplitude;
     waveFrequency = normalWaveFrequency;
 
-    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), 70, levelOffsetX, levelOffsetY);
+    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), 50, levelOffsetX, levelOffsetY);
 
     QObject::connect(&timer,
                      &QTimer::timeout,
@@ -81,7 +81,7 @@ void LevelDisplayForm::paintEvent( QPaintEvent* ) {
 
 void LevelDisplayForm::drawGrid( QPainter& painter ) {
     // Update coordinates if grid is resized.
-    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), this->width() / 20, levelOffsetX, levelOffsetY);
+    gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), this->width() / 15, levelOffsetX, levelOffsetY);
 
     drawRect(painter,
              Vector2(0,0),
@@ -324,7 +324,7 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
 
     this->goalPosition = goalHolePosition;
 
-    QString positionText = "Ball Position: ("
+    QString positionText = "("
                            + QString::number( (int) golfBallPosition.x() ) + ", "
                            + QString::number( (int) golfBallPosition.y() ) + ")";
 
@@ -336,8 +336,8 @@ void LevelDisplayForm::levelCompleted() {
  //   timer.stop();
 }
 
-void LevelDisplayForm::updateSwingLabel( int swingCount ) {
-    ui->SwingCountLabel->setText( "Swings: " + QString::number(swingCount));
+void LevelDisplayForm::updateSwingLabel( int swingCount, int par ) {
+    ui->SwingCountLabel->setText( QString::number(swingCount) + " / " + QString::number(par) );
 }
 
 void LevelDisplayForm::updateVectorVelocityDisplay( bool isPreview, Vector2 golfBallVelocity, Vector2 windVelocity ) {
