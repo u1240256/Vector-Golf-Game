@@ -35,7 +35,7 @@ void Particle::update( float deltaTime ) {
 
     // Fade out over time
     int alpha = static_cast<int>( 255 * ( lifetime / 0.5f ) );
-    if(alpha>=0){
+    if(alpha>=0 && alpha <=255){
         color.setAlpha(alpha);
     }
 }
