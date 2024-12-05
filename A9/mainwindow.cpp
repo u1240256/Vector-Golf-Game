@@ -137,6 +137,13 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              this,
              [this, levelsModel] { levelsModel->saveProgress();
                                    this->close(); } );
+    connect( ui->actionMain_Menu,
+            &QAction::triggered,
+            this,
+            [this] {
+                ui->playViewWidget->hide();
+                ui->mainMenuWidget->show();
+            });
 
     levelsModel->loadLevel( 0 );
 
