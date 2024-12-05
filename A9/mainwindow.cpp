@@ -124,6 +124,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
             [this] { onSelectButtonClicked();
                      ui->mainMenuWidget->hide();
                      ui->playViewWidget->show();
+                     ui->menuFile->setTitle("Menu");
                     } );
     connect( &mainMenuForm,
              &MainMenuForm::goToPlayingZone,
