@@ -1,18 +1,18 @@
 {
     "ball": [
-        -20, 
+        -55,
+        -10
+    ],
+    "description": "Welcome to the Lunar Golf course!\nMoon's gravity is only about 1/6th of Earth's gravity.\nThe wind here is a \n1. 1 m/s blowing from the bottom to the top,\n2. 5m/s blowing from right to left\nmaking your shots trickier.\nWatch out for lunar rocks!",
+    "flag": [
+        45,
         0
     ],
-    "description": "This level challenges you to guide the golf ball\nto the flag by mastering vector transformations\nand navigating around obstacles.",
-    "flag": [
-        30,
-        -20
-    ],
     "gravity": {
-        "editable": true,
+        "editable": false,
         "values": [
             0,
-            -9.8 
+            -1.62500000430269
         ],
         "viewable": true
     },
@@ -20,53 +20,70 @@
         [
             1,
             0
-        ],
-        [
-            0,
-            1
         ]
     ],
     "obstacles": [
         [
             [
-                20,
+                -60,
                 -20
             ],
             [
-                25,
+                60,
+                -10
+            ]
+  
+        ],
+        [
+            [
+                -10,
                 -5
+            ],
+            [
+                10,
+                0
             ]
         ],
         [
             [
-                25,
+                -40,
+                10
+            ],
+            [
+                -30,
+                15
+            ]
+        ],
+        [
+            [
+                30,
                 -10
             ],
             [
-                40,
-                -5
+                50,
+                0
             ]
         ],
         [
             [
-                35,
-                -20
+                10,
+                15
             ],
             [
-                40,
-                -5
+                25,
+                18
             ]
         ]
     ],
-    "title": "Level #6: Locked Flag",
+    "title": "Level #5: Lunar Golf",
     "transformEnabled": true,
-    "transformMode": "Combo",
-    "globalTransform": [1.0, 0.5, 0.5, 1.0],
+    "transformMode": "Basic",
+    "globalTransform": [1.0, 0, 0, 1.0],
     "wind": {
-        "editable": true,
+        "editable": false,
         "values": [
-            3, 
-            2 
+            -5,
+            1
         ],
         "viewable": true
     },

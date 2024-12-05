@@ -3,7 +3,7 @@
         50,
         20
     ],
-    "description": "Let's play golf on Mount Everest base camp 1.\nMount Everest's height is 8,849m\nand base camp 1 height is 5,364m.\nThe average speed of wind\non base camp is 4.5m/s.",
+    "description": "Let's play Golf! Our golf course is on earth.\nEarth gravity constant is -9.8m/s^2.\nWind speed is 0 m/s.",
     "flag": [
         -50,
         -19
@@ -12,7 +12,7 @@
         "editable": false,
         "values": [
             0,
-            -9.773 
+            -9.800000190734863
         ],
         "viewable": false
     },
@@ -29,49 +29,19 @@
                 -20
             ],
             [
-                -25,
+                -35,
                 -10
-            ]
-        ],
-        [
-            [
-                -25,
-                -20
-            ],
-            [
-                -10,
-                0
-            ]
-        ],
-        [
-            [
-                -10,
-                -20
-            ],
-            [
-                5,
-                5
-            ]
-        ],
-        [
-            [
-                5,
-                -20
-            ],
-            [
-                20,
-                -5
             ]
         ]
     ],
-    "title": "Level #3: Mount Everest",
+    "title": "Level #1: Earth Golf",
     "transformEnabled": true,
     "transformMode": "Basic",
     "globalTransform": [1.0, 0, 0, 1.0],
     "wind": {
         "editable": false,
         "values": [
-            -4.5,
+            0,
             0
         ],
         "viewable": false

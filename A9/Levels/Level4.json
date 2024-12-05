@@ -3,18 +3,18 @@
         50,
         20
     ],
-    "description": "This is the third level and we are playing golf on Mars. \nThe Gravity of Mars is -3.720000028610230 \nabout 38% of the gravity of Earth. \nAverage wind speed on Mars is -7.5m/s^2 and \ndirection is from left to right.",
+    "description": "Let's play golf on Mount Everest base camp 1.\nMount Everest's height is 8,849m\nand base camp 1 height is 5,364m.\nThe average speed of wind\non base camp is 4.5m/s.",
     "flag": [
-        20,
-        11
+        -50,
+        -19
     ],
     "gravity": {
         "editable": false,
         "values": [
             0,
-            -3.720000028610230
+            -9.773 
         ],
-        "viewable": true
+        "viewable": false
     },
     "initialVectors": [
         [
@@ -25,57 +25,56 @@
     "obstacles": [
         [
             [
-                -60, 
+                -40,
                 -20
             ],
             [
-                -40, 
+                -25,
+                -10
+            ]
+        ],
+        [
+            [
+                -25,
+                -20
+            ],
+            [
+                -10,
                 0
             ]
-  
         ],
         [
             [
-                -30, 
+                -10,
                 -20
             ],
             [
-                0, 
-                10
-            ]
-        ],
-        [
-            [
-                10, 
-                -5
-            ],
-            [
-                40, 
-                10
-            ]
-        ],
-        [
-            [
-                -50, 
+                5,
                 5
+            ]
+        ],
+        [
+            [
+                5,
+                -20
             ],
             [
-                30,
-                20
+                20,
+                -5
             ]
         ]
     ],
-    "title": "Level #4: Martian Golf",
+    "title": "Level #3: Mount Everest",
     "transformEnabled": true,
     "transformMode": "Basic",
     "globalTransform": [1.0, 0, 0, 1.0],
     "wind": {
         "editable": false,
         "values": [
-            -5,
+            -4.5,
             0
         ],
-        "viewable": true
+        "viewable": false
     },
     "globalTransformProperties": {
         "editable": true,

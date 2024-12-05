@@ -1,18 +1,18 @@
 {
     "ball": [
-        -55,
-        -10
+        50,
+        20
     ],
-    "description": "Welcome to the Lunar Golf course!\nMoon's gravity is only about 1/6th of Earth's gravity.\nThe wind here is a \n1. 1 m/s blowing from the bottom to the top,\n2. 5m/s blowing from right to left\nmaking your shots trickier.\nWatch out for lunar rocks!",
+    "description": "This is the third level and we are playing golf on Mars. \nThe Gravity of Mars is -3.720000028610230 \nabout 38% of the gravity of Earth. \nAverage wind speed on Mars is -7.5m/s^2 and \ndirection is from left to right.",
     "flag": [
-        45,
-        0
+        20,
+        11
     ],
     "gravity": {
         "editable": false,
         "values": [
             0,
-            -1.62500000430269
+            -3.720000028610230
         ],
         "viewable": true
     },
@@ -25,57 +25,47 @@
     "obstacles": [
         [
             [
-                -60,
+                -60, 
                 -20
             ],
             [
-                60,
-                -10
+                -40, 
+                0
             ]
   
         ],
         [
             [
-                -10,
+                -30, 
+                -20
+            ],
+            [
+                0, 
+                10
+            ]
+        ],
+        [
+            [
+                10, 
                 -5
             ],
             [
-                10,
-                0
-            ]
-        ],
-        [
-            [
-                -40,
+                40, 
                 10
-            ],
-            [
-                -30,
-                15
             ]
         ],
         [
+            [
+                -50, 
+                5
+            ],
             [
                 30,
-                -10
-            ],
-            [
-                50,
-                0
-            ]
-        ],
-        [
-            [
-                10,
-                15
-            ],
-            [
-                25,
-                18
+                20
             ]
         ]
     ],
-    "title": "Level #5: Lunar Golf",
+    "title": "Level #4: Martian Golf",
     "transformEnabled": true,
     "transformMode": "Basic",
     "globalTransform": [1.0, 0, 0, 1.0],
@@ -83,7 +73,7 @@
         "editable": false,
         "values": [
             -5,
-            1
+            0
         ],
         "viewable": true
     },
