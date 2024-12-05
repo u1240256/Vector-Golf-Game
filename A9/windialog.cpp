@@ -31,7 +31,7 @@ WinDialog::~WinDialog()
 void WinDialog::onLevelComplete( QString levelName, int score, int bestScore, int par ) {
     ui->levelCompleteLabel->setText( "Level \"" + levelName + " \" Complete!");
     ui->scoreLabel->setText( "Score: " + QString::number( score - par ) + " from par (" + QString::number( score ) + " swings)." );
-    ui->bestScoreLabel->setText( "Score: " + QString::number( bestScore - par ) + " from par (" + QString::number( bestScore ) + " swings)." );
+    ui->bestScoreLabel->setText( "Best Score: " + QString::number( bestScore - par ) + " from par (" + QString::number( bestScore ) + " swings)." );
 }
 
 void WinDialog::requestNextLevel() {
