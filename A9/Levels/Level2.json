@@ -14,7 +14,7 @@
         [1, 0],
         [0, 1]
     ],
-    "transformEnabled": false,
+    "swingEditable": false,
     "ball": [59,-19],
     "flag": [-30, 0],
     "title": "Linear Combinations",
