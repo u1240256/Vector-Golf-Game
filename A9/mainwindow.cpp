@@ -119,7 +119,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     connect( &mainMenuForm,
              &MainMenuForm::popUpSelectLevels,
              this,
-            [this] { emit onSelectButtonClicked();
+            [this] { onSelectButtonClicked();
                      ui->mainMenuWidget->hide();
                      ui->playViewWidget->show(); } );
     connect( &mainMenuForm,
