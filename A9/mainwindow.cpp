@@ -126,6 +126,10 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              this,
              [this] { ui->mainMenuWidget->hide();
                       ui->widget->show(); } );
+    connect( &mainMenuForm,
+            &MainMenuForm::exitGame,
+            this,
+            [this] { this->close(); } );
 
     levelsModel->loadLevel( 0 );
 
