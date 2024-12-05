@@ -1,0 +1,79 @@
+{
+    "ball": [
+        -20, 
+        0
+    ],
+    "description": "Learn how to add and scale vectors.\nDefine linear combinations to guide your\ngolf ball around obstacles and\ndefy unfamiliar gravity.",
+    "flag": [
+        30,
+        -15
+    ],
+    "gravity": {
+        "editable": true,
+        "values": [
+            0,
+            -9.8 
+        ],
+        "viewable": true
+    },
+    "initialVectors": [
+        [
+            1,
+            0
+        ]
+    ],
+    "obstacles": [
+        [
+            [
+                20,
+                -20
+            ],
+            [
+                40,
+                -15
+            ]
+        ],
+        [
+            [
+                20,
+                -15
+            ],
+            [
+                25,
+                -5
+            ]
+        ],
+        [
+            [
+                25,
+                -10
+            ],
+            [
+                40,
+                -5
+            ]
+        ],
+        [
+            [
+                35,
+                -20
+            ],
+            [
+                40,
+                -5
+            ]
+        ]
+    ],
+    "title": "Level #6: Locked Box",
+    "transformEnabled": true,
+    "transformMode": "Combo",
+    "globalTransform": [1.0, 0.5, 0.5, 1.0],
+    "wind": {
+        "editable": true,
+        "values": [
+            3, 
+            2 
+        ],
+        "viewable": true
+    }
+}
