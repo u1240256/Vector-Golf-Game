@@ -42,7 +42,7 @@ Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f,
 
     // Define the ceiling body.
     b2BodyDef ceilingBodyDef;
-    ceilingBodyDef.position.Set(0.0f, 20.0f);
+    ceilingBodyDef.position.Set(0.0f, 20.5f);
 
     // Call the body factory which allocates memory for the ground body
     // from a pool and creates the ground box shape (also from a pool).
