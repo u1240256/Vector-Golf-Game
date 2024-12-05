@@ -111,6 +111,10 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
             &WinDialog::retryLevel,
             levelsModel,
             &LevelsModel::reloadLevel);
+    connect( levelsModel,
+             &LevelsModel::sendLevelInformation,
+             this,
+             qOverload<QString, QString>( &MainWindow::displayInfo ) );
 
     levelsModel->loadLevel( 0 );
 }
