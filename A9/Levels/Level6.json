@@ -10,7 +10,7 @@
     ],
     "gravity": {
         "editable": false,
-        "values": [
+        "value": [
             0,
             -1.62500000430269
         ],
@@ -81,7 +81,7 @@
     "globalTransform": [1.0, 0, 0, 1.0],
     "wind": {
         "editable": false,
-        "values": [
+        "value": [
             -5,
             1
         ],

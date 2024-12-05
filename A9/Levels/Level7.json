@@ -10,7 +10,7 @@
     ],
     "gravity": {
         "editable": true,
-        "values": [
+        "value": [
             0,
             -9.8 
         ],
@@ -64,7 +64,7 @@
     "globalTransform": [1.0, 0.5, 0.5, 1.0],
     "wind": {
         "editable": true,
-        "values": [
+        "value": [
             3, 
             2 
         ],

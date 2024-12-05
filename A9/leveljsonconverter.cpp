@@ -45,13 +45,13 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     //Gravity
     QJsonObject gravity = data["gravity"].toObject();
     levelToAdd->setGravityProperties( gravity["viewable"].toBool(), gravity["editable"].toBool() );
-    QJsonArray gravityValues = gravity["values"].toArray();
+    QJsonArray gravityValues = gravity["value"].toArray();
     levelToAdd->setGravity( Vector2( gravityValues[0].toDouble(), gravityValues[1].toDouble() ) );
 
     //Wind
     QJsonObject wind = data["wind"].toObject();
     levelToAdd->setWindProperties(wind["viewable"].toBool(), wind["editable"].toBool() );
-    QJsonArray windValues = wind["values"].toArray();
+    QJsonArray windValues = wind["value"].toArray();
     levelToAdd->setWind( Vector2( windValues[0].toDouble(), windValues[1].toDouble() ) );
 
     //Initial Vectors
