@@ -1,12 +1,12 @@
 {
     "ball": [
-        -55,
+        -32,
         -15
     ],
     "description": "This level introduces the concept of reflection.\nYou will use vector transformations to reflect\nand navigate the ball through a mirrored maze.",
     "flag": [
         55,
-        15
+        10
     ],
     "gravity": {
         "editable": false,
@@ -18,54 +18,56 @@
     },
     "initialVectors": [
         [
-            1,
-            0
-        ],
-        [
-            0,
-            1
-        ],
-        [
-            0,
-            1
+            5,
+            30
         ]
     ],
     "obstacles": [
         [
             [
-                -41,
+                -27,
+                0
+            ],
+            [
+                -21,
+                20
+            ]
+        ],
+        [
+            [
+                -13,
                 -20
             ],
             [
-                -40,
+                -7,
                 0
             ]
         ],
         [
             [
-                -30,
-                -10
+                48,
+                0
             ],
             [
-                -20,
-                10
+                53,
+                20
             ]
         ],
         [
             [
-                20,
-                -15
+                59,
+                11
             ],
             [
-                30,
-                5
+                60,
+                16
             ]
         ]
     ],
     "title": "Level #8: Mirror Maze",
-    "swingEditable": true,
-    "swingMode": "Transform",
-    "obstacleTransform": [1.0, 0.0, 0.0, -1.0],
+    "swingEditable": false,
+    "swingMode": "Basic",
+    "obstacleTransform": [1.0, 0.0, 0.0, 1.0],
     "wind": {
         "editable": false,
         "value": [
