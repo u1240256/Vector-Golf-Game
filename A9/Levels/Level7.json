@@ -24,6 +24,10 @@
         [
             0,
             1
+        ],
+        [
+            0,
+            1
         ]
     ],
     "obstacles": [
@@ -60,7 +64,7 @@
     ],
     "title": "Level #7: Mirror Maze",
     "transformEnabled": true,
-    "transformMode": "Combo",
+    "transformMode": "Transform",
     "globalTransform": [1.0, 0.0, 0.0, -1.0],
     "wind": {
         "editable": false,
