@@ -37,7 +37,7 @@
     "title": "Level #1: Earth Golf",
     "transformEnabled": true,
     "transformMode": "Basic",
-    "globalTransform": [1.0, 0, 0, 1.0],
+    "obstacleTransform": [1.0, 0, 0, 1.0],
     "wind": {
         "editable": false,
         "values": [
@@ -46,7 +46,7 @@
         ],
         "viewable": false
     },
-    "globalTransformProperties": {
+    "obstacleTransformProperties": {
         "editable": true,
         "viewable": true
     }

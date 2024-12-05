@@ -68,7 +68,7 @@
     "title": "Level #4: Martian Golf",
     "transformEnabled": true,
     "transformMode": "Basic",
-    "globalTransform": [1.0, 0, 0, 1.0],
+    "obstacleTransform": [1.0, 0, 0, 1.0],
     "wind": {
         "editable": false,
         "values": [
@@ -77,7 +77,7 @@
         ],
         "viewable": true
     },
-    "globalTransformProperties": {
+    "obstacleTransformProperties": {
         "editable": true,
         "viewable": true
     }
