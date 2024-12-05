@@ -186,11 +186,13 @@ ContactListener& Level::getContactListener() {
 }
 
 // Simulates a swing of the golf club.
-void Level::swingClub() {
+bool Level::swingClub() {
     // Applies velocity to the golf ball based on the swing vector and environment forces.
     if ( golfBall->GetLinearVelocity().Length() == 0 ) {
         golfBall->SetLinearVelocity((swingVector + wind).asb2Vec2() + 0.1 * world.GetGravity());
+        return true;
     }
+    return false;
 }
 
 // Gets the golf ball's velocity.

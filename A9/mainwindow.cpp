@@ -74,14 +74,16 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              &VectorGolfInputWidgets::obstacleTransformMatrixChanged,
              levelsModel,
              &LevelsModel::setGlobalTransformMatrixOfCurrentLevel );
-    connect (ui->resetButton,&QPushButton::clicked,
+    connect (ui->actionRetry_Level,
+            &QAction::triggered,
             this,
             &MainWindow::onResetButtonClicked);
-    connect ( ui-> selectLevelButton,&QPushButton::clicked,
+    connect ( ui->actionSelect_Level,
+            &QAction::triggered,
             this,
             &MainWindow::onSelectButtonClicked);
-    connect( ui->viewTutorialButton,
-             &QPushButton::clicked,
+    connect( ui->actionView_Tutorial,
+             &QAction::triggered,
              this,
              qOverload<>( &MainWindow::displayInfo ) );
     connect( levelsModel,
@@ -121,13 +123,15 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              this,
             [this] { onSelectButtonClicked();
                      ui->mainMenuWidget->hide();
-                     ui->playViewWidget->show(); } );
+                     ui->playViewWidget->show();
+                    } );
     connect( &mainMenuForm,
              &MainMenuForm::goToPlayingZone,
              this,
              [this] { ui->mainMenuWidget->hide();
                       ui->playViewWidget->show();
-                      displayInfo(); } );
+                      displayInfo();
+                      ui->menuFile->setTitle("Menu"); } );
     connect( &mainMenuForm,
             &MainMenuForm::exitGame,
             this,
@@ -140,6 +144,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     ui->mainMenuWidget->setLayout( mainMenuFormHolder );
     ui->mainMenuWidget->showFullScreen();
     ui->playViewWidget->hide();
+    ui->menuFile->setTitle("");
 
     infoDialog.hide();
 }
