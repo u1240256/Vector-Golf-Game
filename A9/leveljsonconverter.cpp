@@ -82,6 +82,10 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     levelToAdd->setMinDet( data["minimumDeterminant"].toDouble() );
     levelToAdd->setMaxDet( data["maximumDeterminant"].toDouble() );
 
+    //Global Transform
+    //TODO: Set global transform
+    levelToAdd->setGlobalTransform( Matrix2x2() );
+
     //Input Mode
     levelToAdd->setTransformMode( LevelJSONConverter::convertTransformModeToEnum(data["transformMode"].toString()) );
     levelToAdd->setTransformEditable( data["transformEnabled"].toBool() );
@@ -144,6 +148,10 @@ void LevelJSONConverter::convertLevelToJSON( Level* level, QString fileName ) {
     //Insert min max determinants
     jsonLevelData.insert( "minimumDeterminant", level->getMinDet() );
     jsonLevelData.insert( "maximumDeterminant", level->getMaxDet() );
+
+    //Insert global transform
+    //TODO: Insert global transform
+    jsonLevelData.insert( "globalTransform", 1 );
 
     //Turn that json object into a document and make a file.
     QJsonDocument documentForLevelData( jsonLevelData );
