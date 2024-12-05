@@ -83,7 +83,6 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     levelToAdd->setMaxDet( data["maximumDeterminant"].toDouble() );
 
     //Global Transform
-    //TODO: Set global transform
     QJsonArray globalTransformArray = data["globalTransform"].toArray();
     levelToAdd->setGlobalTransform( Matrix2x2( Vector2(globalTransformArray[0].toDouble(), globalTransformArray[1].toDouble() )
                                              , Vector2(globalTransformArray[2].toDouble(), globalTransformArray[3].toDouble() ) ) );
