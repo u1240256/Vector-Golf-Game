@@ -120,12 +120,18 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     connect( &mainMenuForm,
              &MainMenuForm::popUpSelectLevels,
              this,
-             &MainWindow::onSelectButtonClicked );
+            [this] { emit onSelectButtonClicked();
+                     ui->mainMenuWidget->hide();
+                     ui->playViewWidget->show(); } );
     connect( &mainMenuForm,
              &MainMenuForm::goToPlayingZone,
              this,
              [this] { ui->mainMenuWidget->hide();
-                      ui->widget->show(); } );
+                      ui->playViewWidget->show(); } );
+    connect( &mainMenuForm,
+            &MainMenuForm::exitGame,
+            this,
+            [this] { this->close(); } );
 
     levelsModel->loadLevel( 0 );
 
@@ -133,7 +139,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     mainMenuFormHolder->addWidget( &mainMenuForm );
     ui->mainMenuWidget->setLayout( mainMenuFormHolder );
     ui->mainMenuWidget->showFullScreen();
-    ui->widget->hide();
+    ui->playViewWidget->hide();
 }
 
 MainWindow::~MainWindow()

@@ -84,6 +84,12 @@ void LevelDisplayForm::drawGrid( QPainter& painter ) {
     gridCoordinates = CoordinateGridConverter( levelWidth, levelHeight, this->width(), this->height(), this->width() / 20, levelOffsetX, levelOffsetY);
 
     drawRect(painter,
+             Vector2(0,0),
+             Vector2(this->width(), this->height()),
+             QPen(Qt::transparent),
+             QBrush( QColor( 49, 135, 49 )));
+
+    drawRect(painter,
              gridCoordinates.getGridCoordinates( Vector2( levelOffsetX, levelHeight + levelOffsetY ) ),
              gridCoordinates.getGridSize( Vector2( levelWidth, levelHeight ) ),
              QPen(Qt::transparent),
