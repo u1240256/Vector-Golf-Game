@@ -1,0 +1,69 @@
+{
+    "ball": [
+        50,
+        20
+    ],
+    "description": "This is the third level and we are playing golf on Mars. \nThe Gravity of Mars is -3.720000028610230 \nabout 38% of the gravity of Earth. \nAverage wind speed on Mars is -7.5m/s^2 and \ndirection is from left to right.",
+    "flag": [
+        4,
+        1
+    ],
+    "gravity": {
+        "editable": false,
+        "values": [
+            0,
+            -3.720000028610230
+        ],
+        "viewable": true
+    },
+    "initialVectors": [
+        [
+            1,
+            0
+        ]
+    ],
+    "obstacles": [
+        [
+            [
+                10,
+                0
+            ],
+            [
+                25,
+                3
+            ]
+  
+        ],
+        [
+            [
+                25,
+                6
+            ],
+            [
+                40,
+                9
+            ]
+        ],
+        [
+            [
+                40,
+                3
+            ],
+            [
+                52,
+                6
+            ]
+        ]
+    ],
+    "title": "Level #4: Martian Golf",
+    "transformEnabled": true,
+    "transformMode": "Basic",
+    "wind": {
+        "editable": false,
+        "values": [
+            -5,
+            0
+        ],
+        "viewable": true
+    }
+}

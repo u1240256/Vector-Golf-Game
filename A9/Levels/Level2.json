@@ -1,78 +1,48 @@
-    {
-        "ball": [
-            50,
-            20
+{
+    "ball": [
+        60, 
+        -20
+    ],
+    "description": "Learn how to add and scale vectors.\nDefine linear combinations to guide your\ngolf ball around obstacles and\ndefy unfamiliar gravity.",
+    "flag": [
+        -30,
+        0
+    ],
+    "gravity": {
+        "editable": true,
+        "values": [
+            0,
+            -9.8 
         ],
-        "description": "Let's play golf on Mount Everest base camp 1.\nMount Everest's height is 8,849m\nand base camp 1 height is 5,364m.\nThe average speed of wind\non base camp is 4.5m/s.",
-        "flag": [
-            -50,
-            -19
-        ],
-        "gravity": {
-            "editable": false,
-            "values": [
+        "viewable": true
+    },
+    "initialVectors": [
+        [
+            1,
+            0
+        ]
+    ],
+    "obstacles": [
+        [
+            [
                 0,
-                -9.773 
+                -10
             ],
-            "viewable": false
-        },
-        "initialVectors": [
             [
-                1,
-                0
+                3,
+                10
             ]
+        ]
+    ],
+    "title": "Level #2: Linear Combinations",
+    "transformEnabled": true,
+    "transformMode": "Combo",
+    "wind": {
+        "editable": false,
+        "values": [
+            -4.5,
+            0
         ],
-        "obstacles": [
-            [
-                [
-                    -40,
-                    -20
-                ],
-                [
-                    -25,
-                    -10
-                ]
-            ],
-            [
-                [
-                    -25,
-                    -20
-                ],
-                [
-                    -10,
-                    0
-                ]
-            ],
-            [
-                [
-                    -10,
-                    -20
-                ],
-                [
-                    5,
-                    5
-                ]
-            ],
-            [
-                [
-                    5,
-                    -20
-                ],
-                [
-                    20,
-                    -5
-                ]
-            ]
-        ],
-        "title": "Level #2: Mount Everest",
-        "transformEnabled": true,
-        "transformMode": "Basic",
-        "wind": {
-            "editable": false,
-            "values": [
-                -4.5,
-                0
-            ],
-            "viewable": false
-        }
+        "viewable": false
     }
+}
