@@ -77,7 +77,7 @@
     ],
     "title": "Level #5: Lunar Golf",
     "transformEnabled": true,
-    "transformMode": "Basic",
+    "swingMode": "Basic",
     "obstacleTransform": [1.0, 0, 0, 1.0],
     "wind": {
         "editable": false,

@@ -36,7 +36,7 @@
     ],
     "title": "Level #1: Earth Golf",
     "transformEnabled": true,
-    "transformMode": "Basic",
+    "swingMode": "Basic",
     "obstacleTransform": [1.0, 0, 0, 1.0],
     "wind": {
         "editable": false,

@@ -60,7 +60,7 @@
     ],
     "title": "Level #6: Locked Flag",
     "transformEnabled": true,
-    "transformMode": "Combo",
+    "swingMode": "Combo",
     "obstacleTransform": [1.0, 0.5, 0.5, 1.0],
     "wind": {
         "editable": true,
