@@ -74,5 +74,9 @@
         ],
         "viewable": true
     },
+    "globalTransformProperties": {
+        "editable": true,
+        "viewable": true
+    },
     "tutorial": "Reflection is a linear transformation that flips objects across a defined axis. In this level, use reflection to navigate the mirrored maze. Adjust your trajectory and reflect vectors to bypass obstacles. Remember, reflection flips the y-coordinate of your vector if across the x-axis."
 }

@@ -75,5 +75,9 @@
             0
         ],
         "viewable": false
+    },
+    "globalTransformProperties": {
+        "editable": true,
+        "viewable": true
     }
 }
