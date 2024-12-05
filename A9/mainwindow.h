@@ -23,6 +23,7 @@
 #include "directionmagnitudedisplay.h"
 #include "infodialog.h"
 #include "windialog.h"
+#include "mainmenuform.h"
 
 #include "vector2input.h"
 #include "matrix2x2input.h"
@@ -75,6 +76,7 @@ private:
     SelectLevel* selectLevelDialog;
     InfoDialog infoDialog;
     WinDialog winDialog;
+    MainMenuForm mainMenuForm;
     void resizeEvent( QResizeEvent* );
     void moveEvent( QMoveEvent* );
     static const QString PROGRAM_TITLE;
