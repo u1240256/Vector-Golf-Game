@@ -29,7 +29,7 @@ VectorGolfInputWidgets::VectorGolfInputWidgets(QWidget *parent)
     enableBasicSwingVector();
     enableGravityVector();
     enableWindVector();
-    enableGlobalTransformMatrix();
+    enableObstacleTransformMatrix();
 
     connect( ui->gravityVectorInput,
              &Vector2Input::vectorContentsChanged,
@@ -39,10 +39,10 @@ VectorGolfInputWidgets::VectorGolfInputWidgets(QWidget *parent)
              &Vector2Input::vectorContentsChanged,
              this,
              &VectorGolfInputWidgets::notifyWindVectorChanged );
-    connect( ui->globalTransformMatrixInput,
+    connect( ui->obstacleTransformMatrixInput,
              &Matrix2x2Input::entryInputEdited,
              this,
-             &VectorGolfInputWidgets::notifyGlobalTransformMatrixChanged );
+             &VectorGolfInputWidgets::notifyObstacleTransformMatrixChanged );
 
     connect( ui->basicSwingVectorInput,
              &Vector2Input::vectorContentsChanged,
@@ -124,21 +124,21 @@ void VectorGolfInputWidgets::setWindVectorEntries( Vector2 entries ){
     ui->windVectorInput->setEntries( entries );
 }
 
-void VectorGolfInputWidgets::enableGlobalTransformMatrix( bool isEditable, Matrix2x2 initialEntries, double minDetMagnitude, double maxDetMagnitude ){
+void VectorGolfInputWidgets::enableObstacleTransformMatrix( bool isEditable, Matrix2x2 initialEntries, double minDetMagnitude, double maxDetMagnitude ){
     Vector2 detMagnitudeRange( minDetMagnitude, maxDetMagnitude );
-    enableMatrixInput( ui->globalTransformMatrixInput, ui->globalTransformLabel, isEditable, initialEntries, detMagnitudeRange );
+    enableMatrixInput( ui->obstacleTransformMatrixInput, ui->obstacleTransformLabel, isEditable, initialEntries, detMagnitudeRange );
 }
 
-void VectorGolfInputWidgets::disableGlobalTransformMatrix(){
-    disableInput( ui->globalTransformMatrixInput, ui->globalTransformLabel );
+void VectorGolfInputWidgets::disableObstacleTransformMatrix(){
+    disableInput( ui->obstacleTransformMatrixInput, ui->obstacleTransformLabel );
 }
 
-void VectorGolfInputWidgets::setGlobalTransformMatrixEditable( bool isEditable ){
-    ui->globalTransformMatrixInput->setReadOnly( !isEditable );
+void VectorGolfInputWidgets::setObstacleTransformMatrixEditable( bool isEditable ){
+    ui->obstacleTransformMatrixInput->setReadOnly( !isEditable );
 }
 
-void VectorGolfInputWidgets::setGlobalTransformMatrixEntries( Matrix2x2 entries ){
-    ui->globalTransformMatrixInput->setEntries( entries );
+void VectorGolfInputWidgets::setObstacleTransformMatrixEntries( Matrix2x2 entries ){
+    ui->obstacleTransformMatrixInput->setEntries( entries );
 }
 
 void VectorGolfInputWidgets::enableVectorInput( Vector2Input* input, QLabel* inputLabel, bool isEditable, Vector2 initialEntries ){
@@ -176,8 +176,8 @@ Vector2 VectorGolfInputWidgets::getWindVector(){
     return ui->windVectorInput->getVector();
 }
 
-Matrix2x2 VectorGolfInputWidgets::getGlobalTransformMatrix(){
-    return ui->globalTransformMatrixInput->getMatrix();
+Matrix2x2 VectorGolfInputWidgets::getObstacleTransformMatrix(){
+    return ui->obstacleTransformMatrixInput->getMatrix();
 }
 
 bool VectorGolfInputWidgets::validateSwingVectorInput(){
@@ -192,8 +192,8 @@ bool VectorGolfInputWidgets::validateWindVectorInput(){
     return validateVectorInput( ui->windVectorInput );
 }
 
-bool VectorGolfInputWidgets::validateGlobalTransformMatrixInput(){
-    return validateMatrixInput( ui->globalTransformMatrixInput );
+bool VectorGolfInputWidgets::validateObstacleTransformMatrixInput(){
+    return validateMatrixInput( ui->obstacleTransformMatrixInput );
 }
 
 bool VectorGolfInputWidgets::validateAllInputs(){
@@ -201,7 +201,7 @@ bool VectorGolfInputWidgets::validateAllInputs(){
         activeSwingVectorInput->getVector();
         ui->windVectorInput->getVector();
         ui->gravityVectorInput->getVector();
-        ui->globalTransformMatrixInput->getMatrix();
+        ui->obstacleTransformMatrixInput->getMatrix();
     }
     catch( InvalidExpressionException& exception ){
         ui->errorMessageLabel->setText( exception.what() );
@@ -261,9 +261,9 @@ void VectorGolfInputWidgets::notifyWindVectorChanged(){
     catch( InvalidExpressionException& exception ){}
 }
 
-void VectorGolfInputWidgets::notifyGlobalTransformMatrixChanged(){
+void VectorGolfInputWidgets::notifyObstacleTransformMatrixChanged(){
     try{
-        emit globalTransformMatrixChanged( ui->globalTransformMatrixInput->getMatrix() );
+        emit obstacleTransformMatrixChanged( ui->obstacleTransformMatrixInput->getMatrix() );
     }
     catch( InvalidExpressionException& exception ){}
 }
