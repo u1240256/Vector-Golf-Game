@@ -45,7 +45,6 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     // ui->horizontalLayout_2->insertWidget(0, directionMagnitudeDisplayWidget);
     this->setWindowTitle( PROGRAM_TITLE );
     infoDialog.setWindowTitle( PROGRAM_TITLE + " | Info" );
-    displayInfo( PROGRAM_TITLE, WELCOME_MESSAGE );
 
     connect( ui->swingButton,
              &QPushButton::clicked,
@@ -85,6 +84,10 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              &QPushButton::clicked,
              this,
              qOverload<>( &MainWindow::displayInfo ) );
+    connect( levelsModel,
+             &LevelsModel::sendLevelInformation,
+             this,
+             qOverload<QString, QString>( &MainWindow::displayInfo ) );
     connect(levelsModel,
             &LevelsModel::sendLevelStats,
             &winDialog,
@@ -113,10 +116,6 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
             &WinDialog::retryLevel,
             levelsModel,
             &LevelsModel::reloadLevel);
-    connect( levelsModel,
-             &LevelsModel::sendLevelInformation,
-             this,
-             qOverload<QString, QString>( &MainWindow::displayInfo ) );
     connect( &mainMenuForm,
              &MainMenuForm::popUpSelectLevels,
              this,
@@ -127,7 +126,8 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
              &MainMenuForm::goToPlayingZone,
              this,
              [this] { ui->mainMenuWidget->hide();
-                      ui->playViewWidget->show(); } );
+                      ui->playViewWidget->show();
+                      displayInfo(); } );
     connect( &mainMenuForm,
             &MainMenuForm::exitGame,
             this,
@@ -140,6 +140,8 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
     ui->mainMenuWidget->setLayout( mainMenuFormHolder );
     ui->mainMenuWidget->showFullScreen();
     ui->playViewWidget->hide();
+
+    infoDialog.hide();
 }
 
 MainWindow::~MainWindow()
@@ -221,6 +223,10 @@ void MainWindow::displayInfo( QString title, QString description ){
 }
 
 void MainWindow::displayInfo(){
+    if( mainMenuForm.isVisible() ){
+        return;
+    }
+
     infoDialog.show();
     infoDialog.returnToDefaultPositionAndSize();
 }

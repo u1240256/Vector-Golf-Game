@@ -14,6 +14,7 @@
 
 #include "particle.h"
 #include <cstdlib>
+#include <QDebug>
 
 // Constructor for Particle class
 Particle::Particle( QPointF position )
@@ -33,8 +34,10 @@ void Particle::update( float deltaTime ) {
     lifetime -= deltaTime;
 
     // Fade out over time
-    int alpha = static_cast<int>( 255 * ( lifetime / 1.0f ) );
-    color.setAlpha(alpha);
+    int alpha = static_cast<int>( 255 * ( lifetime / 0.5f ) );
+    if(alpha>=0 && alpha <=255){
+        color.setAlpha(alpha);
+    }
 }
 
 // Draw the particles on the screen
