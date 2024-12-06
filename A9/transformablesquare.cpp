@@ -39,7 +39,7 @@ void TransformableSquare::applyTransformation( Matrix2x2 transformation ){
     // Scale Shape Fixture
     float determinant = abs( transformation.determinant() );
     squareBody->DestroyFixture( squareFixture );
-    createSquareFixture( determinant );
+    createSquareFixture( sqrt( determinant ) );
 }
 
 void TransformableSquare::createSquareFixture( float32 scale ){
