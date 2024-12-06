@@ -20,8 +20,6 @@
 #include <Box2D/Box2D.h>
 #include <stdio.h>
 
-#include "iostream"
-
 TransformableRect::TransformableRect( Vector2 bottomLeftCorner, Vector2 topRightCorner, b2World* world )
 {
     float32 width = topRightCorner.x() - bottomLeftCorner.x();
@@ -46,7 +44,6 @@ TransformableRect::TransformableRect( Vector2 bottomLeftCorner, Vector2 topRight
 }
 
 void TransformableRect::createSquare( Vector2 bottomLeftCorner, float32 width, b2World* world ){
-    std::cout << "Creating Square with width: " << width;
     float32 halfWidth = width / 2;
     float32 squareCenterX = bottomLeftCorner.x() + halfWidth;
     float32 squareCenterY = bottomLeftCorner.y() + halfWidth;
@@ -55,7 +52,6 @@ void TransformableRect::createSquare( Vector2 bottomLeftCorner, float32 width, b
 
 void TransformableRect::createVerticalRect( Vector2 bottomLeftCorner, Vector2 topRightCorner, b2World* world ){
     float32 width = topRightCorner.x() - bottomLeftCorner.x();
-    std::cout << "Creating Vertical Rectangle with width: " << width;
     float32 halfWidth = width / 2;
 
     float32 rectCenterX = bottomLeftCorner.x() + halfWidth;
@@ -73,7 +69,6 @@ void TransformableRect::createVerticalRect( Vector2 bottomLeftCorner, Vector2 to
 
 void TransformableRect::createHorizontalRect( Vector2 bottomLeftCorner, Vector2 topRightCorner, b2World* world ){
     float32 height = topRightCorner.y() - bottomLeftCorner.y();
-    std::cout << "Creating Horizontal Rectangle with height: " << height;
     float32 halfHeight = height / 2;
 
     float32 rectCenterY = bottomLeftCorner.y() + halfHeight;
