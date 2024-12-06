@@ -112,9 +112,11 @@ void LevelsModel::loadLevel( int index ) {
 
     WidgetSettings globalTransformWidget = currentLevel->getGlobalTransformationProperties();
 
-    emit setGlobalTransformationWidget( currentLevel->getGlobalTransformation(), globalTransformWidget.isVisible(), globalTransformWidget.isEditable(), currentLevel->getMinDet(), currentLevel->getMaxDet() );
+    emit setGlobalTransformationWidget( currentLevel->getInitialObstacleTransform(), globalTransformWidget.isVisible(), globalTransformWidget.isEditable(), currentLevel->getMinDet(), currentLevel->getMaxDet() );
 
     emit setTransformationWidget( currentLevel->getInitialVectorEntries() , currentLevel->getTransformMode(), currentLevel->getTransformEditable() );
+
+    currentLevel->setGlobalTransform(currentLevel->getInitialObstacleTransform());
 
     currentLevel->resetGolfBallPosition();
 
