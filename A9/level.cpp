@@ -247,6 +247,10 @@ Vector2 Level::getWindVelocity() {
 
 // Resets the golf ball's position.
 void Level::resetGolfBallPosition() {
+    this->globalTransform = initialObstacleMatrix;
+    for(TransformableRect* obstacle : obstacles ) {
+        obstacle->applyTransformation( globalTransform );
+    }
     golfBall->SetTransform( golfBallStartPosition.asb2Vec2(), 0 );
     contactListener->resetLevelCompleted();
     golfBall->SetActive( true );
