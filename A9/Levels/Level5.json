@@ -3,18 +3,19 @@
         50,
         20
     ],
-    "description": "This is the fifth level and we are playing golf on Mars. \nThe Gravity of Mars is -3.720000028610230 \nabout 38% of the gravity of Earth. \nAverage wind speed on Mars is -7.5m/s^2 and \ndirection is from left to right.",
+    "title": "Mount Everest",
+    "description": "Let's play golf on Mount Everest base camp 1.\nMount Everest's height is 8,849m\nand base camp 1 height is 5,364m.\nThe average speed of wind\non base camp is 4.5m/s.",
     "flag": [
-        5,
-        0
+        -50,
+        -19
     ],
     "gravity": {
         "editable": false,
         "value": [
             0,
-            -3.720000028610230
+            -9.773 
         ],
-        "viewable": true
+        "viewable": false
     },
     "initialVectors": [
         [
@@ -25,61 +26,43 @@
     "obstacles": [
         [
             [
-                -60, 
+                -40,
                 -20
             ],
             [
-                -20, 
+                -25,
+                -10
+            ]
+        ],
+        [
+            [
+                -25,
+                -20
+            ],
+            [
+                -10,
                 0
             ]
-  
         ],
         [
             [
-                -30, 
+                -10,
                 -20
             ],
             [
-                0, 
-                10
-            ]
-        ],
-        [
-            [
-                10, 
-                -5
-            ],
-            [
-                40, 
-                10
-            ]
-        ],
-        [
-            [
-                -50, 
+                5,
                 5
+            ]
+        ],
+        [
+            [
+                5,
+                -20
             ],
             [
-                30,
-                20
+                20,
+                -5
             ]
         ]
-    ],
-    "title": "Level #5: Martian Golf",
-    "swingEditable": true,
-    "swingMode": "Basic",
-    "obstacleTransform": [1.0, 0, 0, 1.0],
-    "wind": {
-        "editable": false,
-        "value": [
-            -5,
-            0
-        ],
-        "viewable": true
-    },
-    "obstacleTransformProperties": {
-        "editable": true,
-        "viewable": true
-    },
-    "tutorial": "Background: \nThis is the third level and we are playing golf on Mars. The Gravity of Mars is -3.720000028610230 about 38% of the gravity of Earth. The average wind speed on Mars is -5m/s^2 and the direction is from left to right. \\nThe gravity of Mars is lesser compared to Earth, with a downward force of -3.720000028610230 in the y-direction. This reduced gravity means the ball will travel farther horizontally before reaching the ground, requiring you to adjust your swing angles accordingly. \\nIn addition to gravity, the wind adds a left-to-right horizontal force of 5 m/s. This constant wind will push your ball in the positive x-direction, during every swing, so you must account for it in your trajectory vectors to hit the flag.\\nAs with the previous levels, you'll define your ball's motion using vectors. The x-component of the vector will be for the horizontal direction and the y-component will be for the vertical direction. This time, you need to consider the wind and weaker gravity to reach the target.\nObjective:\nUse vector addition to get your golf ball past various obstacles and onto the flag. The wind in this simulation will be constantly affecting your ball's horizontal flight, while weak gravity will be affecting its vertical descent. \nGet your ball past obstacles and into the flag with the fewest strokes possible by carefully planning your shot."
+    ]
 }

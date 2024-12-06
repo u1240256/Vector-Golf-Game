@@ -1,72 +1,87 @@
 {
     "ball": [
-        -20, 
+        -55,
+        -10
+    ],
+    "description": "Welcome to the Lunar Golf course!\nMoon's gravity is only about 1/6th of Earth's gravity.\nThe wind here is a \n1. 1 m/s blowing from the bottom to the top,\n2. 5m/s blowing from right to left\nmaking your shots trickier.\nWatch out for lunar rocks!",
+    "flag": [
+        45,
         0
     ],
-    "description": "This level challenges you to guide the golf ball\nto the flag by mastering vector transformations\nand navigating around obstacles.",
-    "flag": [
-        30,
-        -20
-    ],
     "gravity": {
-        "editable": true,
+        "editable": false,
         "value": [
             0,
-            -9.8 
+            -1.62500000430269
         ],
         "viewable": true
     },
     "initialVectors": [
-        [
-            1,
-            0
-        ],
-        [
-            0,
-            1
-        ]
+        [1, 0],
+        [0, 1]
     ],
     "obstacles": [
         [
             [
-                20,
+                -60,
                 -20
             ],
             [
-                25,
+                60,
+                -10
+            ]
+  
+        ],
+        [
+            [
+                -10,
                 -5
+            ],
+            [
+                10,
+                0
             ]
         ],
         [
             [
-                25,
+                -40,
+                10
+            ],
+            [
+                -30,
+                15
+            ]
+        ],
+        [
+            [
+                30,
                 -10
             ],
             [
-                40,
-                -5
+                50,
+                0
             ]
         ],
         [
             [
-                35,
-                -20
+                10,
+                15
             ],
             [
-                40,
-                -5
+                25,
+                18
             ]
         ]
     ],
-    "title": "Level #7: Locked Flag",
+    "title": "Lunar Golf",
     "swingEditable": true,
     "swingMode": "Combo",
     "obstacleTransform": [1.0, 0, 0, 1.0],
     "wind": {
-        "editable": true,
+        "editable": false,
         "value": [
-            3, 
-            2 
+            -5,
+            1
         ],
         "viewable": true
     },
@@ -74,5 +89,6 @@
         "editable": true,
         "viewable": true
     },
-    "tutorial": "Background:\nOn this level, the player will face a new challenge\nby navigating dynamic obstacles and factoring in external\n forces like wind and gravity.\nThis scenario tests players understanding of vector transformations,\nlinear combinations, and trajectory adjustments in the presence of multiple influences."
+    "tutorial":"Background:\nOn this level, you are going to deal with two environmental factors: low gravity and wind.\nGravity is weaker than on Earth, so the falling of the ball is rather slow and the ball travels farther,\nwhich means that you have to aim at the target with a little more force.\nConsider wind in both vertical and horizontal directions:\nthe vertical wind blows upward at 1 m/s, and thus it will slightly push the ball upward,\nwhile the horizontal wind, blowing from right to left at 5 m/s,\nwill over time displace the ball sideways to the left.\nYou will also face several obstacles that must be avoided to reach the flag. Use your vector knowledge to calculate the best direction and magnitude for each shot.\nObjective:\nYour goal is to get the ball from the starting position at [ -55, -10 ] to the flag at [ 45, 0 ]. Consider low gravity, winds leftward, and upward speeds, and Avoid the obstacles in your path. Each obstacle is represented by a rectangular area, and the ball must avoid these obstacles to continue its path." 
+    
 }

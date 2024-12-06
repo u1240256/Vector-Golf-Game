@@ -1,0 +1,87 @@
+{
+    "ball": [
+        -32,
+        -15
+    ],
+    "description": "This level introduces the concept of reflection.\nYou will use vector transformations to reflect\nand navigate the ball through a mirrored maze. Note the swing vector is disabled and set to 5, 30",
+    "flag": [
+        55,
+        10
+    ],
+    "par": 4,
+    "gravity": {
+        "editable": false,
+        "value": [
+            0,
+            -9.8
+        ],
+        "viewable": true
+    },
+    "initialVectors": [
+        [
+            5,
+            30
+        ]
+    ],
+    "obstacles": [
+        [
+            [
+                -27,
+                0
+            ],
+            [
+                -21,
+                20
+            ]
+        ],
+        [
+            [
+                -13,
+                -20
+            ],
+            [
+                -7,
+                0
+            ]
+        ],
+        [
+            [
+                48,
+                0
+            ],
+            [
+                53,
+                20
+            ]
+        ],
+        [
+            [
+                59,
+                11
+            ],
+            [
+                60,
+                16
+            ]
+        ]
+    ],
+    "title": "Mirror Maze",
+    "swingEditable": false,
+    "swingMode": "Basic",
+    "obstacleTransform": [1.0, 0.0, 0.0, 1.0],
+    "wind": {
+        "editable": false,
+        "value": [
+            0,
+            0
+        ],
+        "viewable": true
+    },
+    "obstacleTransformProperties": {
+        "editable": true,
+        "viewable": true
+    },
+    "tutorial": "# Background\nThis level introduces the concept of reflection.\nYou will use vector transformations to reflect and navigate the ball through a mirrored maze. Note the swing vector is disabled and set to 5, 30\n # Objective\nA reflection flips objects across a defined axis. In this level, use reflection to navigate the mirrored maze. Adjust the obstacle transform matrix and reflect vectors to bypass obstacles. Remember, reflection flips the y-coordinate of your vector if across the x-axis.\n # Hint\nThis level can be completed in 4 swings; just change one input at a time.",
+    "minimumDeterminant":1,
+    "maximumDeterminant":1
+   }
