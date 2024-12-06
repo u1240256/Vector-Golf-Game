@@ -1,15 +1,15 @@
 {
     "Direction & Magnitude": {
-        "bestScore": 2147483647,
-        "levelCompletion": false
+        "bestScore": 1,
+        "levelCompletion": true
     },
     "Level #3: Earth Golf": {
         "bestScore": 2147483647,
         "levelCompletion": false
     },
     "Level #4: Mount Everest": {
-        "bestScore": 2,
-        "levelCompletion": true
+        "bestScore": 2147483647,
+        "levelCompletion": false
     },
     "Level #5: Martian Golf": {
         "bestScore": 2147483647,
