@@ -41,9 +41,6 @@ class LevelDisplayForm : public QWidget
 
     CoordinateGridConverter gridCoordinates;
 
-    //int swingCount;
-
-
     Vector2 ballPosition;
     Vector2 goalPosition;
     Vector2 flagPosition;
@@ -110,6 +107,9 @@ public slots:
     ///
     void onBallEnteredHole();
 
+    ///
+    /// \brief onLoadLevel - Actions to take when a level is successfully loaded from the mode.
+    ///
     void onLoadLevel();
 
     ///

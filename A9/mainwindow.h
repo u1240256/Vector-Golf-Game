@@ -20,7 +20,6 @@
 #include "leveldisplayform.h"
 #include "levelsmodel.h"
 #include "selectleveldialog.h"
-#include "directionmagnitudedisplay.h"
 #include "infodialog.h"
 #include "windialog.h"
 #include "mainmenuform.h"
@@ -66,7 +65,6 @@ signals:
 
 private:
     Ui::MainWindow *ui;
-    directionmagnitudedisplay *directionMagnitudeDisplayWidget;
     LevelDisplayForm* levelDisplayForm;
     LevelsModel* levelsModel;
     SelectLevel* selectLevelDialog;

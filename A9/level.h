@@ -17,7 +17,7 @@
 #include "GolfMath/Vector2.h"
 #include "GolfMath/Matrix2x2.h"
 #include "contactlistener.h"
-#include "transformablerect.h"
+#include "GolfMath/transformablerect.h"
 
 enum class TransformationMode {
     Basic, ///< Basic transformation.
@@ -36,7 +36,7 @@ public:
     // Default constructor.
     WidgetSettings() {}
 
-    // Self-defined constructo.
+    // Self-defined constructor.
     WidgetSettings( bool visible, bool editable ) : visible(visible), editable(editable) {}
 
     bool isVisible() { return visible; }
@@ -265,14 +265,22 @@ public:
     ///
     bool getLevelCompleted();
 
+    ///
+    /// \brief getMinDet - Get the smallest determinant the object transformation matrix can have.
+    /// \return An int representing the smallest allowed determinant.
+    ///
     double getMinDet();
 
+    ///
+    /// \brief getMaxDet - Get the largest determinant the object transformation matrix can have.
+    /// \return An int representing the largest allowed determinant.
+    ///
     double getMaxDet();
 
-    /**
-     * @brief Sets the velocity of the golf ball.
-     * @param golfBallVelocity A `Vector2` representing the new velocity.
-     */
+    ///
+    /// \brief setGolfBallVelocity - Sets the velocity of the golf ball.
+    /// \param golfBallVelocity - A `Vector2` representing the new velocity.
+    ///
     void setGolfBallVelocity( Vector2 golfBallVelocity );
 
     ///
@@ -375,14 +383,22 @@ public:
     ///
     void setLevelCompleted( bool completed );
 
+    ///
+    /// \brief setMinDet - Sets the minimum allowed determinant of the object transformation matrix.
+    /// \param det - Determinant to set as minimum.
+    ///
     void setMinDet( double det );
 
+    ///
+    /// \brief setMaxDet - Sets the maximum allowed determinant of the object transformation matrix.
+    /// \param det - Determinant to set as maximum.
+    ///
     void setMaxDet( double det );
 
-    /**
-     * @brief Simulates a swing of the golf club.
-     * Updates the golf ball's velocity based on the swing vector.
-     */
+    ///
+    /// \brief swingClub - Simulates a swing of the golf club. Updates the golf ball's velocity based on the swing vector.
+    /// \return
+    ///
     bool swingClub();
 
     ///
@@ -404,10 +420,10 @@ public:
 
 
 private:
-    /**
-     * @brief Sets the position of the goal.
-     * @param goalLocation The new position of the goal.
-     */
+    ///
+    /// \brief setGoal - Sets the position of the goal.
+    /// \param goalLocation - The new position of the goal.
+    ///
     void setGoal( Vector2 goalLocation );
 };
 

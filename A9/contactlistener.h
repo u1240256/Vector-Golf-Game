@@ -21,12 +21,26 @@ class ContactListener : public b2ContactListener {
 
 public:
     ContactListener( b2Body* golfBallPosition, b2Body* goalPosition );
+
+    ///
+    /// \brief checkLevelCompleted - Checks if the golf ball has touched the goal at some point.
+    /// \return True if golf ball has touched the goal at some point, false otherwise.
+    ///
     bool checkLevelCompleted();
+
+    ///
+    /// \brief resetLevelCompleted - Resets whether the golf ball has touched the goal.
+    ///
     void resetLevelCompleted();
 private:
     b2Body* golfBallPosition;
     b2Body* goalPosition;
     bool levelCompleted;
+
+    ///
+    /// \brief BeginContact - Actions to take when something touches the goal.
+    /// \param contact - Object that touched the goal.
+    ///
     void BeginContact(b2Contact* contact) override;
 };
 

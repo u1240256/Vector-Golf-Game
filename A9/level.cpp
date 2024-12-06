@@ -14,7 +14,7 @@
 #include "level.h"
 #include "contactlistener.h"
 #include "GolfMath/Matrix2x2.h"
-#include "transformablerect.h"
+#include "GolfMath/transformablerect.h"
 
 
 // Constructor for the `Level` class.
@@ -96,20 +96,6 @@ Level::Level( Vector2 golfBallStartPos, Vector2 goalPos ) : world( b2Vec2( 0.0f,
     // Define another box shape for our dynamic body.
     b2PolygonShape dynamicBox;
     dynamicBox.SetAsBox(0.5f, 0.5f);
-
-
-    // Add the support box below the ball
-    // b2BodyDef supportBlockDef;
-    // supportBlockDef.type = b2_staticBody;
-    // supportBlockDef.position.Set(0.0f, -60.05f);
-    // b2Body* supportBlock = world.CreateBody(&supportBlockDef);
-
-    // b2PolygonShape supportBlockShape;
-    // supportBlockShape.SetAsBox(0.5f, 0.5f);
-
-    // b2FixtureDef supportFixtureDef;
-    // supportFixtureDef.shape = &supportBlockShape;
-    // supportBlock->CreateFixture(&supportFixtureDef);
 
     // Define the dynamic body fixture.
     b2FixtureDef fixtureDef;
