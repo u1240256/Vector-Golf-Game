@@ -18,7 +18,7 @@
 
 #include "vectorgolfinputwidgets.h"
 #include "ui_vectorgolfinputwidgets.h"
-#include "abstractvectorinput.h"
+#include "Inputs/abstractvectorinput.h"
 #include "invalidexpressionexception.h"
 
 VectorGolfInputWidgets::VectorGolfInputWidgets(QWidget *parent)

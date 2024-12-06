@@ -22,9 +22,9 @@
 
 #include "GolfMath/Vector2.h"
 #include "GolfMath/Matrix2x2.h"
-#include "abstractvectorinput.h"
-#include "vector2input.h"
-#include "matrix2x2input.h"
+#include "Inputs/abstractvectorinput.h"
+#include "Inputs/vector2input.h"
+#include "Inputs/matrix2x2input.h"
 #include <QLabel>
 #include <QWidget>
 

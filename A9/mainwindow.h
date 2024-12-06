@@ -24,10 +24,6 @@
 #include "infodialog.h"
 #include "windialog.h"
 #include "mainmenuform.h"
-
-#include "vector2input.h"
-#include "matrix2x2input.h"
-
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
