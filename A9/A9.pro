@@ -193,6 +193,8 @@ DISTFILES += \
     Levels/Level5.json \
     Levels/Level6.json \
     Levels/Level7.json \
+    Levels/Level8.json \
+    Levels/LevelProgress.json \
     tinyexpr/LICENSE.txt
 
 RESOURCES += \
