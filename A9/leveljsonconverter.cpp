@@ -232,6 +232,11 @@ void LevelJSONConverter::loadLevelProgress( QVector<Level*> levels ) {
     QString fileDirectory = projectDir.filePath( "Levels\\LevelProgress.json" );
     QFile levelProgression( fileDirectory );
 
+    if (!levelProgression.exists()) {
+        return;
+    }
+
+
     levelProgression.open( QIODevice::ReadOnly );
     QJsonDocument progressionForLevels = QJsonDocument::fromJson( levelProgression.readAll() );
     QJsonObject progressionData = progressionForLevels.object();
