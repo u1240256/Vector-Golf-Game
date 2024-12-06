@@ -106,11 +106,6 @@ public slots:
     void updateSwingLabel( int swingCount, int par );
 
     ///
-    /// \brief levelCompleted - Tells connections that the level has been completed.
-    ///
-    void levelCompleted();
-
-    ///
     /// \brief onBallEnteredHole - Plays an animation when the ball enters the hole.
     ///
     void onBallEnteredHole();

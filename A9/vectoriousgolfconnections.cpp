@@ -27,10 +27,10 @@ void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm*
                      levelDisplayForm,
                      &LevelDisplayForm::updateLevelDisplayPositions);
 
-    QObject::connect(levelsModel,
-                    &LevelsModel::levelCompleted,
-                    levelDisplayForm,
-                    &LevelDisplayForm::levelCompleted);
+    // QObject::connect(levelsModel,
+    //                 &LevelsModel::levelCompleted,
+    //                 levelDisplayForm,
+    //                 &LevelDisplayForm::levelCompleted);
 
     QObject::connect(levelsModel,
                      &LevelsModel::levelCompleted,
