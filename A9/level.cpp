@@ -405,3 +405,11 @@ void Level::setMinDet( double det ) {
 void Level::setMaxDet( double det ) {
     maxDet = det;
 }
+
+void Level::recordInitialObstacleTransform( Matrix2x2 initialObstacleTransform ){
+    initialObstacleMatrix = initialObstacleTransform;
+}
+
+Matrix2x2 Level::getInitialObstacleTransform(){
+    return initialObstacleMatrix;
+}

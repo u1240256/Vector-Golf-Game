@@ -86,6 +86,8 @@ Level* LevelJSONConverter::convertJSONToLevel( QString fileName ) {
     QJsonArray obstacleTransformArray = data["obstacleTransform"].toArray();
     levelToAdd->setGlobalTransform( Matrix2x2( Vector2(obstacleTransformArray[0].toDouble(), obstacleTransformArray[1].toDouble() )
                                              , Vector2(obstacleTransformArray[2].toDouble(), obstacleTransformArray[3].toDouble() ) ) );
+    levelToAdd->recordInitialObstacleTransform( Matrix2x2( Vector2(obstacleTransformArray[0].toDouble(), obstacleTransformArray[1].toDouble() )
+                                                         , Vector2(obstacleTransformArray[2].toDouble(), obstacleTransformArray[3].toDouble() ) ) );
     QJsonObject obstacleTransformProperties = data["obstacleTransformProperties"].toObject();
     levelToAdd->setGlobalTransformProperties( obstacleTransformProperties["viewable"].toBool(), obstacleTransformProperties["editable"].toBool() );
 

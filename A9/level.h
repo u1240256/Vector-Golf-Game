@@ -118,6 +118,9 @@ class Level
     // Vector representing the golf ball's swing direction.
     Vector2 swingVector;
 
+    // Obstacles transform matrix.
+    Matrix2x2 initialObstacleMatrix;
+
 public:
     ///
     /// \brief Constructor for the `Level` class.
@@ -386,6 +389,19 @@ public:
     /// \brief resetGolfBallPosition Resets the golf ball to its starting position.
     ///
     void resetGolfBallPosition();
+
+    ///
+    /// \brief recordInitialObstacleTransform - records JSON given obstacle transform Matrix.
+    /// \param initialObstacleTransform - Level's initial obstacle transform matrix.
+    ///
+    void recordInitialObstacleTransform( Matrix2x2 initialObstacleTransform );
+
+    ///
+    /// \brief getInitialObstacleTransform - returns Level's initial obstacle transform matrix.
+    /// \return Level's initial obstacle transform matrix.
+    ///
+    Matrix2x2 getInitialObstacleTransform();
+
 
 private:
     /**
