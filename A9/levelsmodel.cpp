@@ -25,6 +25,7 @@ LevelsModel::LevelsModel(QWidget *parent)
 }
 
 void LevelsModel::readJSON(){
+    levels.clear();
     int i = 1;
     while(true){
         QString fileName = "Level" + QString::number( i ) + ".json";

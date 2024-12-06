@@ -82,6 +82,10 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
             &QAction::triggered,
             this,
             &MainWindow::onSelectButtonClicked);
+    connect( ui->actionReload_Levels,
+            &QAction::triggered,
+            levelsModel,
+            &LevelsModel::readJSON);
     connect( ui->actionView_Tutorial,
              &QAction::triggered,
              this,
