@@ -1,55 +1,33 @@
 {
-    "ball": [
-        50,
-        20
-    ],
-    "description": "Let's play Golf! Our golf course is on earth.\nEarth gravity constant is -9.8m/s^2.\nWind speed is 0 m/s.",
-    "flag": [
-        -50,
-        -19
-    ],
+    "swingMode": "Combo",
     "gravity": {
+        "viewable": true,
         "editable": false,
-        "value": [
-            0,
-            -9.800000190734863
-        ],
-        "viewable": false
+        "value": [0,5]
+    },
+    "wind": {
+        "viewable": false,
+        "editable": false,
+        "value": [0,0]
     },
     "initialVectors": [
-        [
-            1,
-            0
-        ]
+        [1, 0],
+        [0, 1]
     ],
+    "swingEditable": false,
+    "ball": [59,-19],
+    "flag": [-30, 0],
+    "title": "Linear Combinations",
+    "description": "Learn how to add and scale vectors. Define linear combinations to guide your golf ball around obstacles and defy unfamiliar gravity.",
+    "tutorial": "# Background\nTwo n-dimensional vectors can be added together to produce a new n-dimensional vector where each element is a sum of corresponding elements in the original two vectors. In other words, adding the R<sup>2</sub> vectors v = [ v<sub>1</sub>, v<sub>2</sub> ] and w = [ w<sub>1</sub>, w<sub>2</sub> ] produces v + w = [ v<sub>1</sub> + w<sub>1</sub>, v<sub>2</sub> + w<sub>2</sub> ]. Additionally, multiplying any n-dimensional vector by a single value, called a scalar, has the effect of scaling each element in the vector by that value. In other words, if c is some constant and v is the 2-dimensional vector [ v<sub>1</sub>, v<sub>2</sub> ], then cv = [ cv<sub>1</sub>, cv<sub>2</sub> ]. A linear combination of vectors is a sum of vectors where each vector is scaled by its own scalar value. In other words, if c and d are scalars and u, v, and w are R<sup>n</sup> vectors, then cu + dv = w is a linear combination.\n# Objective\nUsing this knowledge, you must now define trajectory vectors for your golf ball with linear combinations. To make things more interesting, this level features unfamiliar gravity and an obstacle that you must get around. Try to get your golf ball to the objective in as few swings as possible. ",
     "obstacles": [
         [
-            [
-                -40,
-                -20
-            ],
-            [
-                -35,
-                -10
-            ]
+            [0,-10], [3,10]
         ]
     ],
-    "title": "Level #3: Earth Golf",
-    "swingEditable": true,
-    "swingMode": "Basic",
     "obstacleTransform": [1.0, 0, 0, 1.0],
-    "wind": {
-        "editable": false,
-        "value": [
-            0,
-            0
-        ],
-        "viewable": false
-    },
     "obstacleTransformProperties": {
-        "editable": true,
-        "viewable": true
-    },
-    "tutorial": "# Background:\nWelcome to the golf course! This introductory level is designed to familiarize you\nwith the game's core mechanics while keeping the challenges minimal.\nThe environment is simple, with Earth’s gravity influencing the ball, \nno wind interference, and a single obstacle between the ball and the flag.\n # Objective:\nGuide the ball to the flag in as few swings as possible. \nThis level is a great opportunity to practice basic swing mechanics and learn to compensate for gravity. Enjoy your game!"
-    
+        "editable": false,
+        "viewable": false
+    }
 }

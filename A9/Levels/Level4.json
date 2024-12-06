@@ -1,84 +1,90 @@
 {
     "ball": [
-        50,
-        20
+        -52,
+        5
     ],
-    "description": "Let's play golf on Mount Everest base camp 1.\nMount Everest's height is 8,849m\nand base camp 1 height is 5,364m.\nThe average speed of wind\non base camp is 4.5m/s.",
+    "description": "Level 4",
     "flag": [
-        -50,
+        50,
         -19
     ],
     "gravity": {
         "editable": false,
         "value": [
             0,
-            -9.773 
+            -9.8
         ],
-        "viewable": false
+        "viewable": true
     },
     "initialVectors": [
         [
-            1,
+            2,
+            1
+        ],
+        [   0,
             0
         ]
     ],
     "obstacles": [
         [
             [
-                -40,
+                -56,
                 -20
             ],
             [
-                -25,
-                -10
-            ]
-        ],
-        [
-            [
-                -25,
-                -20
-            ],
-            [
-                -10,
+                -36,
                 0
             ]
         ],
         [
             [
-                -10,
+                -24,
                 -20
             ],
             [
-                5,
-                5
+                -10,
+                12
             ]
         ],
         [
             [
-                5,
+                8,
+                0
+            ],
+            [
+                18,
+                20
+            ]
+        ],
+        [
+            [
+                16,
                 -20
             ],
             [
-                20,
-                -5
+                40,
+                -16
             ]
         ]
     ],
-    "title": "Level #4: Mount Everest",
+    "par":2,
+    "title": "Spanning a Line",
     "swingEditable": true,
-    "swingMode": "Basic",
+    "swingMode": "Combo",
+    
     "obstacleTransform": [1.0, 0, 0, 1.0],
     "wind": {
         "editable": false,
         "value": [
-            -4.5,
+            0,
             0
         ],
         "viewable": false
     },
     "obstacleTransformProperties": {
-        "editable": true,
-        "viewable": true
+        "editable": false,
+        "viewable": false
     },
-    "tutorial":"# Background:\nOn this level, you’ll use your skills in working with vectors in R<sup>2</sup>\nwhile accounting for environmental factors like wind and gravity.\nThis level introduces a new concept: adding a constant environmental force, WIND.\nAlthough not visible on the screen, it will influence the ball's trajectory horizontally.\nVectors remain the primary tool to encode the direction and magnitude of each swing.\nHowever, the presence of wind adds a consistent horizontal force that must be factored into your vector calculations.\nWhen wind is present, the final trajectory of your ball becomes the sum of the vector you define and the wind vector.\nIf the wind vector is [ -4.5, 0 ], and your swing vector is [ 10, 5 ], the total trajectory becomes [ 10 - 4.5, 5 ] = [ 5.5, 5 ].\n # Objective:\nUsing vector addition principles and an understanding of how gravity and wind forces impact movement,\nplan your trajectory vectors carefully. Avoid obstacles while taking the shortest path to the flag."
+    "tutorial": "Background:\nWelcome to the golf course! This introductory level is designed to familiarize you\nwith the game's core mechanics while keeping the challenges minimal.\nThe environment is simple, with Earth’s gravity influencing the ball, \nno wind interference, and a single obstacle between the ball and the flag.\nObjective:\nGuide the ball to the flag in as few swings as possible. \nThis level is a great opportunity to practice basic swing mechanics and learn to compensate for gravity. Enjoy your game!"
+    
 }

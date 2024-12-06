@@ -1,79 +1,73 @@
 {
     "ball": [
-        -32,
-        -15
+        -20, 
+        0
     ],
-    "description": "This level introduces the concept of reflection.\nYou will use vector transformations to reflect\nand navigate the ball through a mirrored maze. Note the swing vector is disabled and set to 5, 30",
+    "description": "This level challenges you to guide the golf ball\nto the flag by mastering vector transformations\nand navigating around obstacles.",
     "flag": [
-        55,
-        10
+        30,
+        -20
     ],
-    "par": 4,
     "gravity": {
-        "editable": false,
+        "editable": true,
         "value": [
             0,
-            -9.8
+            -9.8 
         ],
         "viewable": true
     },
     "initialVectors": [
         [
-            5,
-            30
+            1,
+            0
+        ],
+        [
+            0,
+            1
         ]
     ],
     "obstacles": [
         [
             [
-                -27,
-                0
-            ],
-            [
-                -21,
-                20
-            ]
-        ],
-        [
-            [
-                -13,
+                20,
                 -20
             ],
             [
-                -7,
-                0
+                25,
+                -5
             ]
         ],
         [
             [
-                48,
-                0
+                25,
+                -10
             ],
             [
-                53,
-                20
+                40,
+                -5
             ]
         ],
         [
             [
-                59,
-                11
+                35,
+                -20
             ],
             [
-                60,
-                16
+                40,
+                -5
             ]
         ]
     ],
-    "title": "Level #8: Mirror Maze",
-    "swingEditable": false,
-    "swingMode": "Basic",
-    "obstacleTransform": [1.0, 0.0, 0.0, 1.0],
+    "title": "Locked Flag",
+    "swingEditable": true,
+    "swingMode": "Combo",
+    "minimumDeterminant":1,
+    "obstacleTransform": [1.0, 0, 0, 1.0],
     "wind": {
-        "editable": false,
+        "editable": true,
         "value": [
-            0,
-            0
+            3, 
+            2 
         ],
         "viewable": true
     },
@@ -81,5 +75,5 @@
         "editable": true,
         "viewable": true
     },
-    "tutorial": "# Background\nThis level introduces the concept of reflection.\nYou will use vector transformations to reflect and navigate the ball through a mirrored maze. Note the swing vector is disabled and set to 5, 30\n # Objective\nA reflection flips objects across a defined axis. In this level, use reflection to navigate the mirrored maze. Adjust the obstacle transform matrix and reflect vectors to bypass obstacles. Remember, reflection flips the y-coordinate of your vector if across the x-axis.\n # Hint\nThis level can be completed in 4 swings; just change one input at a time."
+    "tutorial": "Background:\nOn this level, the player will face a new challenge\nby navigating dynamic obstacles and factoring in external\n forces like wind and gravity.\nThis scenario tests players understanding of vector transformations,\nlinear combinations, and trajectory adjustments in the presence of multiple influences."
 }

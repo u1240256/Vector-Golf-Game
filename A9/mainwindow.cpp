@@ -144,6 +144,7 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
             [this] {
                 ui->playViewWidget->hide();
                 ui->mainMenuWidget->show();
+                ui->menuFile->setTitle("");
             });
 
     levelsModel->loadLevel( 0 );
