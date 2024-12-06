@@ -141,6 +141,7 @@
     <addaction name="actionSelect_Level"/>
     <addaction name="actionRetry_Level"/>
     <addaction name="actionView_Tutorial"/>
+    <addaction name="actionReload_Levels"/>
    </widget>
    <addaction name="menuFile"/>
   </widget>
@@ -163,6 +164,11 @@
   <action name="actionView_Tutorial">
    <property name="text">
     <string>View Tutorial</string>
+   </property>
+  </action>
+  <action name="actionReload_Levels">
+   <property name="text">
+    <string>Reload Levels</string>
    </property>
   </action>
  </widget>
