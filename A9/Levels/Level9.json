@@ -84,4 +84,4 @@
     "tutorial": "# Background\nThis level introduces the concept of reflection.\nYou will use vector transformations to reflect and navigate the ball through a mirrored maze. Note the swing vector is disabled and set to 5, 30\n # Objective\nA reflection flips objects across a defined axis. In this level, use reflection to navigate the mirrored maze. Adjust the obstacle transform matrix and reflect vectors to bypass obstacles. Remember, reflection flips the y-coordinate of your vector if across the x-axis.\n # Hint\nThis level can be completed in 4 swings; just change one input at a time.",
     "minimumDeterminant":1,
     "maximumDeterminant":1
-   }
+}

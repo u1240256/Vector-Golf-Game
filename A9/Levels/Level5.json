@@ -5,6 +5,7 @@
     ],
     "title": "Mount Everest",
     "description": "Let's play golf on Mount Everest base camp 1.\nMount Everest's height is 8,849m\nand base camp 1 height is 5,364m.\nThe average speed of wind\non base camp is 4.5m/s.",
+    "tutorial":"",
     "flag": [
         -50,
         -19
@@ -14,6 +15,14 @@
         "value": [
             0,
             -9.773 
+        ],
+        "viewable": false
+    },
+    "wind": {
+        "editable": false,
+        "value": [
+            4.5,
+            0
         ],
         "viewable": false
     },
@@ -64,5 +73,12 @@
                 -5
             ]
         ]
-    ]
+    ],
+    "obstacleTransformProperties": {
+        "editable": false,
+        "viewable": false
+    },
+    "swingEditable": true,
+    "swingMode": "Basic",
+    "obstacleTransform": [1.0, 0, 0, 1.0]
 }
