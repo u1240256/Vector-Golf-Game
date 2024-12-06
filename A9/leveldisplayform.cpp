@@ -331,11 +331,6 @@ void LevelDisplayForm::updateLevelDisplayPositions( Vector2 golfBallPosition, Ve
     ui->BallPositionLabel->setText(positionText);
 }
 
-void LevelDisplayForm::levelCompleted() {
-  //  qDebug() << "Level Completed";
- //   timer.stop();
-}
-
 void LevelDisplayForm::updateSwingLabel( int swingCount, int par ) {
     ui->SwingCountLabel->setText( QString::number(swingCount) + " / " + QString::number(par) );
 }
