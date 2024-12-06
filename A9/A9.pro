@@ -57,10 +57,12 @@ SOURCES += \
     Box2D/Dynamics/b2World.cpp \
     Box2D/Dynamics/b2WorldCallbacks.cpp \
     Box2D/Rope/b2Rope.cpp \
-    FormulaEvaluator.cpp \
+    GolfMath/FormulaEvaluator.cpp \
     GolfMath/Matrix2x2.cpp \
     GolfMath/Vector2.cpp \
     GolfMath/coordinategridconverter.cpp \
+    GolfMath/transformablerect.cpp \
+    GolfMath/transformablesquare.cpp \
     Inputs/abstractvectorinput.cpp \
     Inputs/matrix2x2input.cpp \
     Inputs/vec2comboinput.cpp \
@@ -68,7 +70,6 @@ SOURCES += \
     Inputs/vector2input.cpp \
     contactlistener.cpp \
     customlineedit.cpp \
-    directionmagnitudedisplay.cpp \
     infodialog.cpp \
     invalidexpressionexception.cpp \
     level.cpp \
@@ -81,8 +82,6 @@ SOURCES += \
     particle.cpp \
     selectleveldialog.cpp \
     tinyexpr/tinyexpr.c \
-    transformablerect.cpp \
-    transformablesquare.cpp \
     vectorgolfinputwidgets.cpp \
     vectoriousgolfconnections.cpp \
     windialog.cpp
@@ -135,10 +134,12 @@ HEADERS += \
     Box2D/Dynamics/b2World.h \
     Box2D/Dynamics/b2WorldCallbacks.h \
     Box2D/Rope/b2Rope.h \
-    FormulaEvaluator.h \
+    GolfMath/FormulaEvaluator.h \
     GolfMath/Matrix2x2.h \
     GolfMath/Vector2.h \
     GolfMath/coordinategridconverter.h \
+    GolfMath/transformablerect.h \
+    GolfMath/transformablesquare.h \
     Inputs/abstractvectorinput.h \
     Inputs/matrix2x2input.h \
     Inputs/vec2comboinput.h \
@@ -146,7 +147,6 @@ HEADERS += \
     Inputs/vector2input.h \
     contactlistener.h \
     customlineedit.h \
-    directionmagnitudedisplay.h \
     infodialog.h \
     invalidexpressionexception.h \
     level.h \
@@ -158,8 +158,6 @@ HEADERS += \
     particle.h \
     selectleveldialog.h \
     tinyexpr/tinyexpr.h \
-    transformablerect.h \
-    transformablesquare.h \
     vectorgolfinputwidgets.h \
     vectoriousgolfconnections.h \
     windialog.h
@@ -169,7 +167,6 @@ FORMS += \
     Inputs/vec2comboinput.ui \
     Inputs/vec2lineartransforminput.ui \
     Inputs/vector2input.ui \
-    directionmagnitudedisplay.ui \
     infodialog.ui \
     leveldisplayform.ui \
     mainmenuform.ui \
