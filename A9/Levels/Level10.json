@@ -1,0 +1,125 @@
+{
+    "ball": [
+        56,
+        -15
+    ],
+    "description": "This level introduces the ability to edit gravity without being able to edit the swing vector.",
+    "flag": [
+        45,
+        3
+    ],
+    "par": 6,
+    "gravity": {
+        "editable": true,
+        "value": [
+            0,
+            -9.8
+        ],
+        "viewable": true
+    },
+    "wind": {
+        "editable": false,
+        "value": [
+            0,
+            0
+        ],
+        "viewable": true
+    },
+    "initialVectors": [
+        [
+            0,
+            0
+        ]
+    ],
+    "obstacles": [
+        [
+            [
+                -56,
+                -12
+            ],
+            [
+                60,
+                -10
+            ]
+        ],
+        [
+            [
+                -60,
+                -6
+            ],
+            [
+                54,
+                -4
+            ]
+        ],
+        [
+            [
+                52,
+                -4
+            ],
+            [
+                54,
+                16
+            ]
+        ],
+        [
+            [
+                -56,
+                14
+            ],
+            [
+                54,
+                16
+            ]
+        ],
+        [
+            [
+                -56,
+                0
+            ],
+            [
+                -54,
+                16
+            ]
+        ],
+        [
+            [
+                -56,
+                0
+            ],
+            [
+                48,
+                2
+            ]
+        ],
+        [
+            [
+                46,
+                0
+            ],
+            [
+                48,
+                10
+            ]
+        ],
+        [
+            [
+                -50,
+                8
+            ],
+            [
+                48,
+                10
+            ]
+        ]
+    ],
+    "title": "Level #10: A New Perspective",
+    "swingEditable": false,
+    "swingMode": "Basic",
+    "obstacleTransform": [1.0, 0.0, 0.0, 1.0],
+    "obstacleTransformProperties": {
+        "editable": false,
+        "viewable": false
+    },
+    "tutorial": "Utilize the gravity vector to traverse the ball through the spiral. Note the swing vector is disabled and set to 0,0\n # Objective\nIn this level, use gravity to navigate the spiral.\n # Hint\n Try to use the gravity vector in more directions than one."
+}
