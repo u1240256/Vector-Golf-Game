@@ -28,8 +28,16 @@
     },
     "initialVectors": [
         [
-            1,
+            1, 
             0
+        ],
+        [
+            1, 
+            0
+        ],
+        [
+            0,
+            1
         ]
     ],
     "obstacles": [
@@ -79,6 +87,6 @@
         "viewable": false
     },
     "swingEditable": true,
-    "swingMode": "Basic",
+    "swingMode": "Transform",
     "obstacleTransform": [1.0, 0, 0, 1.0]
 }
