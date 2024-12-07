@@ -111,7 +111,7 @@ void LevelsModel::loadLevel( int index ) {
     emit setWindWidget( currentLevel->getWindVelocity(), windWidget.isVisible(), windWidget.isEditable() );
 
     WidgetSettings globalTransformWidget = currentLevel->getGlobalTransformationProperties();
-    emit setGlobalTransformationWidget( currentLevel->getInitialObstacleTransform(), globalTransformWidget.isVisible(), globalTransformWidget.isEditable(), currentLevel->getMinDet(), currentLevel->getMaxDet() );
+    emit setGlobalTransformationWidget( currentLevel->getGlobalTransformation(), globalTransformWidget.isVisible(), globalTransformWidget.isEditable(), currentLevel->getMinDet(), currentLevel->getMaxDet() );
 
     emit setTransformationWidget( currentLevel->getInitialVectorEntries() , currentLevel->getTransformMode(), currentLevel->getTransformEditable() );
 

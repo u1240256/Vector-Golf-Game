@@ -81,5 +81,7 @@
         "editable": true,
         "viewable": true
     },
+    "minimumDeterminant": 1,
+    "maximumDeterminant": 1,
     "tutorial": "# Background: \nWe are playing golf on Mars. The Gravity of Mars is -3.720000028610230 about 38% of the gravity of Earth. The average wind speed on Mars is -5m/s^2 and the direction is from left to right. \\nThe gravity of Mars is lesser compared to Earth, with a downward force of -3.720000028610230 in the y-direction. This reduced gravity means the ball will travel farther horizontally before reaching the ground, requiring you to adjust your swing angles accordingly. \\nIn addition to gravity, the wind adds a left-to-right horizontal force of 5 m/s. This constant wind will push your ball in the positive x-direction, during every swing, so you must account for it in your trajectory vectors to hit the flag.\\nAs with the previous levels, you'll define your ball's motion using vectors. The x-component of the vector will be for the horizontal direction and the y-component will be for the vertical direction. This time, you need to consider the wind and weaker gravity to reach the target.\nObjective:\nUse vector addition to get your golf ball past various obstacles and onto the flag. The wind in this simulation will be constantly affecting your ball's horizontal flight, while weak gravity will be affecting its vertical descent. \nGet your ball past obstacles and into the flag with the fewest strokes possible by carefully planning your shot."
 }

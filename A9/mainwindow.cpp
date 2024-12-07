@@ -146,10 +146,16 @@ void MainWindow::swingIfInputsValid(){
     }
 }
 
+///
+/// \brief MainWindow::onResetButtonClicked Sends a signal to level class when clicked.
+///
 void MainWindow::onResetButtonClicked() {
     emit resetBallPosition();
 }
 
+///
+/// \brief MainWindow::onSwingButtonClicked Sends a signal to level class when clicked.
+///
 void MainWindow::onSwingButtonClicked() {
     emit swingButtonClicked();
 }
