@@ -1,3 +1,16 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * vector2.h
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: 12/6/24
+ *
+ * This header file defines the `Vector2` class, which provides a shorthand
+ * way to create a vector of size 2. It holds both of these values as floats
+ * and are stored as x and y.
+ */
 #ifndef VECTOR2_H
 #define VECTOR2_H
 
@@ -53,8 +66,18 @@ public:
     ///
     float operator*( Vector2 operand );
 
+    ///
+    /// \brief operator * - Multiply a vector with a given scalar
+    /// \param scalar - Scalar to multiply this vector with
+    /// \return Returns the product of the scalar and this vector
+    ///
     Vector2 operator*( float scalar );
 
+    ///
+    /// \brief operator + - Adds this vector with another given Vector2
+    /// \param operand - Vector2 to add to this one
+    /// \return Returns the sum of the two
+    ///
     Vector2 operator+( Vector2 operand );
 
     ///

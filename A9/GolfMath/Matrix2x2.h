@@ -1,3 +1,16 @@
+/* Assignment 9: Educational App
+ * CS 3505
+ * matrix2x2.h
+ * Authors:
+ * Bingying Wang, Eden Parish, Ethan Nguyen,
+ * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
+ * Start Date: 11/20/24
+ * End Date: 12/6/24
+ *
+ * This header file defines the `Matrix2x2` class, which provides a
+ * a way to store 2 by 2 matrices easily. They are constructed with
+ * rows and can be easily accessed and edited with getters and setters.
+ */
 #ifndef MATRIX2X2_H
 #define MATRIX2X2_H
 

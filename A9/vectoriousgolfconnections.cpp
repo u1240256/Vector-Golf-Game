@@ -5,7 +5,7 @@
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/21/24
- * End Date: ...
+ * End Date: 12/6/24
  * This source file declares a utility function to establish the connections
  * between the main application components: `MainWindow`, `LevelDisplayForm`,
  * and `LevelsModel`. These connections facilitate the flow of data and signals

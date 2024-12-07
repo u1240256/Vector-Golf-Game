@@ -1,11 +1,11 @@
 /* Assignment 9: Educational App
  * CS 3505
- * level.h
+ * abstractvectorinput.h
  * Authors:
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
- * End Date: ...
+ * End Date: 12/6/24
  * This header file defines the `AbstractVectorInput` class. which serves as an
  * abstract base class for handling vector inputs in the application.
  */

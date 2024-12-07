@@ -5,7 +5,7 @@
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
- * End Date: ...
+ * End Date: 12/6/24
  *
  * This header file defines the `LevelsModel` class, which manages the logic
  * and data for multiple levels in the educational app.

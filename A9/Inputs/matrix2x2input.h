@@ -5,7 +5,7 @@
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
- * End Date: ...
+ * End Date: 12/6/24
  *
  * This header file defines the `Matrix2x2Input` class, which provides a user
  * interface for inputting and interacting with 2x2 matrices. It supports

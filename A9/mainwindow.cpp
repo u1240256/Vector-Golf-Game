@@ -1,11 +1,11 @@
 /* Assignment 9: Educational App
  * CS 3505
- * mainwindow.h
+ * mainwindow.cpp
  * Authors:
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
- * End Date: ...
+ * End Date: 12/6/24
  *
  * This source file defines the `MainWindow` class, which serves as the primary
  * user interface for the educational app. It integrates multiple components.

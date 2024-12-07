@@ -5,7 +5,7 @@
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
- * End Date: ...
+ * End Date: 12/6/24
  *
  * This source file defines the `SelectLevel` class, which provides a dialog
  * interface for users to select and load different game levels. The class

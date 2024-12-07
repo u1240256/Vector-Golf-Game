@@ -1,6 +1,6 @@
 /* Assignment 9: Educational App
  * CS 3505
- * leveljsonconverter.h
+ * leveljsonconverter.cpp
  * Authors:
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj

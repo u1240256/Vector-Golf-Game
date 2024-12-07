@@ -5,7 +5,7 @@
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
- * End Date: ...
+ * End Date: 12/6/24
  * This source file implements the `Level` class, which encapsulates
  * the properties and behaviors of a golf simulation level. It uses
  * Box2D for physics simulation and provides functionalities for

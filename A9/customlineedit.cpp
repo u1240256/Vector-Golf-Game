@@ -5,7 +5,7 @@
  * Bingying Wang, Eden Parish, Ethan Nguyen,
  * Isaac Koizumi, Nate Fierro, Munkh-Orgil Purevdorj
  * Start Date: 11/20/24
- * End Date: ...
+ * End Date: 12/6/24
  *
  * This source file defines the `CustomLineEdit` class, which extends the functionality
  * of the standard QLineEdit widget in Qt. It provides additional features, such as
