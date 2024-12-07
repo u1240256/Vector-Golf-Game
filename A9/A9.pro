@@ -57,14 +57,19 @@ SOURCES += \
     Box2D/Dynamics/b2World.cpp \
     Box2D/Dynamics/b2WorldCallbacks.cpp \
     Box2D/Rope/b2Rope.cpp \
-    FormulaEvaluator.cpp \
+    GolfMath/FormulaEvaluator.cpp \
     GolfMath/Matrix2x2.cpp \
     GolfMath/Vector2.cpp \
     GolfMath/coordinategridconverter.cpp \
-    abstractvectorinput.cpp \
+    GolfMath/transformablerect.cpp \
+    GolfMath/transformablesquare.cpp \
+    Inputs/abstractvectorinput.cpp \
+    Inputs/matrix2x2input.cpp \
+    Inputs/vec2comboinput.cpp \
+    Inputs/vec2lineartransforminput.cpp \
+    Inputs/vector2input.cpp \
     contactlistener.cpp \
     customlineedit.cpp \
-    directionmagnitudedisplay.cpp \
     infodialog.cpp \
     invalidexpressionexception.cpp \
     level.cpp \
@@ -74,15 +79,9 @@ SOURCES += \
     main.cpp \
     mainmenuform.cpp \
     mainwindow.cpp \
-    matrix2x2input.cpp \
     particle.cpp \
     selectleveldialog.cpp \
     tinyexpr/tinyexpr.c \
-    transformablerect.cpp \
-    transformablesquare.cpp \
-    vec2comboinput.cpp \
-    vec2lineartransforminput.cpp \
-    vector2input.cpp \
     vectorgolfinputwidgets.cpp \
     vectoriousgolfconnections.cpp \
     windialog.cpp
@@ -135,14 +134,19 @@ HEADERS += \
     Box2D/Dynamics/b2World.h \
     Box2D/Dynamics/b2WorldCallbacks.h \
     Box2D/Rope/b2Rope.h \
-    FormulaEvaluator.h \
+    GolfMath/FormulaEvaluator.h \
     GolfMath/Matrix2x2.h \
     GolfMath/Vector2.h \
     GolfMath/coordinategridconverter.h \
-    abstractvectorinput.h \
+    GolfMath/transformablerect.h \
+    GolfMath/transformablesquare.h \
+    Inputs/abstractvectorinput.h \
+    Inputs/matrix2x2input.h \
+    Inputs/vec2comboinput.h \
+    Inputs/vec2lineartransforminput.h \
+    Inputs/vector2input.h \
     contactlistener.h \
     customlineedit.h \
-    directionmagnitudedisplay.h \
     infodialog.h \
     invalidexpressionexception.h \
     level.h \
@@ -151,30 +155,23 @@ HEADERS += \
     levelsmodel.h \
     mainmenuform.h \
     mainwindow.h \
-    matrix2x2input.h \
     particle.h \
     selectleveldialog.h \
     tinyexpr/tinyexpr.h \
-    transformablerect.h \
-    transformablesquare.h \
-    vec2comboinput.h \
-    vec2lineartransforminput.h \
-    vector2input.h \
     vectorgolfinputwidgets.h \
     vectoriousgolfconnections.h \
     windialog.h
 
 FORMS += \
-    directionmagnitudedisplay.ui \
+    Inputs/matrix2x2input.ui \
+    Inputs/vec2comboinput.ui \
+    Inputs/vec2lineartransforminput.ui \
+    Inputs/vector2input.ui \
     infodialog.ui \
     leveldisplayform.ui \
     mainmenuform.ui \
     mainwindow.ui \
-    matrix2x2input.ui \
     selectleveldialog.ui \
-    vec2comboinput.ui \
-    vec2lineartransforminput.ui \
-    vector2input.ui \
     vectorgolfinputwidgets.ui \
     windialog.ui
 

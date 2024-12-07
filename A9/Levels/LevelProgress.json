@@ -1,9 +1,9 @@
 {
-    "Direction & Magnitude": {
+    "A New Perspective": {
         "bestScore": 2147483647,
         "levelCompletion": false
     },
-    "Level #10: A New Perspective": {
+    "Direction & Magnitude": {
         "bestScore": 2147483647,
         "levelCompletion": false
     },
@@ -20,8 +20,8 @@
         "levelCompletion": false
     },
     "Magnitude": {
-        "bestScore": 2147483647,
-        "levelCompletion": false
+        "bestScore": 1,
+        "levelCompletion": true
     },
     "Martian Golf": {
         "bestScore": 2147483647,
@@ -40,7 +40,7 @@
         "levelCompletion": false
     },
     "Wind God": {
-        "bestScore": 4,
-        "levelCompletion": true
+        "bestScore": 2147483647,
+        "levelCompletion": false
     }
 }

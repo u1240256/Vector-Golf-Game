@@ -20,14 +20,9 @@
 #include "leveldisplayform.h"
 #include "levelsmodel.h"
 #include "selectleveldialog.h"
-#include "directionmagnitudedisplay.h"
 #include "infodialog.h"
 #include "windialog.h"
 #include "mainmenuform.h"
-
-#include "vector2input.h"
-#include "matrix2x2input.h"
-
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE
@@ -70,7 +65,6 @@ signals:
 
 private:
     Ui::MainWindow *ui;
-    directionmagnitudedisplay *directionMagnitudeDisplayWidget;
     LevelDisplayForm* levelDisplayForm;
     LevelsModel* levelsModel;
     SelectLevel* selectLevelDialog;
