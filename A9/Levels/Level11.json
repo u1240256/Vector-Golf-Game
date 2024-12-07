@@ -3,7 +3,7 @@
         -50,
         15
     ],
-    "description": "",
+    "description": "Use your knowledge of R<sup>2</sup> vectors to control the wind and nothing else.",
     "flag": [
         -56,
         -19
@@ -91,7 +91,7 @@
         "editable": false,
         "viewable": false
     },
-    "tutorial": "",
+    "tutorial": "# Background\n What has typically been a nuisance to your swings is now your only method of moving the golf ball. \n# Objective\n Get the golf ball to the goal in as few swings as possible by mastering control over the force of nature that is wind.",
     "minimumDeterminant":1,
     "maximumDeterminant":1
 }
