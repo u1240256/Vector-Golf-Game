@@ -39,109 +39,80 @@ MainWindow::MainWindow(LevelDisplayForm* levelDisplayForm, LevelsModel* levelsMo
 {
     ui->setupUi(this);
     ui->levelDisplayLayout->addWidget( levelDisplayForm );
-    connectLevelsDisplayFormAndModel( this, levelDisplayForm, levelsModel );
+    connectLevelsDisplayFormAndModel( this, levelDisplayForm, levelsModel, &winDialog, selectLevelDialog );
 
-    // directionMagnitudeDisplayWidget = new directionmagnitudedisplay(this);
-    // ui->horizontalLayout_2->insertWidget(0, directionMagnitudeDisplayWidget);
     this->setWindowTitle( PROGRAM_TITLE );
     infoDialog.setWindowTitle( PROGRAM_TITLE + " | Info" );
 
+    // Connect UI elements.
     connect( ui->swingButton,
              &QPushButton::clicked,
              this,
              &MainWindow::swingIfInputsValid );
 
-    connect( this,
-             &MainWindow::swing,
-             levelsModel,
-             &LevelsModel::hitBall );
-
-    connect(levelsModel, &LevelsModel::ballEnteredHole, levelDisplayForm, &LevelDisplayForm::onBallEnteredHole);
-
     connect( ui->mathObjectInputs,
              &VectorGolfInputWidgets::swingVectorChanged,
              levelsModel,
              &LevelsModel::setSwingVector );
+
     connect( ui->mathObjectInputs,
              &VectorGolfInputWidgets::gravityVectorChanged,
              levelsModel,
              &LevelsModel::setGravityOfCurrentLevel );
+
     connect( ui->mathObjectInputs,
              &VectorGolfInputWidgets::windVectorChanged,
              levelsModel,
              &LevelsModel::setWindOfCurrentLevel );
+
     connect( ui->mathObjectInputs,
              &VectorGolfInputWidgets::obstacleTransformMatrixChanged,
              levelsModel,
              &LevelsModel::setGlobalTransformMatrixOfCurrentLevel );
+
     connect (ui->actionRetry_Level,
             &QAction::triggered,
             this,
             &MainWindow::onResetButtonClicked);
+
     connect ( ui->actionSelect_Level,
             &QAction::triggered,
             this,
             &MainWindow::onSelectButtonClicked);
+
     connect( ui->actionReload_Levels,
             &QAction::triggered,
             levelsModel,
             &LevelsModel::readJSON);
+
     connect( ui->actionView_Tutorial,
              &QAction::triggered,
              this,
              qOverload<>( &MainWindow::displayInfo ) );
-    connect( levelsModel,
-             &LevelsModel::sendLevelInformation,
-             this,
-             qOverload<QString, QString>( &MainWindow::displayInfo ) );
-    connect(levelsModel,
-            &LevelsModel::sendLevelStats,
-            &winDialog,
-            &WinDialog::onLevelComplete);
-    connect(levelsModel,
-            &LevelsModel::levelsCountUpdated,
-            selectLevelDialog,
-            &SelectLevel::updateLevelCount);
-    connect(selectLevelDialog,
-            &SelectLevel::loadLevelSignal,
-            levelsModel,
-            &LevelsModel::loadLevel);
-    connect(selectLevelDialog,
-            &SelectLevel::requestLevelIntro,
-            this,
-            &MainWindow::getLevelIntro);
-    connect (this,
-            &MainWindow::showLevelIntro,
-            selectLevelDialog,
-            &SelectLevel::showLevelIntro);
-    connect (&winDialog,
-            &WinDialog::nextLevel,
-            levelsModel,
-            &LevelsModel::loadNextLevel);
-    connect(&winDialog,
-            &WinDialog::retryLevel,
-            levelsModel,
-            &LevelsModel::reloadLevel);
-    connect( &mainMenuForm,
-             &MainMenuForm::popUpSelectLevels,
-             this,
-            [this] { onSelectButtonClicked();
-                     ui->mainMenuWidget->hide();
-                     ui->playViewWidget->show();
-                     ui->menuFile->setTitle("Menu");
-                    } );
-    connect( &mainMenuForm,
-             &MainMenuForm::goToPlayingZone,
-             this,
-             [this] { ui->mainMenuWidget->hide();
+
+    QObject::connect( &mainMenuForm,
+                     &MainMenuForm::popUpSelectLevels,
+                     this,
+                     [this] { onSelectButtonClicked();
+                         ui->mainMenuWidget->hide();
+                         ui->playViewWidget->show();
+                         ui->menuFile->setTitle("Menu");
+                     } );
+
+    QObject::connect( &mainMenuForm,
+                     &MainMenuForm::goToPlayingZone,
+                     this,
+                     [this] { ui->mainMenuWidget->hide();
                       ui->playViewWidget->show();
                       displayInfo();
                       ui->menuFile->setTitle("Menu"); } );
-    connect( &mainMenuForm,
-             &MainMenuForm::exitGame,
-             this,
-             [this, levelsModel] { levelsModel->saveProgress();
+
+    QObject::connect( &mainMenuForm,
+                     &MainMenuForm::exitGame,
+                     this,
+                     [this, levelsModel] { levelsModel->saveProgress();
                                    this->close(); } );
+
     connect( ui->actionMain_Menu,
             &QAction::triggered,
             this,

@@ -16,12 +16,34 @@ public:
     ~WinDialog();
 
 public slots:
+    ///
+    /// \brief onLevelComplete - Actions to take when a level is completed.
+    /// \param levelName - Name of level that was just completed.
+    /// \param score - Score on level that was just completed.
+    /// \param bestScore - Best score on level that was just completed.
+    /// \param par - Par of level that was just completed.
+    ///
     void onLevelComplete( QString levelName, int score, int bestScore, int par );
+
+    ///
+    /// \brief requestNextLevel - Ask level model to load next level.
+    ///
     void requestNextLevel();
+
+    ///
+    /// \brief requestRetry - Ask level model to reload current level.
+    ///
     void requestRetry();
 
 signals:
+    ///
+    /// \brief nextLevel - Ask level model to load next level.
+    ///
     void nextLevel();
+
+    ///
+    /// \brief retryLevel - Ask level model to reload current level.
+    ///
     void retryLevel();
 
 private:

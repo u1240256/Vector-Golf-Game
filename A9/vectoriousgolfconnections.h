@@ -18,6 +18,6 @@
 #include "leveldisplayform.h"
 #include "mainwindow.h"
 
-void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel );
+void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel, WinDialog* winDialog, SelectLevel* selectLevelDialog );
 
 #endif // VECTORIOUSGOLFCONNECTIONS_H

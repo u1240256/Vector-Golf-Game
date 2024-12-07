@@ -16,69 +16,115 @@
 #include "levelsmodel.h"
 #include "leveldisplayform.h"
 
-void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel ) {
+void connectLevelsDisplayFormAndModel( MainWindow* mainWindow, LevelDisplayForm* levelDisplayForm, LevelsModel* levelsModel, WinDialog* winDialog, SelectLevel* selectLevelDialog ) {
     QObject::connect(levelDisplayForm,
             &LevelDisplayForm::updateWorld,
             levelsModel,
             &LevelsModel::updateWorld);
 
-    QObject::connect(levelsModel,
+    QObject::connect( levelsModel,
                      &LevelsModel::updateLevelDisplay,
                      levelDisplayForm,
-                     &LevelDisplayForm::updateLevelDisplayPositions);
+                     &LevelDisplayForm::updateLevelDisplayPositions );
 
-    // QObject::connect(levelsModel,
-    //                 &LevelsModel::levelCompleted,
-    //                 levelDisplayForm,
-    //                 &LevelDisplayForm::levelCompleted);
-
-    QObject::connect(levelsModel,
+    QObject::connect( levelsModel,
                      &LevelsModel::levelCompleted,
                      mainWindow,
-                     &MainWindow::onLevelCompleted);
+                     &MainWindow::onLevelCompleted );
 
-    QObject::connect(mainWindow,
+    QObject::connect( mainWindow,
                      &MainWindow::resetBallPosition,
                      levelsModel,
-                     &LevelsModel::resetBallPosition);
+                     &LevelsModel::resetBallPosition );
 
-    QObject::connect(levelsModel,
+    QObject::connect( levelsModel,
                      &LevelsModel::updateVelocities,
                      levelDisplayForm,
-                     &LevelDisplayForm::updateVectorVelocityDisplay);
+                     &LevelDisplayForm::updateVectorVelocityDisplay );
 
-    QObject::connect(mainWindow,
+    QObject::connect( mainWindow,
                      &MainWindow::swingButtonClicked,
                      levelsModel,
-                     &LevelsModel::incrementSwings);
+                     &LevelsModel::incrementSwings );
 
-    QObject::connect(levelsModel,
+    QObject::connect( levelsModel,
                      &LevelsModel::updateSwingCount,
                      levelDisplayForm,
-                     &LevelDisplayForm::updateSwingLabel);
+                     &LevelDisplayForm::updateSwingLabel );
 
-    QObject::connect(levelsModel,
+    QObject::connect( levelsModel,
                      &LevelsModel::setGravityWidget,
                      mainWindow,
-                     &MainWindow::setGravityWidget);
+                     &MainWindow::setGravityWidget );
 
-    QObject::connect(levelsModel,
+    QObject::connect( levelsModel,
                      &LevelsModel::setWindWidget,
                      mainWindow,
-                     &MainWindow::setWindWidget);
+                     &MainWindow::setWindWidget );
 
-    QObject::connect(levelsModel,
+    QObject::connect( levelsModel,
                      &LevelsModel::setGlobalTransformationWidget,
                      mainWindow,
-                     &MainWindow::setGlobalTransformationWidget);
+                     &MainWindow::setGlobalTransformationWidget );
 
-    QObject::connect(levelsModel,
+    QObject::connect( levelsModel,
                      &LevelsModel::setTransformationWidget,
                      mainWindow,
-                     &MainWindow::setTransformationWidget);
+                     &MainWindow::setTransformationWidget );
 
-    QObject::connect(levelsModel,
+    QObject::connect( levelsModel,
                      &LevelsModel::levelLoaded,
                      levelDisplayForm,
                      &LevelDisplayForm::onLoadLevel);
+
+    QObject::connect( mainWindow,
+            &MainWindow::swing,
+            levelsModel,
+            &LevelsModel::hitBall );
+
+    QObject::connect( levelsModel,
+                     &LevelsModel::ballEnteredHole,
+                     levelDisplayForm,
+                     &LevelDisplayForm::onBallEnteredHole );
+
+    QObject::connect( levelsModel,
+            &LevelsModel::sendLevelInformation,
+            mainWindow,
+            qOverload<QString, QString>( &MainWindow::displayInfo ) );
+
+    QObject::connect(levelsModel,
+            &LevelsModel::sendLevelStats,
+            winDialog,
+            &WinDialog::onLevelComplete);
+
+    QObject::connect(levelsModel,
+            &LevelsModel::levelsCountUpdated,
+            selectLevelDialog,
+            &SelectLevel::updateLevelCount);
+
+    QObject::connect(selectLevelDialog,
+            &SelectLevel::loadLevelSignal,
+            levelsModel,
+            &LevelsModel::loadLevel);
+
+    QObject::connect(selectLevelDialog,
+            &SelectLevel::requestLevelIntro,
+            mainWindow,
+            &MainWindow::getLevelIntro);
+
+    QObject::connect (mainWindow,
+            &MainWindow::showLevelIntro,
+            selectLevelDialog,
+            &SelectLevel::showLevelIntro);
+
+    QObject::connect (winDialog,
+            &WinDialog::nextLevel,
+            levelsModel,
+            &LevelsModel::loadNextLevel);
+
+    QObject::connect(winDialog,
+            &WinDialog::retryLevel,
+            levelsModel,
+            &LevelsModel::reloadLevel);
+
 }

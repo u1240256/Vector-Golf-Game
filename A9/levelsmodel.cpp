@@ -50,25 +50,23 @@ void LevelsModel::updateWorld() {
     Vector2 golfBallVelocity = levels[ currentLevelIndex ]->getGolfBallVelocity( isPreview );
     emit updateVelocities( isPreview, golfBallVelocity, levels[ currentLevelIndex ]->getWindVelocity() );
 
-    if ( !levelOver ) {
-
-        if( levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
-            if ( levels[ currentLevelIndex ]->getBestScore() > swingCount ) {
-                levels[ currentLevelIndex ]->setBestScore( swingCount );
-            }
-
-            levels[ currentLevelIndex ]->setLevelCompleted( true );
-
-            emit sendLevelStats( levels[ currentLevelIndex ]->getLevelTitle(),
-                                swingCount,
-                                levels[ currentLevelIndex ]->getBestScore(),
-                                levels [ currentLevelIndex ]->getLevelPar() );
-            emit levelCompleted();
-            saveProgress();
-            emit ballEnteredHole();
-
-            levelOver = true;
+    if( !levelOver && levels[ currentLevelIndex ]->getContactListener().checkLevelCompleted() ) {
+        // Update the level's best score if the player did better.
+        if ( levels[ currentLevelIndex ]->getBestScore() > swingCount ) {
+            levels[ currentLevelIndex ]->setBestScore( swingCount );
         }
+
+        levels[ currentLevelIndex ]->setLevelCompleted( true );
+
+        emit sendLevelStats( levels[ currentLevelIndex ]->getLevelTitle(),
+                            swingCount,
+                            levels[ currentLevelIndex ]->getBestScore(),
+                            levels [ currentLevelIndex ]->getLevelPar() );
+        emit levelCompleted();
+        saveProgress();
+        emit ballEnteredHole();
+
+        levelOver = true;
     }
 }
 
@@ -103,6 +101,7 @@ void LevelsModel::loadLevel( int index ) {
     currentLevelIndex = index;
 
     readJSON();
+
     Level* currentLevel = levels[ currentLevelIndex ];
 
     WidgetSettings gravityWidget = currentLevel->getGravityProperties();
@@ -128,12 +127,11 @@ void LevelsModel::loadLevel( int index ) {
 }
 
 void LevelsModel::incrementSwings() {
-    //swingCount++;
+    // This is sent before the swing count is actually updated, so adjust accordingly.
     emit updateSwingCount( swingCount + 1, levels[ currentLevelIndex ]->getLevelPar() );
 }
 
 void LevelsModel::resetBallPosition() {
-
     loadLevel( currentLevelIndex );
 
     emit updateSwingCount( swingCount, levels[ currentLevelIndex ]->getLevelPar() );

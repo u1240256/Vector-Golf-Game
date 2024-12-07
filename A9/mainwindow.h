@@ -40,27 +40,111 @@ public:
     ~MainWindow();
 
 public slots:
+    ///
+    /// \brief setGravityWidget - Set the entries of the gravity widget.
+    /// \param entries - Entries to set in gravity widget.
+    /// \param visible - Whether the gravity widget should be visible.
+    /// \param editable - Whether the gravity widget should be editable.
+    ///
     void setGravityWidget( Vector2 entries, bool visible, bool editable );
+
+    ///
+    /// \brief setWindWidget - Set the entries of the wind widget.
+    /// \param entries - Entries to set in wind widget.
+    /// \param visible - Whether the wind widget should be visible.
+    /// \param editable - Whether the wind widget should be editable.
+    ///
     void setWindWidget( Vector2 entries, bool visible, bool editable );
+
+    ///
+    /// \brief setGlobalTransformationWidget - Set the entries of the object transformation widget.
+    /// \param entries - Entries to set in object transformation widget.
+    /// \param visible - Whether the object transformation widget should be visible.
+    /// \param editable - Whether the object transformation widget should be editable.
+    /// \param minDet - The minimum allowed determinant for the object transformation matrix.
+    /// \param maxDet - The maximum allowed determinant for the object transformation matrix.
+    ///
     void setGlobalTransformationWidget( Matrix2x2 entries, bool visible, bool editable, double minDet, double maxDet );
+
+    ///
+    /// \brief setTransformationWidget - Set the entries of the swing input.
+    /// \param entries - Entries to set in swing input.
+    /// \param mode - Mode that user should use to set input.
+    /// \param editable - Whether the swing input should be editable.
+    ///
     void setTransformationWidget( QVector<Vector2> entries, TransformationMode mode, bool editable );
+
+    ///
+    /// \brief getLevelIntro - Get the introduction for the current level.
+    /// \param index - Index of level to get introduction of. (Indexed 1..n)
+    ///
     void getLevelIntro( int index );
+
+    ///
+    /// \brief displayInfo - Tell information dialog to display info about the current level.
+    /// \param title - Title of the current level.
+    /// \param description - Description of the current level.
+    ///
     void displayInfo( QString title, QString description );
+
+    ///
+    /// \brief displayInfo - Tell information dialog to display info last displayed.
+    ///
     void displayInfo();
+
+    ///
+    /// \brief onLevelCompleted - Actions to take when a level is completed.
+    ///
     void onLevelCompleted();
 
 private slots:
-    void onResetButtonClicked();
+    ///
+    /// \brief swingIfInputsValid - Apply a force to the ball if inputs have been validated.
+    ///
     void swingIfInputsValid();
+
+    ///
+    /// \brief onResetButtonClicked - Actions to take when the reset button is clicked.
+    ///
+    void onResetButtonClicked();
+
+    ///
+    /// \brief onSelectButtonClicked - Actions to take when the select button is clicked.
+    ///
     void onSelectButtonClicked();
+
+    ///
+    /// \brief onSwingButtonClicked -
+    ///
     void onSwingButtonClicked();
 
 
 signals:
+    ///
+    /// \brief resetBallPosition - Ask the model to reset the ball's position.
+    ///
     void resetBallPosition();
+
+    ///
+    /// \brief swing - Ask the model to swing at the ball.
+    ///
     void swing();
+
+    ///
+    /// \brief resetTriggered - Tell the model that a reset should occur.
+    ///
     void resetTriggered();
+
+    ///
+    /// \brief swingButtonClicked - Tell other models that the swing button was clicked.
+    ///
     void swingButtonClicked();
+
+    ///
+    /// \brief showLevelIntro - Tell the info dialog to show the level intro.
+    /// \param title - Level title to show.
+    /// \param description - Level description to show.
+    ///
     void showLevelIntro(  QString title , QString description );
 
 private:
