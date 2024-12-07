@@ -31,13 +31,40 @@ class Vec2LinearTransformInput : public QWidget, public AbstractVectorInput
     Q_OBJECT
 
 public:
+    ///
+    /// \brief Vec2LinearTransformInput - Creates a Vec2LinearTransformInput
+    /// \param parent - The parent widget of this widget
+    ///
     explicit Vec2LinearTransformInput( QWidget* parent = nullptr );
+
+    ///
+    /// frees allocated resources
     ~Vec2LinearTransformInput();
+
+    ///
+    /// \return the result of transforming the inputted vector with the inputted matrix
+    ///
     Vector2 getVector();
+
+    ///
+    /// \brief setPreTransformedVector - Set the uneditable vector that is transformed
+    ///        by the editable transformation matrix
+    /// \param preTransformedVector - New contents of the vector
+    ///
     void setPreTransformedVector( Vector2 preTransformedVector );
+
+    ///
+    /// \brief setTransformationMatrixEntries - Set the editable transformation matrix
+    /// \param matrixEntries - New contens of the matrix
+    ///
     void setTransformationMatrixEntries( Matrix2x2 matrixEntries );
 
 private slots:
+    ///
+    /// \brief updateUserVector - helper method that evalues and displays
+    ///        the result of transforming the inputted vector with the
+    ///        inputted matrix
+    ///
     void updateUserVector();
 
 signals:
@@ -46,6 +73,10 @@ signals:
 private:
     Ui::Vec2LinearTransformInput* ui;
     bool preTransformedVectorIsSet = false;
+    ///
+    /// \throw an InvalidExpressionException if the currently inputted matrix
+    ///        contains an invalid formula.
+    ///
     void throwExceptionIfMatrixInvalid();
 };
 

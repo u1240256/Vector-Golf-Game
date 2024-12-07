@@ -253,14 +253,75 @@ signals:
 private:
     Ui::VectorGolfInputWidgets* ui;
     AbstractVectorInput* activeSwingVectorInput;
+    ///
+    /// \brief enableVectorInput - Enables a vector input
+    /// \param input - The vector input to enable
+    /// \param inputLabel - The label associated with the vector input being enabled
+    /// \param isEditable - Whether or not the vector input is editable by the user
+    /// \param initialEntries - The initial entries of the vector input
+    ///
     void enableVectorInput( Vector2Input* input, QLabel* inputLabel, bool isEditable, Vector2 initialEntries );
+
+    ///
+    /// \brief enableMatrixInput - Enables a matrix input
+    /// \param input - The matrix input to enable
+    /// \param inputLabel - The label associated with the matrix input being enabled
+    /// \param isEditable - Whether or not the matrix input is editable by the user
+    /// \param initialEntries - The initial entries of the matrix input
+    /// \param validDetMagnitudeRange - A range for which the inputted matrix's determinant magnitude
+    ///        is considered valid
+    ///
     void enableMatrixInput( Matrix2x2Input* input, QLabel* inputLabel, bool isEditable, Matrix2x2 initialEntries, Vector2 validDetMagnitudeRange );
+
+    ///
+    /// \brief disableInput - Disable a vector or matrix input
+    /// \param input - The vector or matrix input to disable
+    /// \param inputLabel - The label associated with the input
+    ///
     void disableInput( QWidget* input, QLabel* inputLabel );
+
+    ///
+    /// \brief validateVectorInput - Checks whether a vector input contains
+    ///        valid entries. If any entry is invalid, an error message will be displayed to
+    ///        the user.
+    /// \param vectorInput - The vector input to validate
+    /// \return True if the vector input contains valid entries. Otherwise, false.
+    ///
     bool validateVectorInput( AbstractVectorInput* vectorInput );
+
+    ///
+    /// \brief validateMatrixInput - Checks whether a matrix input contains
+    ///        valid entries. If any entry is invalid, an error message will be displayed to
+    ///        the user.
+    /// \param matrixInput - The matrix input to validate
+    /// \return True if the matrix input contains valid entries. Otherwise, false.
+    ///
     bool validateMatrixInput( Matrix2x2Input* matrixInput );
+
+    ///
+    /// \brief processSwingVectorChange - Called when the contents of a swing vector changes.
+    ///        If the changed swing vector is the currently active swing vector and if it contains
+    ///        valid entries, emits the swingVectorChanged signal.
+    /// \param changedSwingVector - The swing vector that changed
+    ///
     void processSwingVectorChange( AbstractVectorInput* changedSwingVector );
+
+    ///
+    /// \brief notifyGravityVectorChanged - If the gravity vector contains valid entries,
+    ///        emits the gravityVectorChanged signal.
+    ///
     void notifyGravityVectorChanged();
+
+    ///
+    /// \brief notifyWindVectorChanged - If the wind vector contains valid entries, emits
+    ///        the windVectorChanged signal
+    ///
     void notifyWindVectorChanged();
+
+    ///
+    /// \brief notifyObstacleTransformMatrixChanged - If the obstacle transform matrix
+    ///        contains valid entries, emits the obstacleTransformMatrixChanged signal.
+    ///
     void notifyObstacleTransformMatrixChanged();
 };
 

@@ -24,7 +24,16 @@ class InvalidExpressionException : public std::exception
 {
     std::string message;
 public:
+    ///
+    /// \brief InvalidExpressionException - Creates an InvalidExpressionException that
+    ///        can be thrown
+    /// \param message - The message associated with this exception
+    ///
     InvalidExpressionException( std::string message );
+
+    ///
+    /// \return a c-string containing the message associated with this exception
+    ///
     virtual const char* what() const noexcept;
 };
 

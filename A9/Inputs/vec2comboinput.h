@@ -29,12 +29,34 @@ class Vec2ComboInput : public QWidget, public AbstractVectorInput
     Q_OBJECT
 
 public:
+    ///
+    /// \brief Vec2ComboInput - Creates a Vec2ComboInput
+    /// \param parent - The parent widget of this widget
+    ///
     explicit Vec2ComboInput( QWidget* parent = nullptr );
+
+    ///
+    /// frees allocated resources
     ~Vec2ComboInput();
+
+    ///
+    /// \return The result of the linear combination currently inputted
+    ///
     Vector2 getVector();
+
+    ///
+    /// \brief setupVectors - Set the entries of the uneditable vectors
+    ///        in the linear combination.
+    /// \param leftVector - The vector that appears in the left term of the combination
+    /// \param rightVector - The vector that appears in the right term of the combination
+    ///
     void setupVectors( Vector2 leftVector, Vector2 rightVector );
 
 private slots:
+    ///
+    /// \brief updatePlayerVector - helper method that evalues and displays
+    ///        the result of the linear combination currently inputted
+    ///
     void updatePlayerVector();
 
 signals:

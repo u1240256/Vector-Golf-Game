@@ -18,7 +18,7 @@
 #include "ui_matrix2x2input.h"
 #include "GolfMath/Matrix2x2.h"
 #include "GolfMath/Vector2.h"
-#include "FormulaEvaluator.h"
+#include "GolfMath/FormulaEvaluator.h"
 #include "invalidexpressionexception.h"
 
 #include <string>

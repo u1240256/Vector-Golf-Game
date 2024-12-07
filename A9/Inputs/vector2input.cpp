@@ -17,7 +17,7 @@
 
 #include "vector2input.h"
 #include "ui_vector2input.h"
-#include "FormulaEvaluator.h"
+#include "GolfMath/FormulaEvaluator.h"
 
 Vector2Input::Vector2Input( QWidget* parent )
     : QWidget( parent )

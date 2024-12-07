@@ -155,10 +155,20 @@ private:
     InfoDialog infoDialog;
     WinDialog winDialog;
     MainMenuForm mainMenuForm;
-    void resizeEvent( QResizeEvent* );
-    void moveEvent( QMoveEvent* );
     static const QString PROGRAM_TITLE;
     static const QString WELCOME_MESSAGE;
     static const float INFO_DIALOG_RATIO;
+
+    ///
+    /// \brief resizeEvent - Resize the info dialog
+    ///        when this window changes size
+    ///
+    void resizeEvent( QResizeEvent* );
+
+    ///
+    /// \brief moveEvent - Move the info dialog
+    ///        when this window moves
+    ///
+    void moveEvent( QMoveEvent* );
 };
 #endif // MAINWINDOW_H
