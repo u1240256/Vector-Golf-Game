@@ -57,6 +57,7 @@ public:
     /// \brief enableBasicSwingVector - Sets the vector input mode of the swing vector
     ///        to basic mode. This mode lets the user directly edit one 2-dimensional
     ///        vector input.
+    /// \param isEditable - Whether or not the swing vector can be editted by the user
     /// \param initialEntries - The initial entries of the editable vector input. Both
     ///        entries are zero by default.
     ///
@@ -70,8 +71,8 @@ public:
     ///        mode.
     /// \param vector - The uneditable vector that the user's chosen matrix will be applied to
     ///        to produce the user's input vector
-    /// \param initialMatrixEntries - The initial entries of the editable matrix input. All entries
-    ///        are zero by default.
+    /// \param initialMatrixEntries - The initial entries of the editable matrix input. By default,
+    ///        these entries resemble those of the identity matrix.
     ///
     void enableLinearTransformSwingVector( Vector2 vector, Matrix2x2 initialMatrixEntries = Matrix2x2( Vector2( 1, 0 ), Vector2( 0, 1 ) ) );
 
@@ -138,7 +139,7 @@ public:
     /// \param isEditable - Whether or not the global transform matrix input can be
     ///        editted by the user. True by default.
     /// \param initialEntries - The initial entries of the global transform matrix input.
-    ///        All entries are zero by default.
+    ///        Be default, these entries resemble those of the identity matrix.
     /// \param minDetMagnitude - The minimum magnitude of this matrix's determinant.
     ///        This is 1.0 by default.
     /// \param maxDetMagnitude - The maximum magnitude of this matrix's determinant.

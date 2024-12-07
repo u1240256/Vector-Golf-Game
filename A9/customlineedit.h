@@ -22,10 +22,25 @@ namespace Ui {
 class CustomLineEdit;
 }
 
+///
+/// \brief The CustomLineEdit class - A Line Edit that can be focused by pressing the
+///        tab key and whose style changes when set to read-only and when selected.
+///
 class CustomLineEdit : public QLineEdit
 {
 public:
+    ///
+    /// \brief CustomLineEdit - Creates a CustomLineEdit widget
+    /// \param parent - The parent widget of this widget
+    ///
     explicit CustomLineEdit( QWidget* parent = nullptr );
+
+    ///
+    /// \brief setStyleSheet - Set the stylesheet of this custom line edit widget.
+    ///        If the stylesheet does not contain the following selectors,
+    ///        they will be added with default properties: QLineEdit:read-only and QLineEdit::focus
+    /// \param styleSheet
+    ///
     void setStyleSheet( const QString& styleSheet );
 
 private:
